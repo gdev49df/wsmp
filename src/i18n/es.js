@@ -6,7 +6,7 @@ export default {
   "ui.loading": "Cargando…", "ui.err.title": "No se pudieron cargar los datos", "ui.err.text": "El servidor de estadísticas no está disponible. Inténtalo más tarde.",
   "ui.empty": "Aún no hay nada", "ui.copied": "Copiado", "ui.prev": "Atrás", "ui.next": "Siguiente", "ui.page": "Página {n} de {m}",
   "ui.theme": "Cambiar tema", "ui.lang": "Idioma", "ui.skip": "Ir al contenido", "d": "d",
-  "foot.dev": "Desarrollado por gDev", "foot.rules": "Reglas", "foot.privacy": "Privacidad", "foot.status": "Estado del servidor",
+  "foot.rules": "Reglas", "foot.privacy": "Privacidad", "foot.status": "Estado del servidor",
   "home.chip": "Temporada {n} · quedan {d} d",
   "home.text": "Juega partidas clasificatorias, sube tu Elo, avanza del nivel 1 al 10 y entra en el top de la temporada.",
   "home.copyIp": "Copiar IP del servidor", "home.rewards": "Recompensas de temporada",

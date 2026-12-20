@@ -6,7 +6,7 @@ export default {
   "ui.loading": "加载中…", "ui.err.title": "无法加载数据", "ui.err.text": "统计服务器不可用，请稍后再试。",
   "ui.empty": "暂无内容", "ui.copied": "已复制", "ui.prev": "上一页", "ui.next": "下一页", "ui.page": "第 {n} / {m} 页",
   "ui.theme": "切换主题", "ui.lang": "语言", "ui.skip": "跳到内容", "d": "天",
-  "foot.dev": "由 gDev 开发", "foot.rules": "规则", "foot.privacy": "隐私", "foot.status": "服务器状态",
+  "foot.rules": "规则", "foot.privacy": "隐私", "foot.status": "服务器状态",
   "home.chip": "第 {n} 赛季 · 还剩 {d} 天",
   "home.text": "进行排位对局，提升 Elo，从 1 级升到 10 级，冲进赛季榜单。",
   "home.copyIp": "复制服务器地址", "home.rewards": "赛季奖励",

@@ -6,7 +6,7 @@ export default {
   "ui.loading": "Loading…", "ui.err.title": "Could not load data", "ui.err.text": "The stats server is unavailable. Try again later.",
   "ui.empty": "Nothing here yet", "ui.copied": "Copied", "ui.prev": "Back", "ui.next": "Next", "ui.page": "Page {n} of {m}",
   "ui.theme": "Toggle theme", "ui.lang": "Language", "ui.skip": "Skip to content", "d": "d",
-  "foot.dev": "Developed by gDev", "foot.rules": "Rules", "foot.privacy": "Privacy", "foot.status": "Server status",
+  "foot.rules": "Rules", "foot.privacy": "Privacy", "foot.status": "Server status",
   "home.chip": "Season {n} · {d} d left",
   "home.text": "Play ranked matches, raise your Elo, climb from level 1 to 10 and make the season top.",
   "home.copyIp": "Copy server IP", "home.rewards": "Season rewards",

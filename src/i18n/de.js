@@ -6,7 +6,7 @@ export default {
   "ui.loading": "Lädt…", "ui.err.title": "Daten konnten nicht geladen werden", "ui.err.text": "Der Statistik-Server ist nicht erreichbar. Versuch es später erneut.",
   "ui.empty": "Noch nichts da", "ui.copied": "Kopiert", "ui.prev": "Zurück", "ui.next": "Weiter", "ui.page": "Seite {n} von {m}",
   "ui.theme": "Design wechseln", "ui.lang": "Sprache", "ui.skip": "Zum Inhalt", "d": "T",
-  "foot.dev": "Entwickelt von gDev", "foot.rules": "Regeln", "foot.privacy": "Datenschutz", "foot.status": "Serverstatus",
+  "foot.rules": "Regeln", "foot.privacy": "Datenschutz", "foot.status": "Serverstatus",
   "home.chip": "Saison {n} · noch {d} T",
   "home.text": "Spiele Ranked-Matches, steigere dein Elo, klettere von Level 1 auf 10 und erreiche die Saison-Top.",
   "home.copyIp": "Server-IP kopieren", "home.rewards": "Saison-Belohnungen",
