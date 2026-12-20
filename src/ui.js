@@ -102,3 +102,9 @@ export function dropdown(root, items, value, onPick, up = false) {
     else if ((e.key === "Enter" || e.key === " ") && i >= 0) { e.preventDefault(); pick(lis[i]); }
   };
 }
+
+// плитка клуба: тег цветом клуба
+export function clubTile(c, size = 56) {
+  const col = /^#[0-9a-fA-F]{6}$/.test(c.color || "") ? c.color : "#ff4b00";
+  return `<span class="ctile" style="--cc:${col};--s:${size}px">${esc(c.tag)}</span>`;
+}

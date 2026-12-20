@@ -1,0 +1,57 @@
+import { get } from "../api.js";
+import { t } from "../i18n.js";
+import { $, esc, fmt, setMeta, copy, dropdown } from "../ui.js";
+
+export async function auth() {
+  setMeta(t("au.title"));
+  let ip = "w-smp.in";
+  try { ip = (await get("/api/overview")).server?.ip || ip; } catch {}
+  const cmds = [["/register <пароль> <пароль>", "au.c.register"], ["/login <пароль>", "au.c.login"], ["/changepassword <старый> <новый>", "au.c.cp"], ["/logout", "au.c.logout"]];
+  const steps = [1, 2, 3].map(i => `<div class="step"><b>${i}</b><h3>${t(`au.s${i}t`)}</h3><p class="muted">${t(`au.s${i}d`, { ip: "\u0001" }).replace("\u0001", `<code>${esc(ip)}</code>`)}</p></div>`).join("");
+  $("#view").innerHTML = `<div class="title"><h1>${t("au.title")}</h1><p>${t("au.sub")}</p></div>
+    <div class="steps">${steps}</div>
+    <div class="panel"><h2>${t("au.cmd")}</h2><table><tbody>${cmds.map(([c, k]) => `<tr><td><code>${esc(c)}</code></td><td class="muted">${t(k)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="panel"><h2>${t("au.tipT")}</h2><div class="pad"><ul class="prose"><li>${t("au.tip1")}</li><li>${t("au.tip2")}</li></ul></div></div>`;
+}
+
+export function regs() {
+  setMeta(t("rg.title"));
+  const grp = [1, 2, 3, 4].map(g => `<div class="panel"><h2>${t("rg.g" + g)}</h2><div class="pad"><ol class="prose rl">${[1, 2, 3].map(i => `<li>${t(`rg.${g}.${i}`)}</li>`).join("")}</ol></div></div>`).join("");
+  $("#view").innerHTML = `<div class="title"><h1>${t("rg.title")}</h1><p>${t("rg.sub")}</p></div>${grp}`;
+}
+
+export function shop() {
+  setMeta(t("sh.title"));
+  $("#view").innerHTML = `<div class="title"><h1>${t("sh.title")}</h1><p>${t("sh.sub")}</p></div>
+    <div class="shop"><article class="item"><div class="art" aria-hidden="true"><span>Aa</span></div>
+      <div class="ib"><h3>Nickname Change</h3><p class="muted">${t("sh.itemD")}</p>
+        <div class="price"><b class="num" dir="ltr">1 700</b><span>S coins</span><em class="muted num" dir="ltr">${t("sh.price", { n: "1 700" })}</em></div>
+        <button class="btn2" disabled>${t("sh.soon")}</button></div></article></div>
+    <p class="muted">${t("sh.note")}</p>`;
+}
+
+const JOBS = [["cr.d1", ["cr.j1", "cr.j2", "cr.j3"]], ["cr.d2", ["cr.j4", "cr.j5"]], ["cr.d3", ["cr.j6"]]];
+const cst = { q: "", d: "" };
+
+export function career() {
+  setMeta(t("cr.title"));
+  $("#view").innerHTML = `<section class="crhero"><h1>${t("cr.title")}</h1><p class="lead">${t("cr.p1")}</p><p class="muted">${t("cr.p2")}</p></section>
+    <div class="crbanner"><div class="cbt"><b>${t("cr.banner")}</b></div><div class="cbm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <h2 class="crh">${t("cr.open")}</h2>
+    <div class="crbar"><label class="csearch"><span class="lab">${t("cr.search")}</span><input id="crq" maxlength="30" placeholder="${esc(t("cr.find"))}" value="${esc(cst.q)}"></label>
+      <div class="crdd"><span class="lab">${t("cr.dept")}</span><div id="crd"></div></div></div>
+    <div class="crn num" id="crn"></div><div id="crl"></div>
+    <p class="muted crap">${t("cr.apply")}</p>`;
+  const draw = () => {
+    let n = 0;
+    const html = JOBS.filter(([d]) => !cst.d || d === cst.d).map(([d, js]) => {
+      const rows = js.filter(j => !cst.q || (t(j + ".t") + " " + t(j + ".d")).toLowerCase().includes(cst.q)).map(j => { n++; return `<div class="job"><div><b>${t(j + ".t")}</b><span class="muted">${t(j + ".d")}</span></div><span class="tag mode">${t("cr.open2")}</span></div>`; }).join("");
+      return rows ? `<section class="dept"><h3>${t(d)}</h3>${rows}</section>` : "";
+    }).join("");
+    $("#crl").innerHTML = html || `<div class="empty">${t("cr.none")}</div>`;
+    $("#crn").textContent = t("cr.count", { n });
+  };
+  dropdown($("#crd"), [{ v: "", label: t("cr.all") }, ...JOBS.map(([d]) => ({ v: d, label: t(d) }))], cst.d, (v) => { cst.d = v; draw(); });
+  $("#crq").oninput = (e) => { cst.q = e.target.value.trim().toLowerCase(); draw(); };
+  draw();
+}

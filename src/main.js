@@ -9,6 +9,9 @@ import rating from "./pages/rating.js";
 import player from "./pages/player.js";
 import season from "./pages/season.js";
 import matchPage from "./pages/match.js";
+import clubs from "./pages/clubs.js";
+import club from "./pages/club.js";
+import { auth, regs, shop, career } from "./pages/info.js";
 import { howto, status, rules, privacy, notFound } from "./pages/static.js";
 
 route("/", home);
@@ -18,7 +21,13 @@ route("/season", season);
 route("/how-to-play", howto);
 route("/match/:id", matchPage);
 route("/status", status);
-route("/rules", rules);
+route("/rules", regs);
+route("/clubs", clubs);
+route("/club/:tag", club);
+route("/auth", auth);
+route("/regulations", regs);
+route("/shop", shop);
+route("/career", career);
 route("/privacy", privacy);
 setNotFound(notFound);
 
