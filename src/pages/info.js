@@ -20,11 +20,14 @@ export function regs() {
   $("#view").innerHTML = `<div class="title"><h1>${t("rg.title")}</h1><p>${t("rg.sub")}</p></div>${grp}`;
 }
 
+const NICKS = ["Nexus", "Mira_X", "Frost", "xShadow", "Kaito", "Zorro", "Nova_77", "Blaze", "Viper", "Luna", "Ghost", "Rex_PvP", "Storm", "Aiko", "Dark_Wolf", "Mystic"];
 export function shop() {
   setMeta(t("sh.title"));
+  const a = Math.floor(Math.random() * NICKS.length);
+  const [n1, n2] = [NICKS[a], NICKS[(a + 1 + Math.floor(Math.random() * (NICKS.length - 1))) % NICKS.length]];
   $("#view").innerHTML = `<div class="title"><h1>${t("sh.title")}</h1><p>${t("sh.sub")}</p></div>
-    <div class="shop"><article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>ник_ник</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>
-        <div class="np new"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v6a4 4 0 0 0 4 4h10"/><path d="m15 10 5 5-5 5"/></svg><span>ник_ник</span></div></div>
+    <div class="shop"><article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>${n1}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>
+        <div class="np new"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v6a4 4 0 0 0 4 4h10"/><path d="m15 10 5 5-5 5"/></svg><span>${n2}</span></div></div>
       <div class="ib"><h3>Nickname Change</h3><p class="muted">${t("sh.itemD")}</p>
         <div class="price"><b class="num" dir="ltr">1 700</b><span>S coins</span><em class="muted num" dir="ltr">${t("sh.price", { n: "1 700" })}</em></div>
         <button class="btn2" disabled>${t("sh.soon")}</button></div></article></div>
