@@ -80,3 +80,25 @@ export function resultTag(r) { return `<span class="tag ${r}">${t("r." + r)}</sp
 
 // оборачивает команды вида /queue в <code>, чтобы в RTL-языках они не «переворачивались»
 export const fmt = (text) => esc(text).replace(/(^|[\s(,])(\/[a-z0-9]+(?: (?:\dv\d|bot))?)/gi, '$1<code>$2</code>');
+
+// выпадающий список вместо системного select
+export function dropdown(root, items, value, onPick, up = false) {
+  const cur = items.find(i => String(i.v) === String(value)) || items[0];
+  root.classList.add("dd"); root.classList.toggle("up", up);
+  root.innerHTML = `<button type="button" class="ddb" aria-haspopup="listbox" aria-expanded="false"><span>${esc(cur.label)}</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <ul class="ddl" role="listbox" hidden>${items.map(i => `<li role="option" tabindex="-1" data-v="${esc(i.v)}" aria-selected="${String(i.v) === String(cur.v)}"><span>${esc(i.label)}</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2.5 6.3 2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></li>`).join("")}</ul>`;
+  const btn = root.querySelector(".ddb"), list = root.querySelector(".ddl");
+  const out = (e) => { if (!root.contains(e.target)) close(); };
+  function close() { list.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("click", out); }
+  function open() { list.hidden = false; btn.setAttribute("aria-expanded", "true"); setTimeout(() => document.addEventListener("click", out)); (list.querySelector('[aria-selected="true"]') || list.firstElementChild).focus(); }
+  const pick = (li) => { close(); btn.focus(); onPick(li.dataset.v); };
+  btn.onclick = () => (list.hidden ? open() : close());
+  list.onclick = (e) => { const li = e.target.closest("li"); if (li) pick(li); };
+  root.onkeydown = (e) => {
+    const lis = [...list.children], i = lis.indexOf(document.activeElement);
+    if (e.key === "Escape" && !list.hidden) { e.preventDefault(); close(); btn.focus(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); list.hidden ? open() : lis[Math.min(lis.length - 1, i + 1)].focus(); }
+    else if (e.key === "ArrowUp" && !list.hidden) { e.preventDefault(); lis[Math.max(0, i - 1)].focus(); }
+    else if ((e.key === "Enter" || e.key === " ") && i >= 0) { e.preventDefault(); pick(lis[i]); }
+  };
+}
