@@ -7,7 +7,7 @@ export default {
   "ui.empty": "暂无内容", "ui.copied": "已复制", "ui.prev": "上一页", "ui.next": "下一页", "ui.page": "第 {n} / {m} 页",
   "ui.theme": "切换主题", "ui.lang": "语言", "ui.skip": "跳到内容", "d": "天",
   "foot.rules": "规则", "foot.privacy": "隐私", "foot.status": "服务器状态",
-  "foot.server": "服务器", "foot.copyIp": "复制地址", "foot.lang": "语言", "foot.c1": "游戏", "foot.c2": "信息", "foot.c3": "模式", "foot.copy": "© 2026 W-SMP. 保留所有权利", "foot.tag": "Minecraft 游戏服务器",
+  "foot.server": "服务器", "foot.copyIp": "复制地址", "foot.lang": "语言", "foot.c1": "游戏", "foot.c2": "信息", "foot.copy": "© 2026 W-SMP. 保留所有权利", "foot.tag": "Minecraft 游戏服务器",
   "lp.title": "Minecraft 排位赛", "lp.sub": "进行决斗和团队战，积累 Elo，从 1 级升到 10 级，冲进赛季榜单。", "lp.ladder": "按 Elo 划分的 1–10 级", "lp.about": "什么是 W-SMP", "lp.aboutSub": "每场比赛都会影响你排名的游戏服务器。", "lp.a1t": "竞技场比赛", "lp.a1d": "在专用竞技场进行 1v1 决斗以及 2v2、3v3 团队战，使用现成装备。", "lp.a2t": "Elo 与等级", "lp.a2d": "胜利加分，失败扣分。Elo 越高，等级越高。", "lp.a3t": "赛季与奖励", "lp.a3d": "赛季结束时排名会部分重置，最优秀的玩家获得称号和徽章。", "lp.ctaT": "准备好第一场比赛了吗？", "lp.ctaD": "添加服务器，注册并加入队列。",
   "home.chip": "第 {n} 赛季 · 还剩 {d} 天",
   "home.text": "进行排位对局，提升 Elo，从 1 级升到 10 级，冲进赛季榜单。",

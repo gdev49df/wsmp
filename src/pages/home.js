@@ -28,7 +28,7 @@ const IC = {
 const svg = (k, s = 20) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 
 function ladder() {
-  const cols = LEVELS.map((e, i) => `<div class="lc" style="--h:${28 + i * 8}%;--c:${LVC[i]}">${lvl(i + 1, LVC[i], 34)}<i><small>${e}${i === 9 ? "+" : ""}</small></i></div>`).join("");
+  const cols = LEVELS.map((e, i) => `<div class="lc" style="--h:${28 + i * 8}%;--c:${LVC[i]};--k:${i}">${lvl(i + 1, LVC[i], 34)}<i><small>${e}${i === 9 ? "+" : ""}</small></i></div>`).join("");
   return `<figure class="ladder"><div class="lcols">${cols}</div><figcaption>${t("lp.ladder")}</figcaption></figure>`;
 }
 

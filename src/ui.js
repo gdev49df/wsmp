@@ -65,7 +65,7 @@ export function eloChart(hist) {
     <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5500" stop-opacity=".35"/><stop offset="1" stop-color="#ff5500" stop-opacity="0"/></linearGradient></defs>
     <line x1="${px}" x2="${W - px}" y1="${y(hi)}" y2="${y(hi)}" class="cl"/><line x1="${px}" x2="${W - px}" y1="${y(lo)}" y2="${y(lo)}" class="cl"/>
     <text x="4" y="${y(hi) + 4}" class="ct">${hi}</text><text x="4" y="${y(lo) + 4}" class="ct">${lo}</text>
-    <path d="${area}" fill="url(#cg)"/><polyline points="${pts.join(" ")}" fill="none" stroke="#ff5500" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${dots}</svg>`;
+    <path class="carea" d="${area}" fill="url(#cg)"/><polyline class="cline" pathLength="1" points="${pts.join(" ")}" fill="none" stroke="#ff5500" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${dots}</svg>`;
 }
 
 export function setMeta(title, desc) {

@@ -7,7 +7,7 @@ export default {
   "ui.empty": "Nothing here yet", "ui.copied": "Copied", "ui.prev": "Back", "ui.next": "Next", "ui.page": "Page {n} of {m}",
   "ui.theme": "Toggle theme", "ui.lang": "Language", "ui.skip": "Skip to content", "d": "d",
   "foot.rules": "Rules", "foot.privacy": "Privacy", "foot.status": "Server status",
-  "foot.server": "Server", "foot.copyIp": "Copy address", "foot.lang": "Language", "foot.c1": "Game", "foot.c2": "Information", "foot.c3": "Modes", "foot.copy": "© 2026 W-SMP. All rights reserved", "foot.tag": "Minecraft game server",
+  "foot.server": "Server", "foot.copyIp": "Copy address", "foot.lang": "Language", "foot.c1": "Game", "foot.c2": "Information", "foot.copy": "© 2026 W-SMP. All rights reserved", "foot.tag": "Minecraft game server",
   "lp.title": "Ranked matches in Minecraft", "lp.sub": "Play duels and team fights, earn Elo, climb from level 1 to 10 and reach the season top.", "lp.ladder": "Levels 1–10 by Elo", "lp.about": "What is W-SMP", "lp.aboutSub": "A game server where every match moves your rating.", "lp.a1t": "Arena matches", "lp.a1d": "1v1 duels and 2v2 and 3v3 team fights on dedicated arenas with ready-made kits.", "lp.a2t": "Elo and levels", "lp.a2d": "A win adds rating, a loss takes it away. The higher your Elo, the higher your level.", "lp.a3t": "Seasons and rewards", "lp.a3d": "At the end of a season ratings soft-reset and the best players get titles and badges.", "lp.ctaT": "Ready for your first match?", "lp.ctaD": "Add the server, register and join the queue.",
   "home.chip": "Season {n} · {d} d left",
   "home.text": "Play ranked matches, raise your Elo, climb from level 1 to 10 and make the season top.",
