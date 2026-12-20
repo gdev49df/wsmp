@@ -406,3 +406,26 @@ header { transition:box-shadow .3s; } header.scrolled { box-shadow:0 10px 30px r
 .job:last-child { border-bottom:1px solid var(--line2); } .job b { display:block; font-weight:600; } .job .muted { font-size:14px; }
 .crap { margin-top:32px; max-width:60ch; }
 @media (max-width:720px) { .crbanner { padding:24px; min-height:200px; } .cbm { inset-inline-end:24px; top:24px; } .cst { grid-template-columns:1fr 1fr 1fr; } }
+
+/* статус */
+.stg { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.stg .stip, .stg .stbig { grid-column:span 2; }
+.stip b { font:700 clamp(22px,3vw,32px)/1.1 var(--display); white-space:nowrap; letter-spacing:-.02em; }
+.stbig .bar { height:6px; border-radius:3px; background:var(--track); margin-top:14px; overflow:hidden; }
+.stbig .bar i { display:block; height:100%; background:var(--orange); border-radius:3px; }
+.tps.ok { color:#2fbf71; } .tps.mid { color:#e0a100; } .tps.bad { color:#e5484d; }
+@media (max-width:720px) { .stg { grid-template-columns:1fr 1fr; } }
+
+/* 404 */
+.nf { position:relative; overflow:hidden; display:flex; align-items:center; gap:48px; flex-wrap:wrap; margin-top:40px; padding:48px; border:1px solid var(--line); border-radius:16px; background:radial-gradient(circle, var(--dots) 1px, transparent 1.6px) 0 0/16px 16px, var(--panel); }
+.nfn { font:700 clamp(96px,18vw,200px)/.9 var(--display); letter-spacing:-.05em; color:transparent; -webkit-text-stroke:2px var(--orange); }
+.nft h1 { font:700 clamp(24px,3vw,34px)/1.15 var(--display); letter-spacing:-.02em; margin-bottom:8px; } .nft p { margin:0; }
+.nft .acts { margin-top:24px; }
+@media (max-width:720px) { .nf { padding:28px; gap:20px; } }
+
+.item .art.nick { height:auto; padding:24px 0; flex-direction:column; gap:4px; align-content:center; justify-items:center; color:var(--muted); }
+.np { font:600 16px/1 var(--body); padding:10px 18px; border:1px solid var(--line2); background:var(--panel); border-radius:8px; min-width:140px; text-align:center; }
+.np.new { border-color:var(--orange); color:var(--ink); }
+.np.old { color:var(--muted); }
+.narr { color:var(--orange); }
+[dir=rtl] .narr { transform:scaleX(-1); }

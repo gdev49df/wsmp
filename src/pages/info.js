@@ -23,14 +23,16 @@ export function regs() {
 export function shop() {
   setMeta(t("sh.title"));
   $("#view").innerHTML = `<div class="title"><h1>${t("sh.title")}</h1><p>${t("sh.sub")}</p></div>
-    <div class="shop"><article class="item"><div class="art" aria-hidden="true"><span>Aa</span></div>
+    <div class="shop"><article class="item"><div class="art nick" aria-hidden="true"><div class="np old">Old_Nick</div>
+        <svg class="narr" viewBox="0 0 120 44" width="120" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M104 4c10 0 14 8 14 14s-4 12-14 12H18"/><path d="M28 21 16 30l12 9"/></svg>
+        <div class="np new">New_Nick</div></div>
       <div class="ib"><h3>Nickname Change</h3><p class="muted">${t("sh.itemD")}</p>
         <div class="price"><b class="num" dir="ltr">1 700</b><span>S coins</span><em class="muted num" dir="ltr">${t("sh.price", { n: "1 700" })}</em></div>
         <button class="btn2" disabled>${t("sh.soon")}</button></div></article></div>
     <p class="muted">${t("sh.note")}</p>`;
 }
 
-const JOBS = [["cr.d1", ["cr.j1", "cr.j2", "cr.j3"]], ["cr.d2", ["cr.j4", "cr.j5"]], ["cr.d3", ["cr.j6"]]];
+const JOBS = [["cr.d1", ["cr.j1", "cr.j2", "cr.j3"]]];
 const cst = { q: "", d: "" };
 
 export function career() {
