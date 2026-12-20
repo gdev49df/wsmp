@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f1f1f">
+<title>W-SMP</title>
+<meta name="description" content="W-SMP: рейтинговые матчи в Minecraft.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="W-SMP">
+<meta property="og:title" content="W-SMP">
+<meta property="og:description" content="W-SMP: рейтинговые матчи в Minecraft.">
+<link rel="canonical" href="https://t.w-smp.in/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/styles/tokens.css?v=5">
+<link rel="stylesheet" href="/src/styles/main.css?v=5">
+<link rel="modulepreload" href="/src/main.js?v=5">
+</head>
+<body>
+<a class="skip" href="#view" data-i="ui.skip">К содержимому</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/" data-link aria-label="W-SMP"><span class="mark">W</span><span>SMP</span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="/" data-link data-i="nav.home"></a>
+      <a href="/rating" data-link data-i="nav.rating"></a>
+      <a href="/season" data-link data-i="nav.season"></a>
+      <a href="/how-to-play" data-link data-i="nav.how"></a>
+      <a href="/status" data-link data-i="nav.status"></a>
+    </nav>
+    <div class="tools">
+      <form class="hsearch" id="hs" role="search" autocomplete="off">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+        <input id="hq" maxlength="16" data-i-ph="search.ph" data-i-label="search.label">
+      </form>
+      <select id="lang" data-i-label="ui.lang"></select>
+      <button id="theme" type="button" data-i-label="ui.theme">☀</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="view" tabindex="-1"></main>
+<footer><div class="wrap">
+  <nav aria-label="Footer"><a href="/rules" data-link data-i="foot.rules"></a><a href="/privacy" data-link data-i="foot.privacy"></a><a href="/status" data-link data-i="foot.status"></a></nav>
+  <span data-i="foot.dev">Разработано gDev</span>
+</div></footer>
+<noscript><p style="text-align:center;padding:40px">W-SMP requires JavaScript.</p></noscript>
+<script type="module" src="/src/main.js?v=5"></script>
+</body>
+</html>

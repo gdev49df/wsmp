@@ -1,0 +1,35 @@
+import { get } from "../api.js";
+import { t } from "../i18n.js";
+import { $, esc, fmt, loading, setMeta } from "../ui.js";
+
+export async function howto() {
+  setMeta(t("h.title"));
+  let ip = "w-smp.in";
+  try { ip = (await get("/api/overview")).server?.ip || ip; } catch {}
+  const cmds = ["queue", "duel", "party", "spectate", "season", "top"];
+  $("#view").innerHTML = `<div class="title"><h1>${t("h.title")}</h1><p>${t("h.sub")}</p></div>
+    <div class="steps">${[1, 2, 3].map(i => `<div class="step"><b>${i}</b><p>${fmt(t("h.c" + i, { ip: "\u0001" })).replace("\u0001", `<code>${esc(ip)}</code>`)}</p></div>`).join("")}</div>
+    <div class="panel"><h2>${t("h.cmd")}</h2><table><tbody>${cmds.map(c => `<tr><td><code>/${c}</code></td><td class="muted">${fmt(t("cmd." + c))}</td></tr>`).join("")}</tbody></table></div>
+    <div class="panel"><h2>${t("h.faq")}</h2><div class="faq">${[1, 2, 3].map(i => `<details><summary>${t("q" + i)}</summary><p class="muted">${t("a" + i)}</p></details>`).join("")}</div></div>`;
+}
+
+export async function status() {
+  setMeta(t("st.title"));
+  $("#view").innerHTML = loading();
+  let o = null;
+  try { o = await get("/api/overview", { fresh: true }); } catch {}
+  const cards = o ? [["st.address", o.server?.ip || "—"], ["st.version", o.server?.version || "—"], ["st.tps", o.server?.tps ?? "—"],
+    ["st.online", `${o.online}${o.server?.max ? " / " + o.server.max : ""}`], ["st.queue", o.inQueue], ["st.live", o.activeMatches]]
+    .map(([k, v]) => `<div class="sc"><small>${t(k)}</small><b>${esc(v)}</b></div>`).join("") : "";
+  $("#view").innerHTML = `<div class="title"><h1>${t("st.title")}</h1><p>${t("st.sub")}</p>
+    <span class="pill ${o ? "up" : "down"}" style="margin-inline-start:auto"><i class="dot"></i>${o ? t("st.ok") : t("st.down")}</span></div>
+    ${o ? `<div class="cards">${cards}</div>` : `<div class="panel"><div class="empty">${t("ui.err.text")}</div></div>`}`;
+}
+
+const list = (pre, n) => `<div class="panel"><div class="pad"><ul class="prose">${[...Array(n)].map((_, i) => `<li>${t(`${pre}.${i + 1}`)}</li>`).join("")}</ul></div></div>`;
+export function rules() { setMeta(t("ru.title")); $("#view").innerHTML = `<div class="title"><h1>${t("ru.title")}</h1></div>${list("ru", 5)}`; }
+export function privacy() { setMeta(t("pr.title")); $("#view").innerHTML = `<div class="title"><h1>${t("pr.title")}</h1></div>${list("pr", 4)}`; }
+export function notFound() {
+  setMeta(t("nf.title"));
+  $("#view").innerHTML = `<div class="panel"><div class="err big404"><span class="n404">404</span><b>${t("nf.title")}</b><span class="muted">${t("nf.text")}</span><a class="ip" href="/" data-link style="margin-top:18px;text-decoration:none">${t("nf.home")}</a></div></div>`;
+}

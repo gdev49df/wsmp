@@ -1,0 +1,9 @@
+/* Дизайн-токены: тёмная тема по умолчанию, светлая через data-theme="light" */
+:root { color-scheme:dark;
+  --bg:#121212; --bg2:#161616; --panel:#1f1f1f; --panel2:#262626; --line:#2e2e2e; --line2:#444;
+  --orange:#ff5500; --orange2:#ff7a33; --text:#fff; --muted:#a0a0a0; --win:#1ce400; --loss:#fe1f00;
+  --track:#333; --av:#111; --hbg:rgba(24,24,24,.8); --grid:rgba(255,255,255,.025); }
+:root[data-theme="light"] { color-scheme:light;
+  --bg:#f3f4f6; --bg2:#eceef2; --panel:#ffffff; --panel2:#f6f7f9; --line:#e3e5ea; --line2:#cfd3da;
+  --text:#14161a; --muted:#5f6672; --win:#12a600; --loss:#d81800;
+  --track:#dfe2e8; --av:#e5e7eb; --hbg:rgba(255,255,255,.85); --grid:rgba(0,0,0,.04); }

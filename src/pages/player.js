@@ -1,0 +1,45 @@
+import { get, apiBase } from "../api.js";
+import { t } from "../i18n.js";
+import { $, esc, enc, head, mark, lvl, LEVELS, donut, eloChart, loading, fail, setMeta, fmtDate, copy, resultTag } from "../ui.js";
+
+export default async function player({ name }) {
+  setMeta(name);
+  $("#view").innerHTML = loading();
+  let p;
+  try { p = await get("/api/player/" + enc(name)); }
+  catch (e) {
+    $("#view").innerHTML = e.status === 404 ? fail(t("p.nf.t", { n: esc(name) }), t("p.nf.s")) : fail(t("ui.err.title"), t("ui.err.text"));
+    return;
+  }
+  setMeta(p.name, `${p.name} — Elo ${p.elo}, ${t("p.level", { n: p.level })}, #${p.rank}`);
+  const lo = LEVELS[p.level - 1], hi = LEVELS[p.level];
+  const prog = hi ? Math.max(0, Math.min(100, (p.elo - lo) / (hi - lo) * 100)) : 100;
+  const kd = p.deaths ? (p.kills / p.deaths).toFixed(2) : p.kills;
+  const badges = p.badges.filter(b => b.icon).map(b => `<span class="badge" style="color:${esc(b.color)}">${esc(b.icon)} ${esc(b.title)} <span class="muted">${t("s.title", { n: b.season })}</span></span>`).join("") || `<span class="muted">${t("p.nobadges")}</span>`;
+  const form = p.recent.slice(0, 5).map(r => `<span class="${r.result === "win" ? "w" : r.result === "loss" ? "l" : "d"}" title="${t("r." + r.result)}">${r.result === "win" ? "W" : r.result === "loss" ? "L" : "D"}</span>`).join("");
+  const recent = p.recent.map(r => `<tr class="row" data-href="/match/${r.id}"><td>${resultTag(r.result)}</td>
+    <td>${r.opponents.map(esc).join(", ")}</td><td class="num ${r.delta >= 0 ? "win" : "loss"}"><b>${r.delta >= 0 ? "+" : ""}${r.delta}</b></td>
+    <td class="muted hide-m">${esc(r.mode)} · ${esc(r.kit)}</td><td class="muted hide-m">${fmtDate(r.time)}</td><td><a href="/match/${r.id}" data-link class="muted">#${r.id}</a></td></tr>`).join("");
+  const teams = Object.entries(p.teams || {}).map(([m, tt]) => `<div class="sc"><small>${t("p.team", { m })}</small><b>${tt.elo}</b><em>${tt.wins} / ${tt.losses}</em></div>`).join("");
+  const cardUrl = `${apiBase}/card/${enc(p.name)}.svg`, pageUrl = location.origin + "/player/" + enc(p.name);
+  $("#view").innerHTML = `<div class="cover"><div class="bg"></div>
+    <div class="in"><img class="big" style="--lc:${esc(p.levelColor)}" src="${head(p.name, 128)}" alt="" width="112" height="112">
+      <div class="nm"><h1>${mark(p)} ${esc(p.name)}</h1><div class="sub">${t("p.place")}: <b>#${p.rank}</b></div></div>
+      <div class="right">${lvl(p.level, p.levelColor, 64)}<div class="eloBox"><div class="e">${p.elo}</div><div class="l">Elo</div></div></div></div>
+    <div class="prog"><div class="row2"><span>${t("p.level", { n: p.level })}</span><span>${hi ? t("p.toNext", { n: hi - p.elo, l: p.level + 1 }) : t("p.max")}</span></div><div class="track"><i style="width:${prog}%"></i></div></div></div>
+    <div class="cards">
+      <div class="sc"><small>${t("p.games")}</small><b>${p.games}</b></div><div class="sc o"><small>${t("p.winrate")}</small><b>${p.winRate}%</b></div>
+      <div class="sc g"><small>${t("p.wins")}</small><b class="win">${p.wins}</b></div><div class="sc r"><small>${t("p.losses")}</small><b class="loss">${p.losses}</b></div>
+      <div class="sc"><small>${t("p.streak")}</small><b>${p.streak}</b><em>${t("p.best", { n: p.bestStreak })}</em></div>
+      <div class="sc"><small>${t("p.kd")}</small><b>${kd}</b><em>${p.kills} / ${p.deaths}</em></div>${teams}</div>
+    <div class="panel"><h2>${t("p.chart")}</h2><div class="pad">${eloChart(p.history)}</div></div>
+    <div class="two"><div class="panel"><h2>${t("p.wl")}</h2><div class="donutw"><div class="dn">${donut(p.wins, p.losses, p.draws)}<b>${p.winRate}%</b></div>
+      <div class="lg"><div><i style="background:#1CE400"></i>${t("p.wins")}: ${p.wins}</div><div><i style="background:#FE1F00"></i>${t("p.losses")}: ${p.losses}</div><div><i style="background:#777"></i>${t("p.draws")}: ${p.draws}</div></div></div></div>
+      <div class="panel"><h2>${t("p.form")}</h2>${form ? `<div class="form">${form}</div>` : `<div class="empty">${t("p.nomatches")}</div>`}<h2 class="sub2">${t("p.badges")}</h2><div class="pad">${badges}</div></div></div>
+    <div class="panel"><h2>${t("p.history")}</h2>${recent ? `<table><tbody>${recent}</tbody></table>` : `<div class="empty">${t("p.nomatches")}</div>`}</div>
+    <div class="panel"><h2>${t("p.card")}</h2><div class="pad cardbox"><img src="${cardUrl}" alt="${esc(p.name)}" width="300" height="110" loading="lazy"><div><p class="muted">${t("p.cardText")}</p>
+      <div class="acts"><button class="btn2" id="cl">${t("p.copyLink")}</button><button class="btn2" id="cm">${t("p.copyMd")}</button></div></div></div></div>`;
+  $("#cl").onclick = () => copy(pageUrl);
+  $("#cm").onclick = () => copy(`[![${p.name}](${cardUrl})](${pageUrl})`);
+  $("#view").querySelectorAll("tr.row").forEach(r => r.onclick = (e) => { if (!e.target.closest("a")) document.querySelector(`a[href="${r.dataset.href}"]`)?.click(); });
+}
