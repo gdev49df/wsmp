@@ -7,6 +7,7 @@ export default {
   "ui.empty": "لا يوجد شيء بعد", "ui.copied": "تم النسخ", "ui.prev": "السابق", "ui.next": "التالي", "ui.page": "الصفحة {n} من {m}",
   "ui.theme": "تغيير المظهر", "ui.lang": "اللغة", "ui.skip": "انتقل إلى المحتوى", "d": "يوم",
   "foot.rules": "القواعد", "foot.privacy": "الخصوصية", "foot.status": "حالة الخادم",
+  "foot.server": "الخادم", "foot.copyIp": "نسخ العنوان", "foot.lang": "اللغة", "foot.c1": "اللعبة", "foot.c2": "معلومات", "foot.c3": "الأوضاع", "foot.copy": "© 2026 W-SMP. جميع الحقوق محفوظة", "foot.tag": "خادم لعبة Minecraft",
   "home.chip": "الموسم {n} · متبقٍ {d} يومًا",
   "home.text": "العب مباريات مصنّفة، ارفع تصنيفك Elo، ترقَّ من المستوى 1 إلى 10 وادخل قائمة أفضل لاعبي الموسم.",
   "home.copyIp": "انسخ عنوان الخادم", "home.rewards": "جوائز الموسم",

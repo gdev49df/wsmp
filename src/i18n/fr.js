@@ -7,6 +7,7 @@ export default {
   "ui.empty": "Rien pour le moment", "ui.copied": "Copié", "ui.prev": "Retour", "ui.next": "Suivant", "ui.page": "Page {n} sur {m}",
   "ui.theme": "Changer de thème", "ui.lang": "Langue", "ui.skip": "Aller au contenu", "d": "j",
   "foot.rules": "Règles", "foot.privacy": "Confidentialité", "foot.status": "Statut du serveur",
+  "foot.server": "Serveur", "foot.copyIp": "Copier l'adresse", "foot.lang": "Langue", "foot.c1": "Jeu", "foot.c2": "Informations", "foot.c3": "Modes", "foot.copy": "© 2026 W-SMP. Tous droits réservés", "foot.tag": "Serveur de jeu Minecraft",
   "home.chip": "Saison {n} · {d} j restants",
   "home.text": "Joue des matchs classés, augmente ton Elo, monte du niveau 1 à 10 et entre dans le top de la saison.",
   "home.copyIp": "Copier l'IP du serveur", "home.rewards": "Récompenses de saison",

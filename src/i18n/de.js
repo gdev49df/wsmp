@@ -7,6 +7,7 @@ export default {
   "ui.empty": "Noch nichts da", "ui.copied": "Kopiert", "ui.prev": "Zurück", "ui.next": "Weiter", "ui.page": "Seite {n} von {m}",
   "ui.theme": "Design wechseln", "ui.lang": "Sprache", "ui.skip": "Zum Inhalt", "d": "T",
   "foot.rules": "Regeln", "foot.privacy": "Datenschutz", "foot.status": "Serverstatus",
+  "foot.server": "Server", "foot.copyIp": "Adresse kopieren", "foot.lang": "Sprache", "foot.c1": "Spiel", "foot.c2": "Informationen", "foot.c3": "Modi", "foot.copy": "© 2026 W-SMP. Alle Rechte vorbehalten", "foot.tag": "Minecraft-Spielserver",
   "home.chip": "Saison {n} · noch {d} T",
   "home.text": "Spiele Ranked-Matches, steigere dein Elo, klettere von Level 1 auf 10 und erreiche die Saison-Top.",
   "home.copyIp": "Server-IP kopieren", "home.rewards": "Saison-Belohnungen",

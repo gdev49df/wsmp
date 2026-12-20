@@ -12,15 +12,15 @@
 <meta property="og:description" content="W-SMP: рейтинговые матчи в Minecraft.">
 <link rel="canonical" href="https://t.w-smp.in/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/src/styles/tokens.css?v=8">
-<link rel="stylesheet" href="/src/styles/main.css?v=8">
-<link rel="modulepreload" href="/src/main.js?v=8">
+<link rel="stylesheet" href="/src/styles/tokens.css?v=10">
+<link rel="stylesheet" href="/src/styles/main.css?v=10">
+<link rel="modulepreload" href="/src/main.js?v=10">
 </head>
 <body>
 <a class="skip" href="#view" data-i="ui.skip">К содержимому</a>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="/" data-link aria-label="W-SMP"><svg class="mark" viewBox="0 0 40 32" aria-hidden="true"><polygon fill="currentColor" points="0,2 9,2 14,19 20,5 26,19 31,2 40,2 31,30 23,30 20,22 17,30 9,30"/></svg><span>SMP</span></a>
+    <a class="logo" href="/" data-link aria-label="W-SMP"><span class="wm"><b>W</b>-SMP</span></a>
     <nav id="nav" aria-label="Main">
       <a href="/" data-link data-i="nav.home"></a>
       <a href="/rating" data-link data-i="nav.rating"></a>
@@ -33,16 +33,28 @@
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
         <input id="hq" maxlength="16" data-i-ph="search.ph" data-i-label="search.label">
       </form>
-      <select id="lang" data-i-label="ui.lang"></select>
       <button id="theme" type="button" data-i-label="ui.theme">☀</button>
     </div>
   </div>
 </header>
 <main class="wrap" id="view" tabindex="-1"></main>
-<footer><div class="wrap">
-  <nav aria-label="Footer"><a href="/rules" data-link data-i="foot.rules"></a><a href="/privacy" data-link data-i="foot.privacy"></a><a href="/status" data-link data-i="foot.status"></a></nav>
+<footer><div class="wrap fgrid">
+  <div class="fleft">
+    <a class="logo" href="/" data-link aria-label="W-SMP"><span class="wm"><b>W</b>-SMP</span></a>
+    <p class="ftag" data-i="foot.tag"></p>
+    <div class="flabel" data-i="foot.server"></div>
+    <button class="ip" id="fip" type="button"><span data-i="foot.copyIp"></span></button>
+    <label class="flabel" for="lang" data-i="foot.lang"></label>
+    <select id="lang" data-i-label="ui.lang"></select>
+  </div>
+  <div class="fcols">
+    <div><h4 data-i="foot.c1"></h4><a href="/how-to-play" data-link data-i="nav.how"></a><a href="/season" data-link data-i="nav.season"></a><a href="/status" data-link data-i="nav.status"></a></div>
+    <div><h4 data-i="foot.c2"></h4><a href="/rules" data-link data-i="foot.rules"></a><a href="/privacy" data-link data-i="foot.privacy"></a><a href="/status" data-link data-i="foot.status"></a></div>
+    <div><h4 data-i="foot.c3"></h4><a href="/rating" data-link>1v1</a><a href="/rating" data-link>2v2</a><a href="/rating" data-link>3v3</a></div>
+  </div>
+  <div class="fbottom"><span data-i="foot.copy"></span><nav aria-label="Footer"><a href="/rules" data-link data-i="foot.rules"></a><a href="/privacy" data-link data-i="foot.privacy"></a></nav></div>
 </div></footer>
 <noscript><p style="text-align:center;padding:40px">W-SMP requires JavaScript.</p></noscript>
-<script type="module" src="/src/main.js?v=8"></script>
+<script type="module" src="/src/main.js?v=10"></script>
 </body>
 </html>

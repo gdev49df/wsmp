@@ -300,3 +300,29 @@ select:focus-visible { outline:none; border-color:var(--orange); box-shadow:0 0 
 
 /* логотип: угловая W без плашки */
 .mark { display:block; width:38px; height:30px; background:none; border-radius:0; transform:none; color:var(--orange); box-shadow:none; filter:drop-shadow(0 0 8px rgba(255,85,0,.5)); }
+
+/* логотип-надпись */
+.wm { font-weight:900; font-style:italic; font-size:25px; letter-spacing:2px; line-height:1; text-transform:uppercase; color:var(--text); }
+.wm b { color:var(--orange); font-weight:900; }
+
+/* подвал в стиле киберспорт-платформ */
+footer { text-align:start; background:#0b0b0b; border-top:1px solid var(--line); padding:44px 0 26px; margin-top:56px; }
+[data-theme="light"] footer { background:#f3f3f3; }
+footer .wrap.fgrid { display:grid; grid-template-columns:1fr auto; gap:36px 60px; align-items:start; }
+.fleft { display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+.fleft .wm { font-size:30px; }
+.ftag { margin:0 0 10px; color:var(--muted); font-size:14px; }
+.flabel { color:var(--muted); font-size:13px; font-weight:700; margin-top:12px; }
+.fleft .ip { padding:11px 18px; border-radius:6px; text-transform:uppercase; font-size:13px; letter-spacing:.3px; box-shadow:none; }
+.fleft select { min-width:220px; height:40px; background-color:var(--bg2); }
+.fcols { display:flex; gap:56px; }
+.fcols h4 { margin:0 0 18px; font-size:13px; color:var(--muted); font-weight:700; }
+.fcols a { display:block; padding:0; margin-bottom:14px; color:var(--text); font-size:15px; position:static; }
+.fcols a:hover { color:var(--orange); }
+.fbottom { grid-column:1 / -1; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:13px; }
+.fbottom nav { display:flex; gap:18px; height:auto; } .fbottom nav a { padding:0; position:static; color:var(--muted); } .fbottom nav a:hover { color:var(--text); }
+@media (max-width:760px) {
+  footer .wrap.fgrid { grid-template-columns:1fr; }
+  .fcols { gap:28px; flex-wrap:wrap; }
+  .tools select { display:none; }
+}

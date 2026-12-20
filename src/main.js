@@ -1,6 +1,6 @@
 import { LANGS, detect, setLang, applyStatic, t } from "./i18n.js";
 import { route, setNotFound, onRoute, match, start, go } from "./router.js";
-import { $ } from "./ui.js";
+import { $, copy } from "./ui.js";
 import home from "./pages/home.js";
 import rating from "./pages/rating.js";
 import player from "./pages/player.js";
@@ -53,6 +53,7 @@ function theme(set) {
   sel.onchange = async () => { await setLang(sel.value); applyStatic(); render(); };
   $("#theme").onclick = () => theme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   $("#hs").onsubmit = (e) => { e.preventDefault(); const v = $("#hq").value.trim(); if (v) { go("/player/" + encodeURIComponent(v)); $("#hq").value = ""; } };
+  $("#fip").onclick = () => copy("w-smp.in");
   theme(saved);
   applyStatic();
   onRoute(render);

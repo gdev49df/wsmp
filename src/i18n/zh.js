@@ -7,6 +7,7 @@ export default {
   "ui.empty": "暂无内容", "ui.copied": "已复制", "ui.prev": "上一页", "ui.next": "下一页", "ui.page": "第 {n} / {m} 页",
   "ui.theme": "切换主题", "ui.lang": "语言", "ui.skip": "跳到内容", "d": "天",
   "foot.rules": "规则", "foot.privacy": "隐私", "foot.status": "服务器状态",
+  "foot.server": "服务器", "foot.copyIp": "复制地址", "foot.lang": "语言", "foot.c1": "游戏", "foot.c2": "信息", "foot.c3": "模式", "foot.copy": "© 2026 W-SMP. 保留所有权利", "foot.tag": "Minecraft 游戏服务器",
   "home.chip": "第 {n} 赛季 · 还剩 {d} 天",
   "home.text": "进行排位对局，提升 Elo，从 1 级升到 10 级，冲进赛季榜单。",
   "home.copyIp": "复制服务器地址", "home.rewards": "赛季奖励",
