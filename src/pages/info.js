@@ -23,9 +23,8 @@ export function regs() {
 export function shop() {
   setMeta(t("sh.title"));
   $("#view").innerHTML = `<div class="title"><h1>${t("sh.title")}</h1><p>${t("sh.sub")}</p></div>
-    <div class="shop"><article class="item"><div class="art nick" aria-hidden="true"><div class="np old">Old_Nick</div>
-        <svg class="narr" viewBox="0 0 120 44" width="120" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M104 4c10 0 14 8 14 14s-4 12-14 12H18"/><path d="M28 21 16 30l12 9"/></svg>
-        <div class="np new">New_Nick</div></div>
+    <div class="shop"><article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>ник_ник</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>
+        <div class="np new"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v6a4 4 0 0 0 4 4h10"/><path d="m15 10 5 5-5 5"/></svg><span>ник_ник</span></div></div>
       <div class="ib"><h3>Nickname Change</h3><p class="muted">${t("sh.itemD")}</p>
         <div class="price"><b class="num" dir="ltr">1 700</b><span>S coins</span><em class="muted num" dir="ltr">${t("sh.price", { n: "1 700" })}</em></div>
         <button class="btn2" disabled>${t("sh.soon")}</button></div></article></div>

@@ -429,3 +429,11 @@ header { transition:box-shadow .3s; } header.scrolled { box-shadow:0 10px 30px r
 .np.old { color:var(--muted); }
 .narr { color:var(--orange); }
 [dir=rtl] .narr { transform:scaleX(-1); }
+
+.np { display:flex; align-items:center; gap:10px; justify-content:space-between; min-width:180px; }
+.np svg { color:var(--orange); flex:none; }
+.item .art.nick { gap:8px; }
+.item .art .np span { font:600 16px/1 var(--body); letter-spacing:0; color:inherit; }
+.np.old { color:var(--muted); } .np.new { color:var(--text); }
+.np svg { width:20px; height:20px; }
+.np.new { justify-content:flex-start; }
