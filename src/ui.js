@@ -6,7 +6,8 @@ export const enc = encodeURIComponent;
 export const head = (n, px = 64) => `https://minotar.net/helm/${enc(n)}/${px}.png`;
 export const mark = (p) => p.icon ? `<span style="color:${esc(p.titleColor || p.color || "#fff")}">${esc(p.icon)}</span>` : "";
 export const LEVELS = [0, 300, 500, 700, 900, 1100, 1300, 1500, 1700, 2000];
-export const PODIUM = ["#ffd700", "#c0c0c0", "#cd7f32"];
+export const PODIUM = ["#ff4b00", "#bdbdbd", "#9a6a3c"];
+export const LVC = ["#bfbfbf", "#8fe02b", "#8fe02b", "#d6d12a", "#ffc21a", "#ffa31a", "#ff8a1a", "#ff6a1a", "#ff4b00", "#ff2a1f"];
 
 export const fmtDate = (ts) => new Date(ts).toLocaleDateString(locale(), { day: "2-digit", month: "short", year: "numeric" });
 export const fmtTime = (ts) => new Date(ts).toLocaleString(locale(), { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -45,7 +46,7 @@ export const failDefault = () => fail(t("ui.err.title"), t("ui.err.text"));
 export function donut(w, l, d) {
   const r = 50, c = 2 * Math.PI * r, tot = Math.max(1, w + l + d);
   const seg = (v, col, off) => `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-dasharray="${v / tot * c} ${c}" stroke-dashoffset="${-off / tot * c}"/>`;
-  return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" fill="none" style="stroke:var(--track)" stroke-width="12"/>${seg(w, "#1CE400", 0)}${seg(l, "#FE1F00", w)}${seg(d, "#777", w + l)}</svg>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" fill="none" style="stroke:var(--track)" stroke-width="12"/>${seg(w, "#3ddc84", 0)}${seg(l, "#ff5d5d", w)}${seg(d, "#777", w + l)}</svg>`;
 }
 
 // график Elo: линия, заливка и точки с подсказками

@@ -34,7 +34,7 @@ export default async function player({ name }) {
       <div class="sc"><small>${t("p.kd")}</small><b>${kd}</b><em>${p.kills} / ${p.deaths}</em></div>${teams}</div>
     <div class="panel"><h2>${t("p.chart")}</h2><div class="pad">${eloChart(p.history)}</div></div>
     <div class="two"><div class="panel"><h2>${t("p.wl")}</h2><div class="donutw"><div class="dn">${donut(p.wins, p.losses, p.draws)}<b>${p.winRate}%</b></div>
-      <div class="lg"><div><i style="background:#1CE400"></i>${t("p.wins")}: ${p.wins}</div><div><i style="background:#FE1F00"></i>${t("p.losses")}: ${p.losses}</div><div><i style="background:#777"></i>${t("p.draws")}: ${p.draws}</div></div></div></div>
+      <div class="lg"><div><i style="background:#3ddc84"></i>${t("p.wins")}: ${p.wins}</div><div><i style="background:#ff5d5d"></i>${t("p.losses")}: ${p.losses}</div><div><i style="background:#777"></i>${t("p.draws")}: ${p.draws}</div></div></div></div>
       <div class="panel"><h2>${t("p.form")}</h2>${form ? `<div class="form">${form}</div>` : `<div class="empty">${t("p.nomatches")}</div>`}<h2 class="sub2">${t("p.badges")}</h2><div class="pad">${badges}</div></div></div>
     <div class="panel"><h2>${t("p.history")}</h2>${recent ? `<table><tbody>${recent}</tbody></table>` : `<div class="empty">${t("p.nomatches")}</div>`}</div>
     <div class="panel"><h2>${t("p.card")}</h2><div class="pad cardbox"><img src="${cardUrl}" alt="${esc(p.name)}" width="300" height="110" loading="lazy"><div><p class="muted">${t("p.cardText")}</p>

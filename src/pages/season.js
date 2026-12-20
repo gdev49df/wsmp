@@ -9,7 +9,7 @@ export default async function season() {
     const s = await get("/api/season");
     const total = Math.max(1, Math.round((s.endsAt - s.startsAt) / 86400000));
     const done = Math.max(0, Math.min(100, (1 - s.daysLeft / total) * 100));
-    const rew = [["★", "#FFD700", "s.champ"], ["✦", "#C0C0C0", "s.top3"], ["◆", "#CD7F32", "s.top10"]]
+    const rew = [["#1", "#ff4b00", "s.champ"], ["#2–3", "#bdbdbd", "s.top3"], ["#4–10", "#9a6a3c", "s.top10"]]
       .map(([i, c, k]) => `<div class="rw"><span class="ri" style="color:${c}">${i}</span><b>${t(k)}</b></div>`).join("");
     let html = `<div class="title"><h1>${t("s.title", { n: s.current })}</h1><p>${t("s.until", { d: fmtDate(s.endsAt) })}</p></div>
       <div class="panel"><div class="pad"><div class="prog" style="padding:0"><div class="row2"><span>${t("s.passed", { n: Math.round(done) })}</span><span>${t("s.left", { n: s.daysLeft })}</span></div>

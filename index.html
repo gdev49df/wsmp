@@ -12,9 +12,11 @@
 <meta property="og:description" content="W-SMP: рейтинговые матчи в Minecraft.">
 <link rel="canonical" href="https://t.w-smp.in/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/src/styles/tokens.css?v=10">
-<link rel="stylesheet" href="/src/styles/main.css?v=10">
-<link rel="modulepreload" href="/src/main.js?v=10">
+<link rel="preload" href="/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles/fonts.css?v=13">
+<link rel="stylesheet" href="/src/styles/tokens.css?v=13">
+<link rel="stylesheet" href="/src/styles/main.css?v=13">
+<link rel="modulepreload" href="/src/main.js?v=13">
 </head>
 <body>
 <a class="skip" href="#view" data-i="ui.skip">К содержимому</a>
@@ -33,7 +35,7 @@
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
         <input id="hq" maxlength="16" data-i-ph="search.ph" data-i-label="search.label">
       </form>
-      <button id="theme" type="button" data-i-label="ui.theme">☀</button>
+      <button id="theme" type="button" data-i-label="ui.theme"></button>
     </div>
   </div>
 </header>
@@ -55,6 +57,6 @@
   <div class="fbottom"><span data-i="foot.copy"></span><nav aria-label="Footer"><a href="/rules" data-link data-i="foot.rules"></a><a href="/privacy" data-link data-i="foot.privacy"></a></nav></div>
 </div></footer>
 <noscript><p style="text-align:center;padding:40px">W-SMP requires JavaScript.</p></noscript>
-<script type="module" src="/src/main.js?v=10"></script>
+<script type="module" src="/src/main.js?v=13"></script>
 </body>
 </html>

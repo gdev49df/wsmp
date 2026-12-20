@@ -8,6 +8,7 @@ export default {
   "ui.theme": "Design wechseln", "ui.lang": "Sprache", "ui.skip": "Zum Inhalt", "d": "T",
   "foot.rules": "Regeln", "foot.privacy": "Datenschutz", "foot.status": "Serverstatus",
   "foot.server": "Server", "foot.copyIp": "Adresse kopieren", "foot.lang": "Sprache", "foot.c1": "Spiel", "foot.c2": "Informationen", "foot.c3": "Modi", "foot.copy": "© 2026 W-SMP. Alle Rechte vorbehalten", "foot.tag": "Minecraft-Spielserver",
+  "lp.title": "Ranglistenspiele in Minecraft", "lp.sub": "Spiele Duelle und Teamkämpfe, sammle Elo, steige von Level 1 auf 10 und erreiche die Saison-Spitze.", "lp.ladder": "Level 1–10 nach Elo", "lp.about": "Was ist W-SMP", "lp.aboutSub": "Ein Spieleserver, auf dem jedes Match deine Wertung verändert.", "lp.a1t": "Arena-Matches", "lp.a1d": "1v1-Duelle sowie 2v2- und 3v3-Teamkämpfe in eigenen Arenen mit fertigen Kits.", "lp.a2t": "Elo und Level", "lp.a2d": "Ein Sieg bringt Punkte, eine Niederlage kostet welche. Je höher dein Elo, desto höher dein Level.", "lp.a3t": "Saisons und Belohnungen", "lp.a3d": "Am Saisonende wird die Wertung teilweise zurückgesetzt, die Besten erhalten Titel und Abzeichen.", "lp.ctaT": "Bereit für dein erstes Match?", "lp.ctaD": "Füge den Server hinzu, registriere dich und reihe dich ein.",
   "home.chip": "Saison {n} · noch {d} T",
   "home.text": "Spiele Ranked-Matches, steigere dein Elo, klettere von Level 1 auf 10 und erreiche die Saison-Top.",
   "home.copyIp": "Server-IP kopieren", "home.rewards": "Saison-Belohnungen",
