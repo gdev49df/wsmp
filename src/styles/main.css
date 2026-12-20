@@ -260,3 +260,10 @@ html[dir=rtl] .seg, html[dir=rtl] .more { margin-inline-start:auto; }
 @keyframes ddin { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
 .fleft .dd { min-width:220px; } .fleft .ddb { width:100%; }
 .toolbar .dd { min-width:180px; } .toolbar .ddb { height:38px; }
+
+/* светлая тема: уровни темнее, чтобы читались на белом */
+[data-theme="light"] .lvi { filter:brightness(.74) saturate(1.15); }
+[data-theme="light"] .lc i { border-top-color:color-mix(in srgb, var(--c) 70%, #000);
+  background:linear-gradient(180deg, color-mix(in srgb, var(--c) 52%, #fff), color-mix(in srgb, var(--c) 16%, #fff)); }
+[data-theme="light"] .lc small { color:#3d3d3a; } [data-theme="light"] .lc:last-child small { color:#0b0b0b; }
+[data-theme="light"] .hero::before { background:radial-gradient(circle, rgba(0,0,0,.14) 1px, transparent 1.6px) 0 0/18px 18px; }
