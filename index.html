@@ -3,19 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f1f1f">
 <title>W-SMP · Рейтинг</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap bar">
-  <a class="logo" href="#/"><b>W</b>-SMP</a>
-  <nav><a href="#/" id="n-top">Рейтинг</a><a href="#/season" id="n-season">Сезон</a><a href="#/find" id="n-find">Поиск</a></nav>
-</div></header>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#/"><span class="mark">W</span><span>SMP</span></a>
+    <nav>
+      <a href="#/" id="n-top">Рейтинг</a>
+      <a href="#/season" id="n-season">Сезон</a>
+      <a href="#/find" id="n-find">Поиск</a>
+    </nav>
+    <form class="hsearch" id="hs" autocomplete="off">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+      <input id="hq" maxlength="16" placeholder="Найти игрока">
+    </form>
+  </div>
+</header>
 <main class="wrap">
-  <div class="stats" id="stats"></div>
+  <div id="live"></div>
   <div id="view"></div>
-  <p class="muted" style="text-align:center;margin:30px 0">Разработано gDev</p>
 </main>
+<footer><div class="wrap">Разработано gDev</div></footer>
 <script src="app.js"></script>
 </body>
 </html>
