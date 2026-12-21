@@ -8,7 +8,7 @@ export default {
   "ui.theme": "Toggle theme", "ui.lang": "Language", "ui.skip": "Skip to content", "d": "d",
   "foot.rules": "Rules", "foot.privacy": "Privacy", "foot.status": "Server status",
   "foot.server": "Server", "foot.copyIp": "Copy address", "foot.lang": "Language", "foot.c1": "Game", "foot.c2": "Information", "foot.copy": "© 2026 W-SMP. All rights reserved", "foot.tag": "Minecraft game server",
-  "pf.bn.set": "Change banner", "pf.bn.rm": "Remove", "pf.bn.ok": "Banner updated", "pf.bn.err": "Could not upload the banner", "pf.bn.rmok": "Banner removed",
+  "pf.bn.hint": "Drag the image to move it", "pf.bn.zoom": "Zoom", "pf.bn.save": "Save", "pf.bn.cancel": "Cancel", "pf.bn.set": "Change banner", "pf.bn.rm": "Remove", "pf.bn.ok": "Banner updated", "pf.bn.err": "Could not upload the banner", "pf.bn.rmok": "Banner removed",
   "cr.j12.d": "Translates the site and server messages into other languages.",
   "cr.j12.t": "Translator",
   "cr.j11.d": "Draws banners, club badges and visuals for the site and community.",

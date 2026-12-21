@@ -3,7 +3,6 @@ import { t } from "../i18n.js";
 import { $, esc, enc, head, setMeta, copy } from "../ui.js";
 import { refreshAccount } from "./login.js";
 import { go } from "../router.js";
-import player from "./player.js";
 
 let timer;
 
@@ -12,17 +11,8 @@ export default async function profile() {
   clearInterval(timer);
   const u = await me(true);
   if (!u) { go("/login", true); return; }
-  // привязан Minecraft и есть статистика: сразу показываем публичный профиль, сверху панель аккаунта
-  if (u.linked && u.player) {
-    await player({ name: u.nick });
-    const view = $("#view");
-    if (view.querySelector(".cover")) {
-      setMeta(t("pf.title"));
-      view.insertAdjacentHTML("afterbegin", `<div class="acctbar"><span class="muted">${t("pf.login")}: <b>${esc(u.login)}</b> · ${t("pf.mc")}: <b>${esc(u.nick)}</b></span><div class="acts"><a class="btn2" href="/shop" data-link style="text-decoration:none">${t("nav.shop")}</a><button class="btn2" id="lo">${t("lg.out")}</button></div></div>`);
-      $("#lo").onclick = async () => { try { await post("/logout", {}, true); } catch {} setToken(""); forgetMe(); await refreshAccount(); go("/login"); };
-      return;
-    }
-  }
+  // привязан Minecraft и есть статистика: профиль один, это публичная страница игрока
+  if (u.linked && u.player) { go("/player/" + enc(u.nick), true); return; }
   const p = u.player, name = u.display || u.login;
   const avatar = u.linked
     ? `<img src="${head(u.nick, 64)}" width="64" height="64" alt="" style="border-radius:12px;image-rendering:pixelated">`
@@ -39,7 +29,7 @@ export default async function profile() {
     <div class="panel"><div class="pad"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${avatar}
       <div><b style="font-size:22px">${esc(name)}</b><div class="muted">${sub}</div></div></div>
       <div style="margin-top:20px">${body}</div>
-      <div class="acts" style="margin-top:20px">${p ? `<a class="ip" href="/player/${enc(name)}" data-link style="text-decoration:none">${t("pf.public")}</a>` : ""}<a class="${p ? "btn2" : "btn2"}" href="/shop" data-link style="text-decoration:none">${t("nav.shop")}</a><button class="btn2" id="lo">${t("lg.out")}</button></div></div></div>`;
+      <div class="acts" style="margin-top:20px"><a class="${p ? "btn2" : "btn2"}" href="/shop" data-link style="text-decoration:none">${t("nav.shop")}</a><button class="btn2" id="lo">${t("lg.out")}</button></div></div></div>`;
   $("#lo").onclick = async () => { try { await post("/logout", {}, true); } catch {} setToken(""); forgetMe(); await refreshAccount(); go("/login"); };
   const b = $("#lkb");
   if (b) b.onclick = async () => {

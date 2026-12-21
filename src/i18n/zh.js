@@ -8,7 +8,7 @@ export default {
   "ui.theme": "切换主题", "ui.lang": "语言", "ui.skip": "跳到内容", "d": "天",
   "foot.rules": "规则", "foot.privacy": "隐私", "foot.status": "服务器状态",
   "foot.server": "服务器", "foot.copyIp": "复制地址", "foot.lang": "语言", "foot.c1": "游戏", "foot.c2": "信息", "foot.copy": "© 2026 W-SMP. 保留所有权利", "foot.tag": "Minecraft 游戏服务器",
-  "pf.bn.set": "更换横幅", "pf.bn.rm": "移除", "pf.bn.ok": "横幅已更新", "pf.bn.err": "横幅上传失败", "pf.bn.rmok": "横幅已移除",
+  "pf.bn.hint": "拖动图片调整位置", "pf.bn.zoom": "缩放", "pf.bn.save": "保存", "pf.bn.cancel": "取消", "pf.bn.set": "更换横幅", "pf.bn.rm": "移除", "pf.bn.ok": "横幅已更新", "pf.bn.err": "横幅上传失败", "pf.bn.rmok": "横幅已移除",
   "cr.j12.d": "将网站和服务器消息翻译成其他语言。",
   "cr.j12.t": "翻译",
   "cr.j11.d": "设计横幅、俱乐部徽章以及网站和社区的视觉。",

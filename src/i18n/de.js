@@ -8,7 +8,7 @@ export default {
   "ui.theme": "Design wechseln", "ui.lang": "Sprache", "ui.skip": "Zum Inhalt", "d": "T",
   "foot.rules": "Regeln", "foot.privacy": "Datenschutz", "foot.status": "Serverstatus",
   "foot.server": "Server", "foot.copyIp": "Adresse kopieren", "foot.lang": "Sprache", "foot.c1": "Spiel", "foot.c2": "Informationen", "foot.copy": "© 2026 W-SMP. Alle Rechte vorbehalten", "foot.tag": "Minecraft-Spielserver",
-  "pf.bn.set": "Banner ändern", "pf.bn.rm": "Entfernen", "pf.bn.ok": "Banner aktualisiert", "pf.bn.err": "Banner konnte nicht hochgeladen werden", "pf.bn.rmok": "Banner entfernt",
+  "pf.bn.hint": "Bild ziehen, um es zu verschieben", "pf.bn.zoom": "Zoom", "pf.bn.save": "Speichern", "pf.bn.cancel": "Abbrechen", "pf.bn.set": "Banner ändern", "pf.bn.rm": "Entfernen", "pf.bn.ok": "Banner aktualisiert", "pf.bn.err": "Banner konnte nicht hochgeladen werden", "pf.bn.rmok": "Banner entfernt",
   "cr.j12.d": "Übersetzt die Website und Servernachrichten in andere Sprachen.",
   "cr.j12.t": "Übersetzer",
   "cr.j11.d": "Gestaltet Banner, Club-Abzeichen und das Aussehen von Website und Community.",

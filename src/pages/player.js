@@ -1,4 +1,6 @@
-import { get, me, apiBase } from "../api.js";
+import { get, me, post, setToken, forgetMe, apiBase } from "../api.js";
+import { refreshAccount } from "./login.js";
+import { go } from "../router.js";
 import { bannerTools } from "../banner.js";
 import { t } from "../i18n.js";
 import { $, esc, enc, head, mark, lvl, LEVELS, donut, eloChart, loading, fail, setMeta, fmtDate, copy, resultTag } from "../ui.js";
@@ -40,7 +42,14 @@ export default async function player({ name }) {
     <div class="panel"><h2>${t("p.history")}</h2>${recent ? `<table><tbody>${recent}</tbody></table>` : `<div class="empty">${t("p.nomatches")}</div>`}</div>
     <div class="panel"><h2>${t("p.card")}</h2><div class="pad cardbox"><img src="${cardUrl}" alt="${esc(p.name)}" width="300" height="110" loading="lazy"><div><p class="muted">${t("p.cardText")}</p>
       <div class="acts"><button class="btn2" id="cl">${t("p.copyLink")}</button><button class="btn2" id="cm">${t("p.copyMd")}</button></div></div></div></div>`;
-  try { const u = await me(); if (u && u.linked && u.nick && u.nick.toLowerCase() === p.name.toLowerCase()) bannerTools(u); } catch {}
+  try {
+    const u = await me();
+    if (u && u.linked && u.nick && u.nick.toLowerCase() === p.name.toLowerCase()) {
+      bannerTools(u);
+      $("#view").insertAdjacentHTML("afterbegin", `<div class="acctbar"><span class="muted">${t("pf.login")}: <b>${esc(u.login)}</b> · ${t("pf.mc")}: <b>${esc(u.nick)}</b></span><div class="acts"><a class="btn2" href="/shop" data-link style="text-decoration:none">${t("nav.shop")}</a><button class="btn2" id="lo">${t("lg.out")}</button></div></div>`);
+      $("#lo").onclick = async () => { try { await post("/logout", {}, true); } catch {} setToken(""); forgetMe(); await refreshAccount(); go("/login"); };
+    }
+  } catch {}
   $("#cl").onclick = () => copy(pageUrl);
   $("#cm").onclick = () => copy(`[![${p.name}](${cardUrl})](${pageUrl})`);
   $("#view").querySelectorAll("tr.row").forEach(r => r.onclick = (e) => { if (!e.target.closest("a")) document.querySelector(`a[href="${r.dataset.href}"]`)?.click(); });
