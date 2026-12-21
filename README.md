@@ -1,6 +1,6 @@
 # W-SMP Web
 
-Сайт рейтинга W-SMP (GitHub Pages, домен site.w-smp.in). Без сборки: ES-модули.
+Сайт рейтинга W-SMP (GitHub Pages, домен t.w-smp.in). Без сборки: ES-модули.
 
 ```
 index.html, 404.html      оболочка (404.html — копия index.html для путей вида /player/Ник)
