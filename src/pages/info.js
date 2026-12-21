@@ -48,7 +48,7 @@ export async function shop() {
   bindCoins(u);
 }
 
-const JOBS = [["cr.d1", ["cr.j1", "cr.j2", "cr.j3"]]];
+const JOBS = [["cr.d1", ["cr.j7", "cr.j1", "cr.j2", "cr.j3", "cr.j8", "cr.j9"]], ["cr.d2", ["cr.j4", "cr.j5"]], ["cr.d3", ["cr.j11", "cr.j10", "cr.j6", "cr.j12"]]];
 const cst = { q: "", d: "" };
 
 export function career() {
