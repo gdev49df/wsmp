@@ -53,6 +53,23 @@ async function render() {
   const v = $("#view"); v.focus({ preventScroll: true });
 }
 
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+// плавная смена: View Transitions, если браузер умеет, иначе мягкое проявление
+function swap(update, origin) {
+  const root = document.documentElement;
+  if (calm()) { update(); return; }
+  if (document.startViewTransition) {
+    if (origin) { root.style.setProperty("--tx", origin.x + "px"); root.style.setProperty("--ty", origin.y + "px"); }
+    root.classList.add(origin ? "vt-theme" : "vt-lang");
+    const vt = document.startViewTransition(update);
+    vt.finished.finally(() => root.classList.remove("vt-theme", "vt-lang"));
+  } else {
+    root.classList.add("tt");
+    update();
+    setTimeout(() => root.classList.remove("tt"), 500);
+  }
+}
+
 function theme(set) {
   const cur = set || document.documentElement.dataset.theme || "dark";
   document.documentElement.dataset.theme = cur;
@@ -65,9 +82,14 @@ function theme(set) {
   let saved = "dark";
   try { saved = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch {}
   await setLang(detect());
-  const mkLang = () => dropdown($("#lang"), Object.entries(LANGS).map(([v, label]) => ({ v, label })), detect(), async (v) => { await setLang(v); applyStatic(); refreshAccount(); mkLang(); render(); }, true);
+  const mkLang = () => dropdown($("#lang"), Object.entries(LANGS).map(([v, label]) => ({ v, label })), detect(), async (v) => { swap(async () => { await setLang(v); applyStatic(); refreshAccount(); mkLang(); await render(); }); }, true);
   mkLang();
-  $("#theme").onclick = () => theme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  $("#theme").onclick = (e) => {
+    const b = e.currentTarget, r = b.getBoundingClientRect();
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin");
+    swap(() => theme(next), { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  };
   $("#hs").onsubmit = (e) => { e.preventDefault(); const v = $("#hq").value.trim(); if (v) { go("/player/" + encodeURIComponent(v)); $("#hq").value = ""; } };
   $("#fip").onclick = () => copy("w-smp.in");
   theme(saved);

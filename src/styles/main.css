@@ -459,3 +459,16 @@ header { transition:box-shadow .3s; } header.scrolled { box-shadow:0 10px 30px r
 .item .ib { flex:1; display:flex; flex-direction:column; }
 .item .ib .buy { margin-top:auto; padding-top:16px; }
 .item .ib .buy .lform, .item .ib .buy .chips { margin-top:0; }
+
+/* переключение темы и языка */
+::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
+html.vt-theme::view-transition-new(root) { animation:vt-reveal .65s cubic-bezier(.4,0,.2,1) both; }
+html.vt-theme::view-transition-old(root) { z-index:1; }
+@keyframes vt-reveal { from { clip-path:circle(0 at var(--tx,50%) var(--ty,0)); } to { clip-path:circle(150vmax at var(--tx,50%) var(--ty,0)); } }
+html.vt-lang::view-transition-old(root) { animation:vt-out .22s ease both; }
+html.vt-lang::view-transition-new(root) { animation:vt-in .32s ease .08s both; }
+@keyframes vt-out { to { opacity:0; transform:translateY(-6px); } }
+@keyframes vt-in { from { opacity:0; transform:translateY(8px); } }
+html.tt, html.tt * { transition:background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease, stroke .4s ease !important; }
+#theme.spin svg { animation:theme-spin .6s cubic-bezier(.3,1.4,.5,1); }
+@keyframes theme-spin { from { transform:rotate(-120deg) scale(.4); opacity:0; } to { transform:none; opacity:1; } }
