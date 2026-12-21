@@ -26,13 +26,15 @@ export async function shop() {
   const a = Math.floor(Math.random() * NICKS.length);
   const [n1, n2] = [NICKS[a], NICKS[(a + 1 + Math.floor(Math.random() * (NICKS.length - 1))) % NICKS.length]];
   const u = await me();
-  const buyBlock = u
+  const gate = (!u ? `<a class="ip" href="/login" data-link style="text-decoration:none">${t("sh.needLogin")}</a>`
+    : !u.linked ? `<a class="ip" href="/profile" data-link style="text-decoration:none">${t("sh.needLink")}</a>` : "");
+  const buyBlock = u && u.linked
     ? `<form id="bf" class="lform" autocomplete="off"><label class="csearch"><input id="bn" maxlength="16" placeholder="${esc(t("sh.newNick"))}" autocapitalize="off" spellcheck="false"></label><button class="ip" type="submit" style="border:0;cursor:pointer">${t("sh.buy")}</button></form><p class="muted" id="bm"></p>`
-    : `<a class="ip" href="/login" data-link style="text-decoration:none">${t("sh.needLogin")}</a>`;
+    : gate;
   const PRE = [1, 5, 10, 25];
-  const coinBlock = u
+  const coinBlock = u && u.linked
     ? `<div class="chips">${PRE.map(v => `<button type="button" class="chip" data-v="${v}">${v}</button>`).join("")}</div><form id="cf" class="lform" autocomplete="off"><label class="csearch"><input id="ca" inputmode="numeric" maxlength="6" placeholder="${esc(t("sh.coinsAmt"))}"></label><button class="ip" type="submit" style="border:0;cursor:pointer">${t("sh.coinsBuy")}</button></form><p class="muted" id="cm"></p>`
-    : `<a class="ip" href="/login" data-link style="text-decoration:none">${t("sh.needLogin")}</a>`;
+    : gate;
   const coinCard = `<article class="item"><div class="art coin" aria-hidden="true"><div class="coinc"><span>S</span></div></div>
       <div class="ib"><h3>S coins</h3><p class="muted">${t("sh.coinsD")}</p><div class="buy">${coinBlock}</div></div></article>`;
   $("#view").innerHTML = `<div class="title"><h1>${t("sh.title")}</h1><p>${t("sh.sub")}</p></div>
@@ -87,7 +89,7 @@ function bindBuy(u) {
     const nick = $("#bn").value.trim(), msg = $("#bm"); msg.textContent = "";
     if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) { msg.textContent = t("lg.err.nick"); return; }
     try { const r = await post("/shop/buy", { item: "nick", newNick: nick }, true); location.href = r.pay_url; }
-    catch (err) { msg.textContent = err.code === "payments_off" ? t("sh.e.off") : err.code === "nick taken" ? t("sh.e.taken") : err.status === 401 ? t("lg.err.net") : t("sh.e.gw"); }
+    catch (err) { msg.textContent = err.code === "payments_off" ? t("sh.e.off") : err.code === "nick taken" ? t("sh.e.taken") : err.code === "not_linked" ? t("sh.needLink") : err.status === 401 ? t("lg.err.net") : t("sh.e.gw"); }
   };
 }
 
@@ -99,6 +101,6 @@ function bindCoins() {
     const n = parseInt($("#ca").value.replace(/\D/g, ""), 10), msg = $("#cm"); msg.textContent = "";
     if (!n) { msg.textContent = t("sh.e.amount", { min: 1, max: 1000 }); return; }
     try { const r = await post("/shop/buy", { item: "coins", amount: n }, true); location.href = r.pay_url; }
-    catch (err) { msg.textContent = err.code === "payments_off" ? t("sh.e.off") : err.code === "bad amount" ? t("sh.e.amount", { min: 1, max: 1000 }) : err.status === 401 ? t("lg.err.net") : t("sh.e.gw"); }
+    catch (err) { msg.textContent = err.code === "payments_off" ? t("sh.e.off") : err.code === "bad amount" ? t("sh.e.amount", { min: 1, max: 1000 }) : err.code === "not_linked" ? t("sh.needLink") : err.status === 401 ? t("lg.err.net") : t("sh.e.gw"); }
   };
 }
