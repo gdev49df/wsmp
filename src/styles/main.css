@@ -632,3 +632,10 @@ tr.row:hover td { background:var(--panel2); }
 /* оранжевый блок призыва */
 .cta { padding:48px; }
 footer { border-top:0; background:var(--bg2); }
+
+/* цифра уровня всегда по центру кольца (в карточках клуба её сбивал стиль .cst b) */
+.lvi b { position:relative; display:block; line-height:1; font-size:calc(var(--s,34px) * .38); font-weight:800; letter-spacing:0; text-align:center; }
+.toast { max-width:calc(100vw - 32px); text-align:center; }
+.cst > div > .lvi { display:inline-grid; width:var(--s,34px); height:var(--s,34px); }
+.ver { margin:14px 0 0; color:var(--muted); font:500 13px var(--body); }
+.fleft .ver { margin-top:10px; }

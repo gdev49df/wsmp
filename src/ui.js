@@ -33,7 +33,7 @@ export function countUp(root = document) {
 export function toast(text) {
   const e = document.createElement("div");
   e.className = "toast"; e.setAttribute("role", "status"); e.textContent = text;
-  document.body.appendChild(e); setTimeout(() => e.remove(), 1800);
+  document.body.appendChild(e); setTimeout(() => { e.style.transition = "opacity .3s"; e.style.opacity = "0"; setTimeout(() => e.remove(), 300); }, 4000);
 }
 export async function copy(text) {
   try { await navigator.clipboard.writeText(text); toast(t("ui.copied")); } catch { toast(text); }

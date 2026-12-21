@@ -40,7 +40,7 @@ export default async function home() {
   const hero = `<section class="hero"><div class="hl">
       ${season ? `<span class="chip"><i class="dot"></i>${t("home.chip", { n: season.current, d: season.daysLeft })}</span>` : ""}
       <h1>${t("lp.title")}</h1><p class="lead">${t("lp.sub")}</p>
-      <div class="acts"><button class="ip" id="ipbtn" type="button"><span class="ipt">${esc(ip)}</span>${svg("copy", 18)}</button><a class="ghost" href="/rating" data-link>${t("nav.rating")}</a></div></div>
+      <div class="acts"><button class="ip" id="ipbtn" type="button"><span class="ipt">${esc(ip)}</span>${svg("copy", 18)}</button><a class="ghost" href="/rating" data-link>${t("nav.rating")}</a></div><p class="ver">Minecraft Java 1.21.11</p></div>
     ${ladder()}</section>`;
   const live = ov ? `<section class="band" id="live">${[["stat.online", ov.online, 1], ["stat.queue", ov.inQueue], ["stat.live", ov.activeMatches], ["stat.players", ov.players]]
     .map(([k, v, dot]) => `<div class="lv"><b>${dot ? `<i class="dot"></i>` : ""}<span data-n="${v}">${v}</span></b><span class="lb">${t(k)}</span></div>`).join("")}</section>` : "";
