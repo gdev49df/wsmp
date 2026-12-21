@@ -33,7 +33,7 @@ export async function shop() {
   const coinBlock = u
     ? `<div class="chips">${PRE.map(v => `<button type="button" class="chip" data-v="${v}">${v}</button>`).join("")}</div><form id="cf" class="lform" autocomplete="off"><label class="csearch"><input id="ca" inputmode="numeric" maxlength="6" placeholder="${esc(t("sh.coinsAmt"))}"></label><button class="ip" type="submit" style="border:0;cursor:pointer">${t("sh.coinsBuy")}</button></form><p class="muted" id="cm"></p>`
     : `<a class="ip" href="/login" data-link style="text-decoration:none">${t("sh.needLogin")}</a>`;
-  const coinCard = `<article class="item"><div class="art coin" aria-hidden="true"><div class="cn"><span>S</span></div></div>
+  const coinCard = `<article class="item"><div class="art coin" aria-hidden="true"><div class="coinc"><span>S</span></div></div>
       <div class="ib"><h3>S coins</h3><p class="muted">${t("sh.coinsD")}</p><div class="buy">${coinBlock}</div></div></article>`;
   $("#view").innerHTML = `<div class="title"><h1>${t("sh.title")}</h1><p>${t("sh.sub")}</p></div>
     <div class="shop">${coinCard}<article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>${n1}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>

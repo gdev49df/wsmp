@@ -15,7 +15,7 @@ h1, h2, h3 { margin:0; }
 code { direction:ltr; unicode-bidi:isolate; display:inline-block; white-space:nowrap; background:var(--bg2); border:1px solid var(--line); border-radius:6px; padding:0 7px; font-size:.92em; color:var(--ink); }
 
 /* срезанный угол — подпись интерфейса */
-.cut { clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+.cut { border-radius:12px; }
 
 /* шапка */
 header { background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
@@ -41,7 +41,7 @@ select:hover { border-color:var(--line2); } select:focus-visible { outline:none;
 
 /* кнопки */
 .ip { display:inline-flex; align-items:center; gap:12px; background:var(--orange); color:var(--on-orange); border:0; padding:0 22px; height:48px; font:700 15px/1 var(--body); cursor:pointer; transition:background .15s, transform .12s;
-  clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+  border-radius:12px; }
 .ip:hover { background:#ff6a2a; } .ip:active { transform:scale(.97); }
 .ip.dark { background:#0a0a0a; color:#fff; } .ip.dark:hover { background:#1c1c1c; }
 .ipt { direction:ltr; unicode-bidi:isolate; }
@@ -449,12 +449,12 @@ header { transition:box-shadow .3s; } header.scrolled { box-shadow:0 10px 30px r
 @media (max-width:1180px) { .hsearch { width:150px; } }
 
 .item .art.coin { display:grid; place-items:center; }
-.cn { width:96px; height:96px; border-radius:50%; background:var(--orange); display:grid; place-items:center; box-shadow:inset 0 0 0 6px rgba(0,0,0,.18); }
-.cn span { font:800 44px/1 var(--display); color:#0b0b0b; }
+.coinc { width:96px; height:96px; border-radius:50%; background:var(--orange); display:grid; place-items:center; box-shadow:inset 0 0 0 6px rgba(0,0,0,.18); }
+.coinc span { font:800 44px/1 var(--display); color:#0b0b0b; }
 .chips { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
 .chip { height:36px; padding:0 14px; border:1px solid var(--line2); border-radius:10px; background:none; color:var(--text); font:600 14px var(--body); cursor:pointer; transition:border-color .15s; }
 .chip:hover { border-color:var(--orange); }
-.item .art .cn span { font:800 44px/1 var(--display); color:#0b0b0b; }
+.item .art .coinc span { font:800 44px/1 var(--display); color:#0b0b0b; }
 .item { display:flex; flex-direction:column; }
 .item .ib { flex:1; display:flex; flex-direction:column; }
 .item .ib .buy { margin-top:auto; padding-top:16px; }
@@ -472,3 +472,34 @@ html.vt-lang::view-transition-new(root) { animation:vt-in .32s ease .08s both; }
 html.tt, html.tt * { transition:background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease, stroke .4s ease !important; }
 #theme.spin svg { animation:theme-spin .6s cubic-bezier(.3,1.4,.5,1); }
 @keyframes theme-spin { from { transform:rotate(-120deg) scale(.4); opacity:0; } to { transform:none; opacity:1; } }
+
+/* карточка клуба */
+.club { position:relative; overflow:hidden; gap:18px; padding:22px; }
+.club::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; background:var(--cc); opacity:.9; }
+.club .ch { position:relative; padding-inline-end:44px; }
+.club .cn h3 { font:700 19px/1.25 var(--body); }
+.club .cn p b { color:var(--text); font-weight:600; }
+.crank { position:absolute; inset-block-start:0; inset-inline-end:0; font:700 15px/1 var(--display); color:var(--muted); }
+.crank.top { color:var(--cc); }
+.club .cdesc:empty { display:none; }
+.cst { gap:12px; padding-top:18px; }
+.cst > div { gap:8px; }
+.cst > div > :first-child { display:flex; align-items:center; height:34px; }
+.cst b { font:700 24px/1 var(--display); }
+.cst span { font-size:13px; }
+.club .ctile { clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%); }
+.cstate { display:inline-flex; align-items:center; gap:8px; font:600 13px var(--body); color:var(--muted); }
+.cstate i { width:8px; height:8px; border-radius:50%; background:var(--muted); }
+.cstate.on { color:var(--text); } .cstate.on i { background:#2fbf71; }
+
+/* скруглённые кнопки и значки клубов */
+.ctile, .club .ctile { clip-path:none; border-radius:14px; }
+.cover .ctile { border-radius:22px; border-width:3px; font-size:34px; box-shadow:0 0 0 5px var(--panel); }
+.cover .bg { background:radial-gradient(circle, var(--dots) 1px, transparent 1.6px) 0 0/16px 16px, linear-gradient(180deg, color-mix(in srgb, var(--cc) 16%, var(--panel2)), var(--panel2)); }
+.cover .in { align-items:flex-end; gap:24px; }
+.cover .nm { padding-bottom:4px; }
+.cover .ctile { font-size:28px; }
+.cover .in { align-items:flex-start; }
+.cover .nm { padding-top:56px; }
+.cover .right { padding-top:52px; }
+@media (max-width:720px) { .cover .nm, .cover .right { padding-top:8px; } }
