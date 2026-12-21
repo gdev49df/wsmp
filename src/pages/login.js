@@ -1,6 +1,7 @@
 import { post, me, token, setToken, forgetMe, get } from "../api.js";
 import { t } from "../i18n.js";
 import { $, esc, setMeta, copy, enc } from "../ui.js";
+import { go } from "../router.js";
 
 let timer;
 
@@ -8,13 +9,7 @@ export default async function login() {
   setMeta(t("lg.title"));
   clearInterval(timer);
   const u = await me(true);
-  if (u) {
-    $("#view").innerHTML = `<div class="title"><h1>${t("lg.title")}</h1></div>
-      <div class="panel"><div class="pad"><p>${t("lg.hi")} <b>${esc(u.display || u.nick)}</b></p>
-      <div class="acts"><a class="ip" href="/player/${enc(u.display || u.nick)}" data-link style="text-decoration:none">${t("lg.profile")}</a><button class="btn2" id="lo">${t("lg.out")}</button></div></div></div>`;
-    $("#lo").onclick = async () => { try { await post("/logout", {}, true); } catch {} setToken(""); forgetMe(); await refreshAccount(); login(); };
-    return;
-  }
+  if (u) { go("/profile", true); return; }
   $("#view").innerHTML = `<div class="title"><h1>${t("lg.title")}</h1><p>${t("lg.sub")}</p></div>
     <div class="panel"><div class="pad"><form id="lf" class="lform" autocomplete="off"><label class="csearch"><input id="ln" maxlength="16" placeholder="${esc(t("lg.nick"))}" autocapitalize="off" spellcheck="false"></label>
     <button class="ip" type="submit" style="border:0;cursor:pointer">${t("lg.get")}</button></form><p class="muted" id="lm"></p><div id="lc"></div></div></div>`;
@@ -33,7 +28,7 @@ export default async function login() {
         if (!document.body.contains($("#ls"))) { clearInterval(timer); return; }
         try {
           const p = await get("/login/poll?id=" + r.id, { fresh: true });
-          if (p.status === "ok") { clearInterval(timer); setToken(p.token); forgetMe(); await refreshAccount(); login(); }
+          if (p.status === "ok") { clearInterval(timer); setToken(p.token); forgetMe(); await refreshAccount(); go("/profile"); }
           else if (p.status === "expired" || Date.now() - t0 > 305000) { clearInterval(timer); $("#ls").textContent = t("lg.expired"); }
         } catch {}
       }, 2500);
@@ -46,4 +41,5 @@ export async function refreshAccount() {
   const u = await me();
   a.textContent = u ? (u.display || u.nick) : t("lg.login");
   a.classList.toggle("on", !!u);
+  a.setAttribute("href", u ? "/profile" : "/login");
 }

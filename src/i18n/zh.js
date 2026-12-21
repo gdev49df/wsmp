@@ -8,6 +8,7 @@ export default {
   "ui.theme": "切换主题", "ui.lang": "语言", "ui.skip": "跳到内容", "d": "天",
   "foot.rules": "规则", "foot.privacy": "隐私", "foot.status": "服务器状态",
   "foot.server": "服务器", "foot.copyIp": "复制地址", "foot.lang": "语言", "foot.c1": "游戏", "foot.c2": "信息", "foot.copy": "© 2026 W-SMP. 保留所有权利", "foot.tag": "Minecraft 游戏服务器",
+  "pf.title": "个人资料", "pf.mc": "游戏昵称", "pf.site": "网站昵称", "pf.none": "你还未进入排行榜。在服务器打第一场比赛后，这里会显示统计数据。", "pf.public": "公开资料", "pf.rank": "排名", "pf.level": "等级",
   "sh.coinsD": "充值游戏余额。1 S 币 = 1 $，付款后自动到账。", "sh.coinsAmt": "S 币数量", "sh.coinsBuy": "充值", "sh.e.amount": "数量范围 {min} 至 {max} S 币。", "pay.ok.coins": "S 币将在几分钟内到账。",
   "lg.login": "登录", "lg.title": "登录网站", "lg.sub": "无需密码：在游戏中确认验证码。", "lg.nick": "游戏昵称", "lg.get": "获取验证码", "lg.step": "用该昵称进入服务器并在聊天中输入", "lg.wait": "等待游戏内确认", "lg.expired": "验证码已过期，请重新获取。", "lg.err.nick": "昵称：3–16 个字符，字母、数字和 _", "lg.err.many": "尝试次数过多，请稍等几分钟。", "lg.err.net": "服务暂不可用，请稍后重试。", "lg.hi": "当前账号", "lg.profile": "我的资料", "lg.out": "退出", "sh.newNick": "新昵称", "sh.buy": "支付", "sh.needLogin": "登录后购买", "sh.e.off": "支付尚未开通。", "sh.e.taken": "该昵称已被占用。", "sh.e.gw": "无法创建支付，请稍后重试。", "sh.after": "付款后网站昵称立即更改。",
   "pay.ok.t": "支付成功", "pay.ok.s": "购买将在一分钟内在游戏中生效。", "pay.fail.t": "支付失败", "pay.fail.s": "未扣款，请重试。", "pay.toShop": "前往商店",
