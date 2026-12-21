@@ -57,8 +57,8 @@ const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 // плавная смена: View Transitions, если браузер умеет, иначе мягкое проявление
 function swap(update, origin) {
   const root = document.documentElement;
-  if (calm()) { update(); return; }
-  if (document.startViewTransition) {
+  // «уменьшить движение»: без полёта и круга, только мягкая смена цвета
+  if (!calm() && document.startViewTransition) {
     if (origin) { root.style.setProperty("--tx", origin.x + "px"); root.style.setProperty("--ty", origin.y + "px"); }
     root.classList.add(origin ? "vt-theme" : "vt-lang");
     const vt = document.startViewTransition(update);
