@@ -11,7 +11,7 @@ import season from "./pages/season.js";
 import matchPage from "./pages/match.js";
 import clubs from "./pages/clubs.js";
 import club from "./pages/club.js";
-import { auth, regs, shop, career } from "./pages/info.js";
+import { auth, regs, shop, career, payOk, payFail } from "./pages/info.js";
 import { howto, status, rules, privacy, notFound } from "./pages/static.js";
 
 route("/", home);
@@ -28,6 +28,8 @@ route("/auth", auth);
 route("/regulations", regs);
 route("/shop", shop);
 route("/career", career);
+route("/payments/success", payOk);
+route("/payments/fail", payFail);
 route("/privacy", privacy);
 setNotFound(notFound);
 

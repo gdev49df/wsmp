@@ -59,3 +59,11 @@ export function career() {
   $("#crq").oninput = (e) => { cst.q = e.target.value.trim().toLowerCase(); draw(); };
   draw();
 }
+
+export const payOk = () => payPage("ok");
+export const payFail = () => payPage("fail");
+function payPage(k) {
+  setMeta(t(`pay.${k}.t`));
+  $("#view").innerHTML = `<section class="nf"><div class="nft"><h1>${t(`pay.${k}.t`)}</h1><p class="muted">${t(`pay.${k}.s`)}</p>
+    <div class="acts"><a class="ip" href="/shop" data-link style="text-decoration:none">${t("pay.toShop")}</a></div></div></section>`;
+}
