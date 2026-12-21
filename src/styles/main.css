@@ -455,3 +455,7 @@ header { transition:box-shadow .3s; } header.scrolled { box-shadow:0 10px 30px r
 .chip { height:36px; padding:0 14px; border:1px solid var(--line2); border-radius:10px; background:none; color:var(--text); font:600 14px var(--body); cursor:pointer; transition:border-color .15s; }
 .chip:hover { border-color:var(--orange); }
 .item .art .cn span { font:800 44px/1 var(--display); color:#0b0b0b; }
+.item { display:flex; flex-direction:column; }
+.item .ib { flex:1; display:flex; flex-direction:column; }
+.item .ib .buy { margin-top:auto; padding-top:16px; }
+.item .ib .buy .lform, .item .ib .buy .chips { margin-top:0; }
