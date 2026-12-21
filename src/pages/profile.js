@@ -1,6 +1,6 @@
-import { me, setToken, post, get, forgetMe } from "../api.js";
+import { me, setToken, post, get, forgetMe, token, apiBase } from "../api.js";
 import { t } from "../i18n.js";
-import { $, esc, enc, head, setMeta, copy } from "../ui.js";
+import { $, esc, enc, head, setMeta, copy, toast } from "../ui.js";
 import { refreshAccount } from "./login.js";
 import { go } from "../router.js";
 import player from "./player.js";
@@ -19,6 +19,7 @@ export default async function profile() {
     if (view.querySelector(".cover")) {
       setMeta(t("pf.title"));
       view.insertAdjacentHTML("afterbegin", `<div class="acctbar"><span class="muted">${t("pf.login")}: <b>${esc(u.login)}</b> · ${t("pf.mc")}: <b>${esc(u.nick)}</b></span><div class="acts"><a class="btn2" href="/shop" data-link style="text-decoration:none">${t("nav.shop")}</a><button class="btn2" id="lo">${t("lg.out")}</button></div></div>`);
+      bannerTools(u);
       $("#lo").onclick = async () => { try { await post("/logout", {}, true); } catch {} setToken(""); forgetMe(); await refreshAccount(); go("/login"); };
       return;
     }
@@ -56,5 +57,45 @@ export default async function profile() {
         else if (Date.now() - t0 > 305000) { clearInterval(timer); $("#lks").textContent = t("lg.expired"); }
       }, 3000);
     } catch (err) { b.disabled = false; $("#lkm").textContent = err.status === 429 ? t("lg.err.many") : t("lg.err.net"); }
+  };
+}
+
+
+// ---- свой баннер: картинка ужимается в браузере до JPEG 1500x300 и уходит на сервер ----
+function bannerTools(u) {
+  const bg = $("#bnbg");
+  if (!bg) return;
+  const key = u.nick.toLowerCase();
+  bg.insertAdjacentHTML("beforeend", `<div class="bnact"><button type="button" class="bnb" id="bnset">${t("pf.bn.set")}</button><button type="button" class="bnb" id="bnrm" hidden>${t("pf.bn.rm")}</button><input type="file" id="bnfile" accept="image/png,image/jpeg,image/webp,image/gif" hidden></div>`);
+  const sync = () => { $("#bnrm").hidden = !bg.classList.contains("has-bn"); };
+  sync();
+  new MutationObserver(sync).observe(bg, { attributes: true, attributeFilter: ["class"] });
+  const show = () => {
+    let img = $("#bnimg");
+    if (!img) { img = document.createElement("img"); img.className = "bnimg"; img.id = "bnimg"; img.alt = ""; img.onload = () => bg.classList.add("has-bn"); bg.prepend(img); }
+    img.src = `${apiBase}/banner/${enc(key)}.jpg?v=${Date.now()}`;
+  };
+  $("#bnset").onclick = () => $("#bnfile").click();
+  $("#bnfile").onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    $("#bnset").disabled = true;
+    try {
+      const bmp = await createImageBitmap(f);
+      const W = 1500, H = 300, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const k = Math.max(W / bmp.width, H / bmp.height), w = bmp.width * k, h = bmp.height * k;
+      cv.getContext("2d").drawImage(bmp, (W - w) / 2, (H - h) / 2, w, h);
+      let blob, q = 0.88;
+      do { blob = await new Promise(r => cv.toBlob(r, "image/jpeg", q)); q -= 0.1; } while (blob && blob.size > 380 * 1024 && q > 0.3);
+      const r = await fetch(apiBase + "/banner", { method: "POST", headers: { "Content-Type": "image/jpeg", Authorization: "Bearer " + token() }, body: blob });
+      if (!r.ok) throw new Error(String(r.status));
+      show();
+      toast(t("pf.bn.ok"));
+    } catch { toast(t("pf.bn.err")); }
+    $("#bnset").disabled = false;
+  };
+  $("#bnrm").onclick = async () => {
+    try { await post("/banner/remove", {}, true); const i = $("#bnimg"); if (i) i.remove(); bg.classList.remove("has-bn"); toast(t("pf.bn.rmok")); }
+    catch { toast(t("pf.bn.err")); }
   };
 }

@@ -8,6 +8,7 @@ export default {
   "ui.theme": "Changer de thème", "ui.lang": "Langue", "ui.skip": "Aller au contenu", "d": "j",
   "foot.rules": "Règles", "foot.privacy": "Confidentialité", "foot.status": "Statut du serveur",
   "foot.server": "Serveur", "foot.copyIp": "Copier l'adresse", "foot.lang": "Langue", "foot.c1": "Jeu", "foot.c2": "Informations", "foot.copy": "© 2026 W-SMP. Tous droits réservés", "foot.tag": "Serveur de jeu Minecraft",
+  "pf.bn.set": "Changer la bannière", "pf.bn.rm": "Retirer", "pf.bn.ok": "Bannière mise à jour", "pf.bn.err": "Impossible d'envoyer la bannière", "pf.bn.rmok": "Bannière retirée",
   "cr.j12.d": "Traduit le site et les messages du serveur dans d'autres langues.",
   "cr.j12.t": "Traducteur",
   "cr.j11.d": "Crée des bannières, des badges de club et le visuel du site et de la communauté.",

@@ -8,6 +8,7 @@ export default {
   "ui.theme": "Cambiar tema", "ui.lang": "Idioma", "ui.skip": "Ir al contenido", "d": "d",
   "foot.rules": "Reglas", "foot.privacy": "Privacidad", "foot.status": "Estado del servidor",
   "foot.server": "Servidor", "foot.copyIp": "Copiar dirección", "foot.lang": "Idioma", "foot.c1": "Juego", "foot.c2": "Información", "foot.copy": "© 2026 W-SMP. Todos los derechos reservados", "foot.tag": "Servidor de juego de Minecraft",
+  "pf.bn.set": "Cambiar banner", "pf.bn.rm": "Quitar", "pf.bn.ok": "Banner actualizado", "pf.bn.err": "No se pudo subir el banner", "pf.bn.rmok": "Banner quitado",
   "cr.j12.d": "Traduce el sitio y los mensajes del servidor a otros idiomas.",
   "cr.j12.t": "Traductor",
   "cr.j11.d": "Diseña banners, insignias de club y el aspecto del sitio y la comunidad.",

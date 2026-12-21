@@ -22,7 +22,7 @@ export default async function player({ name }) {
     <td class="muted hide-m">${esc(r.mode)} · ${esc(r.kit)}</td><td class="muted hide-m">${fmtDate(r.time)}</td><td><a href="/match/${r.id}" data-link class="muted">#${r.id}</a></td></tr>`).join("");
   const teams = Object.entries(p.teams || {}).map(([m, tt]) => `<div class="sc"><small>${t("p.team", { m })}</small><b>${tt.elo}</b><em>${tt.wins} / ${tt.losses}</em></div>`).join("");
   const cardUrl = `${apiBase}/card/${enc(p.name)}.svg`, pageUrl = location.origin + "/player/" + enc(p.name);
-  $("#view").innerHTML = `<div class="cover"><div class="bg"></div>
+  $("#view").innerHTML = `<div class="cover"><div class="bg" id="bnbg"><img class="bnimg" id="bnimg" alt="" src="${apiBase}/banner/${enc(p.name.toLowerCase())}.jpg" onload="this.parentNode.classList.add('has-bn')" onerror="this.remove()"></div>
     <div class="in"><img class="big" style="--lc:${esc(p.levelColor)}" src="${head(p.name, 128)}" alt="" width="112" height="112">
       <div class="nm"><h1>${mark(p)} ${esc(p.name)}</h1><div class="sub">${t("p.place")}: <b>#${p.rank}</b></div></div>
       <div class="right">${lvl(p.level, p.levelColor, 64)}<div class="eloBox"><div class="e">${p.elo}</div><div class="l">Elo</div></div></div></div>
