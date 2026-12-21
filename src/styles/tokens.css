@@ -6,7 +6,7 @@
   --text:#f4f4f2; --muted:#8f8f8f;
   --win:#3ddc84; --loss:#ff5d5d;
   --track:#262626; --av:#141414; --dots:rgba(255,255,255,.10);
-  --display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --display:"Golos Text",system-ui,sans-serif;
   --body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; }
 :root[data-theme="light"] { color-scheme:light;
   --bg:#f2f2ef; --bg2:#e9e9e5; --panel:#ffffff; --panel2:#f6f6f3;
