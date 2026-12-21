@@ -61,8 +61,8 @@ export function career() {
   const draw = () => {
     let n = 0;
     const html = JOBS.filter(([d]) => !cst.d || d === cst.d).map(([d, js]) => {
-      const rows = js.filter(j => !cst.q || (t(j + ".t") + " " + t(j + ".d")).toLowerCase().includes(cst.q)).map(j => { n++; return `<div class="job"><div><b>${t(j + ".t")}</b><span class="muted">${t(j + ".d")}</span></div><span class="tag mode">${t("cr.open2")}</span></div>`; }).join("");
-      return rows ? `<section class="dept"><h3>${t(d)}</h3>${rows}</section>` : "";
+      const rows = js.filter(j => !cst.q || (t(j + ".t") + " " + t(j + ".d")).toLowerCase().includes(cst.q)).map(j => { n++; return `<div class="job"><i class="jic" aria-hidden="true">${esc(t(j + ".t").charAt(0))}</i><div class="jt"><b>${t(j + ".t")}</b><span class="muted">${t(j + ".d")}</span></div><span class="cstate on"><i></i>${t("cr.open2")}</span></div>`; }).join("");
+      return rows ? `<section class="dept"><h3>${t(d)}</h3><div class="jobs">${rows}</div></section>` : "";
     }).join("");
     $("#crl").innerHTML = html || `<div class="empty">${t("cr.none")}</div>`;
     $("#crn").textContent = t("cr.count", { n });
