@@ -35,3 +35,30 @@ export async function get(path, { fresh = false } = {}) {
     throw e;
   }
 }
+
+// ---- сессия: вход без пароля через код, подтверждаемый в игре ----
+const TK = "wsmp.token";
+export const token = () => { try { return localStorage.getItem(TK) || ""; } catch { return ""; } };
+export const setToken = (v) => { try { v ? localStorage.setItem(TK, v) : localStorage.removeItem(TK); } catch {} };
+
+export async function post(path, body, auth = false) {
+  const h = { "Content-Type": "application/json" };
+  if (auth && token()) h.Authorization = "Bearer " + token();
+  const r = await fetch(API + path, { method: "POST", headers: h, body: JSON.stringify(body || {}) });
+  let d = {}; try { d = await r.json(); } catch {}
+  if (!r.ok) { const e = new Error(d.error || String(r.status)); e.status = r.status; e.code = d.error; throw e; }
+  return d;
+}
+
+let meCache;
+export async function me(force = false) {
+  if (!token()) return null;
+  if (meCache && !force) return meCache;
+  try {
+    const r = await fetch(API + "/api/me", { headers: { Authorization: "Bearer " + token() } });
+    if (r.status === 401) { setToken(""); return null; }
+    if (!r.ok) return null;
+    return (meCache = await r.json());
+  } catch { return null; }
+}
+export function forgetMe() { meCache = undefined; }

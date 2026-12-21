@@ -1,4 +1,4 @@
-import { get } from "../api.js";
+import { get, post, me } from "../api.js";
 import { t } from "../i18n.js";
 import { $, esc, fmt, setMeta, copy, dropdown } from "../ui.js";
 
@@ -21,17 +21,22 @@ export function regs() {
 }
 
 const NICKS = ["Nexus", "Mira_X", "Frost", "xShadow", "Kaito", "Zorro", "Nova_77", "Blaze", "Viper", "Luna", "Ghost", "Rex_PvP", "Storm", "Aiko", "Dark_Wolf", "Mystic"];
-export function shop() {
+export async function shop() {
   setMeta(t("sh.title"));
   const a = Math.floor(Math.random() * NICKS.length);
   const [n1, n2] = [NICKS[a], NICKS[(a + 1 + Math.floor(Math.random() * (NICKS.length - 1))) % NICKS.length]];
+  const u = await me();
+  const buyBlock = u
+    ? `<form id="bf" class="lform" autocomplete="off"><label class="csearch"><input id="bn" maxlength="16" placeholder="${esc(t("sh.newNick"))}" autocapitalize="off" spellcheck="false"></label><button class="ip" type="submit" style="border:0;cursor:pointer">${t("sh.buy")}</button></form><p class="muted" id="bm"></p>`
+    : `<a class="ip" href="/login" data-link style="text-decoration:none">${t("sh.needLogin")}</a>`;
   $("#view").innerHTML = `<div class="title"><h1>${t("sh.title")}</h1><p>${t("sh.sub")}</p></div>
     <div class="shop"><article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>${n1}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>
         <div class="np new"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v6a4 4 0 0 0 4 4h10"/><path d="m15 10 5 5-5 5"/></svg><span>${n2}</span></div></div>
       <div class="ib"><h3>Nickname Change</h3><p class="muted">${t("sh.itemD")}</p>
         <div class="price"><b class="num" dir="ltr">1 700</b><span>S coins</span><em class="muted num" dir="ltr">${t("sh.price", { n: "1 700" })}</em></div>
-        <button class="btn2" disabled>${t("sh.soon")}</button></div></article></div>
-    <p class="muted">${t("sh.note")}</p>`;
+        ${buyBlock}</div></article></div>
+    <p class="muted">${t("sh.after")}</p>`;
+  bindBuy(u);
 }
 
 const JOBS = [["cr.d1", ["cr.j1", "cr.j2", "cr.j3"]]];
@@ -66,4 +71,15 @@ function payPage(k) {
   setMeta(t(`pay.${k}.t`));
   $("#view").innerHTML = `<section class="nf"><div class="nft"><h1>${t(`pay.${k}.t`)}</h1><p class="muted">${t(`pay.${k}.s`)}</p>
     <div class="acts"><a class="ip" href="/shop" data-link style="text-decoration:none">${t("pay.toShop")}</a></div></div></section>`;
+}
+
+function bindBuy(u) {
+  const f = $("#bf"); if (!f) return;
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const nick = $("#bn").value.trim(), msg = $("#bm"); msg.textContent = "";
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) { msg.textContent = t("lg.err.nick"); return; }
+    try { const r = await post("/shop/buy", { newNick: nick }, true); location.href = r.pay_url; }
+    catch (err) { msg.textContent = err.code === "payments_off" ? t("sh.e.off") : err.code === "nick taken" ? t("sh.e.taken") : err.status === 401 ? t("lg.err.net") : t("sh.e.gw"); }
+  };
 }
