@@ -54,21 +54,57 @@ async function render() {
 }
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-// плавная смена: View Transitions, если браузер умеет, иначе мягкое проявление
-function swap(update, origin) {
+
+// Смена темы: круг цвета новой темы расходится от кнопки, на финише тема включается и круг растворяется.
+function swapTheme(next, origin) {
   const root = document.documentElement;
-  // «уменьшить движение»: без полёта и круга, только мягкая смена цвета
-  if (!calm() && document.startViewTransition) {
-    if (origin) { root.style.setProperty("--tx", origin.x + "px"); root.style.setProperty("--ty", origin.y + "px"); }
-    root.classList.add(origin ? "vt-theme" : "vt-lang");
-    const vt = document.startViewTransition(update);
-    vt.finished.finally(() => root.classList.remove("vt-theme", "vt-lang"));
-  } else {
-    root.classList.add("tt");
-    update();
-    setTimeout(() => root.classList.remove("tt"), 500);
-  }
+  if (calm() || !Element.prototype.animate) { theme(next); return; }
+  const prev = root.dataset.theme;
+  root.dataset.theme = next;
+  const bg = getComputedStyle(root).getPropertyValue("--bg").trim() || (next === "dark" ? "#0b0b0b" : "#f2f2ee");
+  root.dataset.theme = prev;
+  const { x, y } = origin, w = innerWidth, h = innerHeight;
+  const r = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) + 4;
+  const ov = document.createElement("div");
+  ov.setAttribute("aria-hidden", "true");
+  ov.style.cssText = `position:fixed;inset:0;z-index:99999;pointer-events:none;background:${bg};clip-path:circle(0px at ${x}px ${y}px)`;
+  document.body.appendChild(ov);
+  const grow = ov.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${r}px at ${x}px ${y}px)` }], { duration: 480, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+  grow.onfinish = () => {
+    theme(next);
+    const fade = ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease-out", fill: "forwards" });
+    fade.onfinish = () => ov.remove();
+  };
 }
+
+// Смена языка: страница плавно гаснет, обновляется и проявляется.
+async function swapLang(update) {
+  if (calm() || !Element.prototype.animate) { await update(); return; }
+  const out = document.body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: "ease-in", fill: "forwards" });
+  await out.finished;
+  await update();
+  const back = document.body.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "ease-out" });
+  out.cancel();
+  await back.finished.catch(() => {});
+}
+
+// Вопросы и ответы: плавное раскрытие и сворачивание
+document.addEventListener("click", (e) => {
+  const sm = e.target.closest(".faq summary");
+  if (!sm || calm() || !Element.prototype.animate) return;
+  e.preventDefault();
+  const d = sm.parentElement;
+  if (d._busy) return;
+  d._busy = true;
+  const opening = !d.open;
+  d.style.overflow = "hidden"; d.style.boxSizing = "border-box";
+  let from, to;
+  if (opening) { from = d.offsetHeight; d.open = true; to = d.offsetHeight; }
+  else { from = d.offsetHeight; d.open = false; to = d.offsetHeight; d.open = true; }
+  const a = d.animate({ height: [from + "px", to + "px"] }, { duration: 280, easing: "cubic-bezier(.3,.7,.2,1)" });
+  d.classList.toggle("closing", !opening);
+  a.onfinish = a.oncancel = () => { d.open = opening; d.classList.remove("closing"); d.style.overflow = d.style.boxSizing = ""; d._busy = false; };
+});
 
 function theme(set) {
   const cur = set || document.documentElement.dataset.theme || "dark";
@@ -82,13 +118,13 @@ function theme(set) {
   let saved = "dark";
   try { saved = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch {}
   await setLang(detect());
-  const mkLang = () => dropdown($("#lang"), Object.entries(LANGS).map(([v, label]) => ({ v, label })), detect(), async (v) => { swap(async () => { await setLang(v); applyStatic(); refreshAccount(); mkLang(); await render(); }); }, true);
+  const mkLang = () => dropdown($("#lang"), Object.entries(LANGS).map(([v, label]) => ({ v, label })), detect(), async (v) => { swapLang(async () => { await setLang(v); applyStatic(); refreshAccount(); mkLang(); await render(); }); }, true);
   mkLang();
   $("#theme").onclick = (e) => {
     const b = e.currentTarget, r = b.getBoundingClientRect();
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin");
-    swap(() => theme(next), { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    swapTheme(next, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
   };
   $("#hs").onsubmit = (e) => { e.preventDefault(); const v = $("#hq").value.trim(); if (v) { go("/player/" + encodeURIComponent(v)); $("#hq").value = ""; } };
   $("#fip").onclick = () => copy("w-smp.in");

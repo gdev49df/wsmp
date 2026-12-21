@@ -503,3 +503,15 @@ html.tt, html.tt * { transition:background-color .4s ease, color .4s ease, borde
 .cover .nm { padding-top:56px; }
 .cover .right { padding-top:52px; }
 @media (max-width:720px) { .cover .nm, .cover .right { padding-top:8px; } }
+.cst { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.cst > div { min-width:0; }
+.cst span { line-height:1.3; overflow-wrap:anywhere; }
+.cst b { white-space:nowrap; }
+
+.faq summary { display:flex; justify-content:space-between; align-items:center; gap:16px; list-style:none; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::after { content:""; flex:none; width:8px; height:8px; border-inline-end:2px solid var(--muted); border-block-end:2px solid var(--muted); transform:rotate(45deg) translateY(-2px); transition:transform .28s var(--ease), border-color .2s; }
+.faq details[open] summary::after { transform:rotate(225deg) translateY(-2px); border-color:var(--orange); }
+.faq details.closing summary::after { transform:rotate(45deg) translateY(-2px); border-color:var(--muted); }
+.faq details[open] > p { animation:faq-in .3s ease both; }
+@keyframes faq-in { from { opacity:0; transform:translateY(-4px); } }
