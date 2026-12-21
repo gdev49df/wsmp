@@ -15,7 +15,7 @@ h1, h2, h3 { margin:0; }
 code { direction:ltr; unicode-bidi:isolate; display:inline-block; white-space:nowrap; background:var(--bg2); border:1px solid var(--line); border-radius:6px; padding:0 7px; font-size:.92em; color:var(--ink); }
 
 /* срезанный угол — подпись интерфейса */
-.cut { clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+.cut { clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
 
 /* шапка */
 header { background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
@@ -41,7 +41,7 @@ select:hover { border-color:var(--line2); } select:focus-visible { outline:none;
 
 /* кнопки */
 .ip { display:inline-flex; align-items:center; gap:12px; background:var(--orange); color:var(--on-orange); border:0; padding:0 22px; height:48px; font:700 15px/1 var(--body); cursor:pointer; transition:background .15s, transform .12s;
-  clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+  clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
 .ip:hover { background:#ff6a2a; } .ip:active { transform:scale(.97); }
 .ip.dark { background:#0a0a0a; color:#fff; } .ip.dark:hover { background:#1c1c1c; }
 .ipt { direction:ltr; unicode-bidi:isolate; }
