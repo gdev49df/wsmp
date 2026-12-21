@@ -29,7 +29,7 @@ export async function shop() {
   const buyBlock = u
     ? `<form id="bf" class="lform" autocomplete="off"><label class="csearch"><input id="bn" maxlength="16" placeholder="${esc(t("sh.newNick"))}" autocapitalize="off" spellcheck="false"></label><button class="ip" type="submit" style="border:0;cursor:pointer">${t("sh.buy")}</button></form><p class="muted" id="bm"></p>`
     : `<a class="ip" href="/login" data-link style="text-decoration:none">${t("sh.needLogin")}</a>`;
-  const PRE = [500, 1000, 3000, 5000];
+  const PRE = [1, 5, 10, 25];
   const coinBlock = u
     ? `<div class="chips">${PRE.map(v => `<button type="button" class="chip" data-v="${v}">${v}</button>`).join("")}</div><form id="cf" class="lform" autocomplete="off"><label class="csearch"><input id="ca" inputmode="numeric" maxlength="6" placeholder="${esc(t("sh.coinsAmt"))}"></label><button class="ip" type="submit" style="border:0;cursor:pointer">${t("sh.coinsBuy")}</button></form><p class="muted" id="cm"></p>`
     : `<a class="ip" href="/login" data-link style="text-decoration:none">${t("sh.needLogin")}</a>`;
@@ -39,7 +39,7 @@ export async function shop() {
     <div class="shop">${coinCard}<article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>${n1}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>
         <div class="np new"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v6a4 4 0 0 0 4 4h10"/><path d="m15 10 5 5-5 5"/></svg><span>${n2}</span></div></div>
       <div class="ib"><h3>Nickname Change</h3><p class="muted">${t("sh.itemD")}</p>
-        <div class="price"><b class="num" dir="ltr">1 700</b><span>S coins</span><em class="muted num" dir="ltr">${t("sh.price", { n: "1 700" })}</em></div>
+        <div class="price"><b class="num" dir="ltr">2.99</b><span>S coins</span><em class="muted num" dir="ltr">${t("sh.price", { n: "2.99" })}</em></div>
         ${buyBlock}</div></article></div>
     <p class="muted">${t("sh.after")}</p>`;
   bindBuy(u);
@@ -97,8 +97,8 @@ function bindCoins() {
   f.onsubmit = async (e) => {
     e.preventDefault();
     const n = parseInt($("#ca").value.replace(/\D/g, ""), 10), msg = $("#cm"); msg.textContent = "";
-    if (!n) { msg.textContent = t("sh.e.amount", { min: 500, max: 100000 }); return; }
+    if (!n) { msg.textContent = t("sh.e.amount", { min: 1, max: 1000 }); return; }
     try { const r = await post("/shop/buy", { item: "coins", amount: n }, true); location.href = r.pay_url; }
-    catch (err) { msg.textContent = err.code === "payments_off" ? t("sh.e.off") : err.code === "bad amount" ? t("sh.e.amount", { min: 500, max: 100000 }) : err.status === 401 ? t("lg.err.net") : t("sh.e.gw"); }
+    catch (err) { msg.textContent = err.code === "payments_off" ? t("sh.e.off") : err.code === "bad amount" ? t("sh.e.amount", { min: 1, max: 1000 }) : err.status === 401 ? t("lg.err.net") : t("sh.e.gw"); }
   };
 }
