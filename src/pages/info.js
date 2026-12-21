@@ -53,25 +53,32 @@ const cst = { q: "", d: "" };
 
 export function career() {
   setMeta(t("cr.title"));
-  $("#view").innerHTML = `<section class="crhero"><h1>${t("cr.title")}</h1><p class="lead">${t("cr.p1")}</p><p class="muted">${t("cr.p2")}</p></section>
-    <div class="crbanner"><div class="cbt"><b>${t("cr.banner")}</b></div><div class="cbm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <h2 class="crh">${t("cr.open")}</h2>
-    <div class="crbar"><label class="csearch"><span class="lab">${t("cr.search")}</span><input id="crq" maxlength="30" placeholder="${esc(t("cr.find"))}" value="${esc(cst.q)}"></label>
-      <div class="crdd"><span class="lab">${t("cr.dept")}</span><div id="crd"></div></div></div>
-    <div class="crn num" id="crn"></div><div id="crl"></div>
-    <p class="muted crap">${t("cr.apply")}</p>`;
+  const all = JOBS.flatMap(([d, js]) => js.map(j => ({ d, j })));
+  const stack = all.slice(0, 3).map((x, i) => `<div class="cw-s s${i}"><i>${esc(t(x.j + ".t").charAt(0))}</i><div><b>${t(x.j + ".t")}</b><small>${t(x.d)}</small></div><span class="cw-dot"></span></div>`).join("");
+  $("#view").innerHTML = `<section class="cw-hero"><div class="cw-ht">
+      <span class="cw-pill"><i></i>${t("cr.status")} <b class="num">${all.length}</b></span>
+      <h1>${t("cr.title")}</h1><p class="lead">${t("cr.p1")}</p><p class="muted">${t("cr.p2")}</p>
+      <div class="cw-cta"><a class="ip" href="#cw-list" id="cw-go" style="text-decoration:none">${t("cr.cta1")}</a><a class="btn2" href="#cw-how" id="cw-how-go" style="text-decoration:none">${t("cr.cta2")}</a></div></div>
+    <div class="cw-hv" aria-hidden="true"><div class="cw-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cw-stack">${stack}</div></div></section>
+    <section id="cw-list"><div class="cw-top"><h2>${t("cr.open")}</h2><div class="crn num" id="crn"></div></div>
+    <div class="cw-bar"><label class="csearch"><input id="crq" maxlength="30" placeholder="${esc(t("cr.find"))}" aria-label="${esc(t("cr.search"))}" value="${esc(cst.q)}"></label><div class="cw-chips" id="cw-chips"></div></div>
+    <div id="crl"></div></section>
+    <section class="cw-how" id="cw-how"><div><h2>${t("cr.apply.t")}</h2><p>${t("cr.apply.b")}</p></div></section>`;
+  const scroll = (id) => (e) => { e.preventDefault(); document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" }); };
+  $("#cw-go").onclick = scroll("cw-list"); $("#cw-how-go").onclick = scroll("cw-how");
   const draw = () => {
-    let n = 0;
-    const html = JOBS.filter(([d]) => !cst.d || d === cst.d).map(([d, js]) => {
-      const rows = js.filter(j => !cst.q || (t(j + ".t") + " " + t(j + ".d")).toLowerCase().includes(cst.q)).map(j => { n++; return `<div class="job"><i class="jic" aria-hidden="true">${esc(t(j + ".t").charAt(0))}</i><div class="jt"><b>${t(j + ".t")}</b><span class="muted">${t(j + ".d")}</span></div><span class="cstate on"><i></i>${t("cr.open2")}</span></div>`; }).join("");
-      return rows ? `<section class="dept"><h3>${t(d)}</h3><div class="jobs">${rows}</div></section>` : "";
-    }).join("");
-    $("#crl").innerHTML = html || `<div class="empty">${t("cr.none")}</div>`;
-    $("#crn").textContent = t("cr.count", { n });
+    const rows = all.filter(x => (!cst.d || x.d === cst.d) && (!cst.q || (t(x.j + ".t") + " " + t(x.j + ".d")).toLowerCase().includes(cst.q)));
+    $("#crl").innerHTML = rows.length ? `<div class="cw-rows">${rows.map(x => `<article class="cw-row"><i class="cw-ic" aria-hidden="true">${esc(t(x.j + ".t").charAt(0))}</i><div class="cw-rt"><div class="cw-rh"><b>${t(x.j + ".t")}</b><span class="cw-tag">${t(x.d)}</span></div><p>${t(x.j + ".d")}</p></div><a class="btn2 cw-ap" href="#cw-how" style="text-decoration:none">${t("cr.cta3")}</a></article>`).join("")}</div>` : `<div class="empty">${t("cr.none")}</div>`;
+    $("#crl").querySelectorAll(".cw-ap").forEach(a => a.onclick = scroll("cw-how"));
+    $("#crn").textContent = t("cr.count", { n: rows.length });
   };
-  dropdown($("#crd"), [{ v: "", label: t("cr.all") }, ...JOBS.map(([d]) => ({ v: d, label: t(d) }))], cst.d, (v) => { cst.d = v; draw(); });
+  const chips = () => {
+    const opts = [["", t("cr.all")], ...JOBS.map(([d]) => [d, t(d)])];
+    $("#cw-chips").innerHTML = opts.map(([v, l]) => `<button type="button" class="cw-chip${cst.d === v ? " on" : ""}" data-v="${v}">${l}</button>`).join("");
+    $("#cw-chips").querySelectorAll("button").forEach(b => b.onclick = () => { cst.d = b.dataset.v; chips(); draw(); });
+  };
   $("#crq").oninput = (e) => { cst.q = e.target.value.trim().toLowerCase(); draw(); };
-  draw();
+  chips(); draw();
 }
 
 export const payOk = () => payPage("ok");
