@@ -38,7 +38,7 @@ export async function shop() {
   $("#view").innerHTML = `<div class="title"><h1>${t("sh.title")}</h1><p>${t("sh.sub")}</p></div>
     <div class="shop">${coinCard}<article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>${n1}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>
         <div class="np new"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v6a4 4 0 0 0 4 4h10"/><path d="m15 10 5 5-5 5"/></svg><span>${n2}</span></div></div>
-      <div class="ib"><h3>Nickname Change</h3><p class="muted">${t("sh.itemD")}</p>
+      <div class="ib"><h3>Site Nickname</h3><p class="muted">${t("sh.itemD")}</p>
         <div class="price"><b class="num" dir="ltr">2.99</b><span>S coins</span><em class="muted num" dir="ltr">${t("sh.price", { n: "2.99" })}</em></div>
         ${buyBlock}</div></article></div>
     <p class="muted">${t("sh.after")}</p>`;

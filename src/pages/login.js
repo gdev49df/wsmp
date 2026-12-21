@@ -10,8 +10,8 @@ export default async function login() {
   const u = await me(true);
   if (u) {
     $("#view").innerHTML = `<div class="title"><h1>${t("lg.title")}</h1></div>
-      <div class="panel"><div class="pad"><p>${t("lg.hi")} <b>${esc(u.nick)}</b></p>
-      <div class="acts"><a class="ip" href="/player/${enc(u.nick)}" data-link style="text-decoration:none">${t("lg.profile")}</a><button class="btn2" id="lo">${t("lg.out")}</button></div></div></div>`;
+      <div class="panel"><div class="pad"><p>${t("lg.hi")} <b>${esc(u.display || u.nick)}</b></p>
+      <div class="acts"><a class="ip" href="/player/${enc(u.display || u.nick)}" data-link style="text-decoration:none">${t("lg.profile")}</a><button class="btn2" id="lo">${t("lg.out")}</button></div></div></div>`;
     $("#lo").onclick = async () => { try { await post("/logout", {}, true); } catch {} setToken(""); forgetMe(); await refreshAccount(); login(); };
     return;
   }
@@ -44,6 +44,6 @@ export default async function login() {
 export async function refreshAccount() {
   const a = $("#acc"); if (!a) return;
   const u = await me();
-  a.textContent = u ? u.nick : t("lg.login");
+  a.textContent = u ? (u.display || u.nick) : t("lg.login");
   a.classList.toggle("on", !!u);
 }
