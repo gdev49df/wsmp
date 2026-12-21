@@ -652,3 +652,4 @@ footer { border-top:0; background:var(--bg2); }
 .bnb { border:0; cursor:pointer; padding:9px 14px; border-radius:12px; font:600 13px var(--body); color:#fff; background:rgba(0,0,0,.55); backdrop-filter:blur(6px); transition:background-color .15s; }
 .bnb:hover { background:rgba(0,0,0,.75); } .bnb[hidden] { display:none; } .bnb:disabled { opacity:.6; }
 .cover .in { position:relative; z-index:3; }
+.bnb { width:44px; height:44px; padding:0; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; }

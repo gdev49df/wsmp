@@ -66,7 +66,11 @@ function bannerTools(u) {
   const bg = $("#bnbg");
   if (!bg) return;
   const key = u.nick.toLowerCase();
-  bg.insertAdjacentHTML("beforeend", `<div class="bnact"><button type="button" class="bnb" id="bnset">${t("pf.bn.set")}</button><button type="button" class="bnb" id="bnrm" hidden>${t("pf.bn.rm")}</button><input type="file" id="bnfile" accept="image/png,image/jpeg,image/webp,image/gif" hidden></div>`);
+  const ic = {
+    cam: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>',
+    x: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  };
+  bg.insertAdjacentHTML("beforeend", `<div class="bnact"><button type="button" class="bnb" id="bnset" title="${t("pf.bn.set")}" aria-label="${t("pf.bn.set")}">${ic.cam}</button><button type="button" class="bnb" id="bnrm" title="${t("pf.bn.rm")}" aria-label="${t("pf.bn.rm")}" hidden>${ic.x}</button><input type="file" id="bnfile" accept="image/png,image/jpeg,image/webp,image/gif" hidden></div>`);
   const sync = () => { $("#bnrm").hidden = !bg.classList.contains("has-bn"); };
   sync();
   new MutationObserver(sync).observe(bg, { attributes: true, attributeFilter: ["class"] });
