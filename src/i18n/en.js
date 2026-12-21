@@ -8,6 +8,7 @@ export default {
   "ui.theme": "Toggle theme", "ui.lang": "Language", "ui.skip": "Skip to content", "d": "d",
   "foot.rules": "Rules", "foot.privacy": "Privacy", "foot.status": "Server status",
   "foot.server": "Server", "foot.copyIp": "Copy address", "foot.lang": "Language", "foot.c1": "Game", "foot.c2": "Information", "foot.copy": "© 2026 W-SMP. All rights reserved", "foot.tag": "Minecraft game server",
+  "fr.title": "Friends", "fr.add": "Add friend", "fr.sent": "Request sent", "fr.is": "Friends", "fr.rm": "Remove friend", "fr.acc": "Accept", "fr.inc": "Incoming requests", "fr.out": "Sent requests", "fr.none": "No friends yet", "fr.ok1": "Request sent", "fr.ok2": "You are now friends", "fr.err": "Failed, try again later", "fr.cancel": "Cancel", "fr.need": "Sign in and link your nick to add friends",
   "pf.bn.hint": "Drag the image to move it", "pf.bn.zoom": "Zoom", "pf.bn.save": "Save", "pf.bn.cancel": "Cancel", "pf.bn.set": "Change banner", "pf.bn.rm": "Remove", "pf.bn.ok": "Banner updated", "pf.bn.err": "Could not upload the banner", "pf.bn.rmok": "Banner removed",
   "cr.j12.d": "Translates the site and server messages into other languages.",
   "cr.j12.t": "Translator",

@@ -664,3 +664,12 @@ footer { border-top:0; background:var(--bg2); }
 .bned-z { display:flex; align-items:center; gap:12px; width:100%; font-size:13px; color:var(--muted); }
 .bned-z input { flex:1; accent-color:var(--orange); }
 .bned-b { display:flex; gap:10px; align-self:flex-end; }
+
+/* друзья */
+.frh { margin:16px 0 8px; font:600 14px var(--body); color:var(--muted); } .frh:first-child { margin-top:0; }
+.frrow { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--line); }
+.frrow:last-child { border-bottom:0; }
+.frp { display:flex; align-items:center; gap:12px; color:var(--text); text-decoration:none; min-width:0; }
+.frp img { border-radius:8px; image-rendering:pixelated; } .frp span { font-weight:600; overflow:hidden; text-overflow:ellipsis; }
+.frb { display:flex; gap:8px; flex-shrink:0; } .frb .btn2 { padding:6px 12px; font-size:13px; }
+#frbtn.on { border-color:var(--orange); }

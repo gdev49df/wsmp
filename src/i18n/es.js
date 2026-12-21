@@ -8,6 +8,7 @@ export default {
   "ui.theme": "Cambiar tema", "ui.lang": "Idioma", "ui.skip": "Ir al contenido", "d": "d",
   "foot.rules": "Reglas", "foot.privacy": "Privacidad", "foot.status": "Estado del servidor",
   "foot.server": "Servidor", "foot.copyIp": "Copiar dirección", "foot.lang": "Idioma", "foot.c1": "Juego", "foot.c2": "Información", "foot.copy": "© 2026 W-SMP. Todos los derechos reservados", "foot.tag": "Servidor de juego de Minecraft",
+  "fr.title": "Amigos", "fr.add": "Añadir amigo", "fr.sent": "Solicitud enviada", "fr.is": "Amigos", "fr.rm": "Eliminar amigo", "fr.acc": "Aceptar", "fr.inc": "Solicitudes recibidas", "fr.out": "Solicitudes enviadas", "fr.none": "Aún no hay amigos", "fr.ok1": "Solicitud enviada", "fr.ok2": "Ahora sois amigos", "fr.err": "No se pudo, inténtalo más tarde", "fr.cancel": "Cancelar", "fr.need": "Inicia sesión y vincula tu nick",
   "pf.bn.hint": "Arrastra la imagen para moverla", "pf.bn.zoom": "Zoom", "pf.bn.save": "Guardar", "pf.bn.cancel": "Cancelar", "pf.bn.set": "Cambiar banner", "pf.bn.rm": "Quitar", "pf.bn.ok": "Banner actualizado", "pf.bn.err": "No se pudo subir el banner", "pf.bn.rmok": "Banner quitado",
   "cr.j12.d": "Traduce el sitio y los mensajes del servidor a otros idiomas.",
   "cr.j12.t": "Traductor",

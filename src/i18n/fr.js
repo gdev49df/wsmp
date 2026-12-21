@@ -8,6 +8,7 @@ export default {
   "ui.theme": "Changer de thème", "ui.lang": "Langue", "ui.skip": "Aller au contenu", "d": "j",
   "foot.rules": "Règles", "foot.privacy": "Confidentialité", "foot.status": "Statut du serveur",
   "foot.server": "Serveur", "foot.copyIp": "Copier l'adresse", "foot.lang": "Langue", "foot.c1": "Jeu", "foot.c2": "Informations", "foot.copy": "© 2026 W-SMP. Tous droits réservés", "foot.tag": "Serveur de jeu Minecraft",
+  "fr.title": "Amis", "fr.add": "Ajouter en ami", "fr.sent": "Demande envoyée", "fr.is": "Amis", "fr.rm": "Retirer des amis", "fr.acc": "Accepter", "fr.inc": "Demandes reçues", "fr.out": "Demandes envoyées", "fr.none": "Pas encore d'amis", "fr.ok1": "Demande envoyée", "fr.ok2": "Vous êtes maintenant amis", "fr.err": "Échec, réessaie plus tard", "fr.cancel": "Annuler", "fr.need": "Connecte-toi et lie ton pseudo",
   "pf.bn.hint": "Fais glisser l'image pour la déplacer", "pf.bn.zoom": "Zoom", "pf.bn.save": "Enregistrer", "pf.bn.cancel": "Annuler", "pf.bn.set": "Changer la bannière", "pf.bn.rm": "Retirer", "pf.bn.ok": "Bannière mise à jour", "pf.bn.err": "Impossible d'envoyer la bannière", "pf.bn.rmok": "Bannière retirée",
   "cr.j12.d": "Traduit le site et les messages du serveur dans d'autres langues.",
   "cr.j12.t": "Traducteur",
