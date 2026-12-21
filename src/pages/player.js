@@ -1,4 +1,5 @@
-import { get, apiBase } from "../api.js";
+import { get, me, apiBase } from "../api.js";
+import { bannerTools } from "../banner.js";
 import { t } from "../i18n.js";
 import { $, esc, enc, head, mark, lvl, LEVELS, donut, eloChart, loading, fail, setMeta, fmtDate, copy, resultTag } from "../ui.js";
 
@@ -39,6 +40,7 @@ export default async function player({ name }) {
     <div class="panel"><h2>${t("p.history")}</h2>${recent ? `<table><tbody>${recent}</tbody></table>` : `<div class="empty">${t("p.nomatches")}</div>`}</div>
     <div class="panel"><h2>${t("p.card")}</h2><div class="pad cardbox"><img src="${cardUrl}" alt="${esc(p.name)}" width="300" height="110" loading="lazy"><div><p class="muted">${t("p.cardText")}</p>
       <div class="acts"><button class="btn2" id="cl">${t("p.copyLink")}</button><button class="btn2" id="cm">${t("p.copyMd")}</button></div></div></div></div>`;
+  try { const u = await me(); if (u && u.linked && u.nick && u.nick.toLowerCase() === p.name.toLowerCase()) bannerTools(u); } catch {}
   $("#cl").onclick = () => copy(pageUrl);
   $("#cm").onclick = () => copy(`[![${p.name}](${cardUrl})](${pageUrl})`);
   $("#view").querySelectorAll("tr.row").forEach(r => r.onclick = (e) => { if (!e.target.closest("a")) document.querySelector(`a[href="${r.dataset.href}"]`)?.click(); });
