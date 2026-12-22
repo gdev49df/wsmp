@@ -15,10 +15,14 @@ import clubs from "./pages/clubs.js";
 import club from "./pages/club.js";
 import compare from "./pages/compare.js";
 import tournament from "./pages/tournament.js";
+import { chessLobby, chessGame } from "./pages/chess.js";
 import { auth, regs, shop, career, payOk, payFail } from "./pages/info.js";
 import { howto, status, rules, privacy, notFound } from "./pages/static.js";
 
 route("/", home);
+route("/minecraft", home);
+route("/chess", chessLobby);
+route("/chess/:name", chessGame);
 route("/rating", rating);
 route("/player/:name", player);
 route("/season", season);
@@ -45,7 +49,7 @@ setNotFound(notFound);
 function highlight() {
   document.querySelectorAll("#nav a").forEach(a => {
     const h = a.getAttribute("href");
-    const on = h === "/" ? location.pathname === "/" : location.pathname.startsWith(h);
+    const on = h === "/minecraft" ? location.pathname === "/" || location.pathname.startsWith(h) : location.pathname.startsWith(h);
     a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
 }
