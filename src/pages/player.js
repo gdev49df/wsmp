@@ -3,8 +3,8 @@ import { refreshAccount } from "./login.js";
 import { go } from "../router.js";
 import { bannerTools } from "../banner.js";
 import { friendsPanel, friendButton } from "../friends.js";
-import { t } from "../i18n.js";
-import { $, esc, enc, head, mark, lvl, LEVELS, donut, eloChart, loading, fail, setMeta, fmtDate, copy, resultTag } from "../ui.js";
+import { t, locale } from "../i18n.js";
+import { $, esc, enc, head, mark, lvl, LEVELS, donut, eloChart, loading, fail, setMeta, fmtDate, ago, copy, resultTag } from "../ui.js";
 
 const COLOR = /^#[0-9a-f]{6}$/i;
 const paint = (colors) => {
@@ -51,7 +51,7 @@ export default async function player({ name }) {
   const cardUrl = `${apiBase}/card/${enc(p.name)}.svg`, pageUrl = location.origin + "/player/" + enc(p.name);
   $("#view").innerHTML = `<div class="cover"><div class="bg" id="bnbg"><img class="bnimg" id="bnimg" alt="" src="${apiBase}/banner/${enc(p.name.toLowerCase())}.jpg" onload="this.parentNode.classList.add('has-bn')" onerror="this.remove()"></div>
     <div class="in"><img class="big" style="--lc:${esc(p.levelColor)}" src="${head(p.name, 128)}" alt="" width="112" height="112">
-      <div class="nm"><h1>${mark(p)} ${esc(p.name)}</h1><div class="sub">${cal ? calText : `${t("p.place")}: <b>#${p.rank}</b>`}</div></div>
+      <div class="nm"><h1>${mark(p)} ${esc(p.name)}</h1><div class="sub">${cal ? calText : `${t("p.place")}: <b>#${p.rank}</b>`}</div>${p.updated ? `<div class="upd${Date.now() - p.updated > 30 * 60000 ? " old" : ""}" title="${esc(new Date(p.updated).toLocaleString(locale()))}">${t("p.upd", { t: ago(p.updated) })}</div>` : ""}</div>
       <div class="right">${cal ? lvl("?", "#8a8a8a", 64) : lvl(p.level, p.levelColor, 64)}<div class="eloBox"><div class="e">${cal ? "—" : p.elo}</div><div class="l">Elo</div></div></div></div>
     ${cal ? "" : `<div class="prog"><div class="row2"><span>${t("p.level", { n: p.level })}</span><span>${hi ? t("p.toNext", { n: hi - p.elo, l: p.level + 1 }) : t("p.max")}</span></div><div class="track"><i style="width:${prog}%"></i></div></div>`}</div>
     <div class="cards">

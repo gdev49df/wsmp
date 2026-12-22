@@ -9,6 +9,11 @@ export const LEVELS = [0, 300, 500, 700, 900, 1100, 1300, 1500, 1700, 2000];
 export const PODIUM = ["#ff4b00", "#bdbdbd", "#9a6a3c"];
 export const LVC = ["#bfbfbf", "#8fe02b", "#8fe02b", "#d6d12a", "#ffc21a", "#ffa31a", "#ff8a1a", "#ff6a1a", "#ff4b00", "#ff2a1f"];
 
+/** «5 минут назад» на языке сайта. */
+export function ago(ts) {
+  const min = Math.max(0, Math.round((Date.now() - ts) / 60000)), f = new Intl.RelativeTimeFormat(locale(), { numeric: "auto" });
+  return min < 1 ? f.format(0, "second") : min < 60 ? f.format(-min, "minute") : min < 1440 ? f.format(-Math.round(min / 60), "hour") : f.format(-Math.round(min / 1440), "day");
+}
 export const fmtDate = (ts) => new Date(ts).toLocaleDateString(locale(), { day: "2-digit", month: "short", year: "numeric" });
 export const fmtTime = (ts) => new Date(ts).toLocaleString(locale(), { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
 export const fmtDur = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;

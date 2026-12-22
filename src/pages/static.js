@@ -12,7 +12,7 @@ export async function howto() {
   $("#view").innerHTML = `<div class="title"><h1>${t("h.title")}</h1><p>${t("h.sub")}</p></div>
     <div class="steps">${[1, 2, 3].map(i => `<div class="step"><b>${i}</b><p>${fmt(t("h.c" + i, { ip: "\u0001" })).replace("\u0001", `<code>${esc(ip)}</code>`)}</p></div>`).join("")}</div>
     <div class="panel"><h2>${t("h.cmd")}</h2><table><tbody>${cmds.map(c => `<tr><td><code>/${c}</code></td><td class="muted">${fmt(t("cmd." + c))}</td></tr>`).join("")}</tbody></table></div>
-    ${guide("gd.queue", "gd.q", 5)}${guide("gd.elo", "gd.e", 6)}${guide("gd.match", "gd.m", 4)}
+    ${guide("gd.queue", "gd.q", 5)}${guide("gd.elo", "gd.e", 6)}${guide("gd.match", "gd.m", 5)}
     <div class="acts" style="margin:0 0 20px"><a class="btn2" href="/regulations" data-link style="text-decoration:none">${t("gd.rules")}</a></div>
     <div class="panel"><h2>${t("h.faq")}</h2><div class="faq">${[1, 2, 3].map(i => `<details><summary>${t("q" + i)}</summary><p class="muted">${t("a" + i)}</p></details>`).join("")}</div></div>`;
 }
