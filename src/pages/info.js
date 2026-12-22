@@ -37,8 +37,18 @@ export async function shop() {
     : gate;
   const coinCard = `<article class="item"><div class="art coin" aria-hidden="true"><div class="coinc"><span>S</span></div></div>
       <div class="ib"><h3>Coins</h3><p class="muted">${t("sh.coinsD")}</p><div class="buy">${coinBlock}</div></div></article>`;
+  const [prices, info] = await Promise.all([get("/shop/prices").catch(() => ({})), get("/api/cases").catch(() => ({}))]);
+  const one = Number(prices.caseCost) || 0.99, most = Number(prices.caseMax) || 10;
+  const caseBlock = u && u.linked
+    ? `<div class="chips">${[1, 3, 5, 10].filter(v => v <= most).map((v, i) => `<button type="button" class="chip kc${i ? "" : " on"}" data-v="${v}">${v}</button>`).join("")}</div><button class="ip" id="kb" type="button" style="border:0;cursor:pointer"></button>`
+    : gate;
+  const odds = (info.chances || []).filter(c => c.percent > 0);
+  const caseCard = `<article class="item case"><div class="art caseart"><img src="/img/cosmetics/case.webp" alt="" width="480" height="360"></div>
+      <div class="ib"><h3>${t("cs.case")}</h3><p class="muted">${t("cs.caseD")}</p>
+        ${odds.length ? `<div class="odds" aria-label="${esc(t("cs.odds"))}"><small>${t("cs.odds")}</small>${odds.map(c => `<div class="r-${esc(c.rarity)}"><span>${t("cs.r." + c.rarity)}</span><i><u style="width:${Math.max(2, Number(c.percent))}%"></u></i><b class="num">${Number(c.percent)}%</b></div>`).join("")}<p class="muted">${t("cs.refund", { n: Number(info.refund) || 0 })}</p></div>` : ""}
+        <div class="price"><b class="num" dir="ltr">${one.toFixed(2)} $</b></div><div class="buy">${caseBlock}</div></div></article>`;
   $("#view").innerHTML = `<div class="title"><h1>${t("sh.title")}</h1><p>${t("sh.sub")}</p></div>
-    <div class="shop">${coinCard}<article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>${n1}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>
+    <div class="shop">${prices.caseCost && odds.length ? caseCard : ""}${coinCard}<article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>${n1}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>
         <div class="np new"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v6a4 4 0 0 0 4 4h10"/><path d="m15 10 5 5-5 5"/></svg><span>${n2}</span></div></div>
       <div class="ib"><h3>Change Nickname</h3><p class="muted">${t("sh.itemD")}</p>
         <div class="price"><b class="num" dir="ltr">2.99</b><span>Coins</span><em class="muted num" dir="ltr">${t("sh.price", { n: "2.99" })}</em></div>
@@ -46,6 +56,7 @@ export async function shop() {
     <p class="muted">${t("sh.after")}</p>`;
   bindBuy(u);
   bindCoins(u);
+  bindCase(one);
 }
 
 const JOBS = [["cr.d1", ["cr.j7", "cr.j1", "cr.j2", "cr.j3", "cr.j8", "cr.j9"]], ["cr.d2", ["cr.j4", "cr.j5"]], ["cr.d3", ["cr.j11", "cr.j10", "cr.j6", "cr.j12"]]];
@@ -100,9 +111,23 @@ function bindBuy(u) {
   };
 }
 
+function bindCase(one) {
+  const b = $("#kb"); if (!b) return;
+  let n = 1;
+  const label = () => { b.textContent = `${t("sh.buy")} · ${(n * one).toFixed(2)} $`; };
+  const chips = document.querySelectorAll(".kc");
+  chips.forEach(c => { c.onclick = () => { n = Number(c.dataset.v); chips.forEach(x => x.classList.toggle("on", x === c)); label(); }; });
+  label();
+  b.onclick = async () => {
+    b.disabled = true;
+    try { const r = await post("/shop/buy", { item: "case", amount: n }, true); location.href = r.pay_url; }
+    catch (err) { b.disabled = false; toast(err.code === "payments_off" ? t("sh.e.off") : err.code === "not_linked" ? t("sh.needLink") : err.status === 401 ? t("lg.err.net") : t("sh.e.gw")); }
+  };
+}
+
 function bindCoins() {
   const f = $("#cf"); if (!f) return;
-  document.querySelectorAll(".chip").forEach(c => { c.onclick = () => { $("#ca").value = c.dataset.v; }; });
+  document.querySelectorAll(".chip:not(.kc)").forEach(c => { c.onclick = () => { $("#ca").value = c.dataset.v; }; });
   f.onsubmit = async (e) => {
     e.preventDefault();
     const n = parseInt($("#ca").value.replace(/\D/g, ""), 10), msg = $("#cm"); msg.textContent = "";

@@ -6,6 +6,27 @@ import { friendsPanel, friendButton } from "../friends.js";
 import { t } from "../i18n.js";
 import { $, esc, enc, head, mark, lvl, LEVELS, donut, eloChart, loading, fail, setMeta, fmtDate, copy, resultTag } from "../ui.js";
 
+const COLOR = /^#[0-9a-f]{6}$/i;
+const paint = (colors) => {
+  if (colors?.[0] === "rainbow") return "linear-gradient(90deg,#ff3b30,#ff9500,#ffd60a,#34c759,#32ade6,#5e7bff,#af52de)";
+  const c = (colors || []).filter(x => COLOR.test(x));
+  return `linear-gradient(90deg,${c[0] || "#ff7a00"},${c.slice(1).join(",") || c[0] || "#ff7a00"})`;
+};
+const CATS = ["win", "kill", "trail", "aura", "color", "join"], RARE = ["common", "rare", "epic", "legendary"];
+
+/** Надетая косметика: картинка эффекта, у цвета ника - сам ник. */
+function cosmetics(p) {
+  const list = (p.cosmetics || []).filter(c => CATS.includes(c.cat));
+  if (!list.length) return "";
+  const cards = list.map(c => {
+    const r = RARE.includes(c.rarity) ? c.rarity : "common", g = paint(c.colors);
+    const art = c.cat === "color" ? `<div class="cz-nick"><span class="cz-paint" style="background-image:${g}">${esc(p.mcName || p.name)}</span></div>`
+      : `<img src="/img/cosmetics/${enc(c.cat)}-${enc(c.id)}.webp" alt="" width="480" height="360" loading="lazy" onerror="this.remove()">`;
+    return `<article class="cz r-${r}"><div class="cz-art">${art}<span class="cz-r">${t("cs.r." + r)}</span></div><div class="cz-b"><small>${t("cs." + c.cat)}</small><b class="cz-paint" style="background-image:${g}">${esc(c.name)}</b></div></article>`;
+  }).join("");
+  return `<div class="panel"><h2>${t("cs.title")}</h2><div class="pad czs">${cards}</div></div>`;
+}
+
 export default async function player({ name }) {
   setMeta(name);
   $("#view").innerHTML = loading();
@@ -38,6 +59,7 @@ export default async function player({ name }) {
       <div class="sc g"><small>${t("p.wins")}</small><b class="win">${p.wins}</b></div><div class="sc r"><small>${t("p.losses")}</small><b class="loss">${p.losses}</b></div>
       <div class="sc"><small>${t("p.streak")}</small><b>${p.streak}</b><em>${t("p.best", { n: p.bestStreak })}</em></div>
       <div class="sc"><small>${t("p.kd")}</small><b>${kd}</b><em>${p.kills} / ${p.deaths}</em></div>${teams}</div>
+    ${cosmetics(p)}
     ${cal ? "" : `<div class="panel"><h2>${t("p.chart")}</h2><div class="pad">${eloChart(p.history)}</div></div>`}
     <div class="two"><div class="panel"><h2>${t("p.wl")}</h2><div class="donutw"><div class="dn">${donut(p.wins, p.losses, p.draws)}<b>${p.winRate}%</b></div>
       <div class="lg"><div><i style="background:#3ddc84"></i>${t("p.wins")}: ${p.wins}</div><div><i style="background:#ff5d5d"></i>${t("p.losses")}: ${p.losses}</div><div><i style="background:#777"></i>${t("p.draws")}: ${p.draws}</div></div></div></div>

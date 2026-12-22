@@ -701,3 +701,26 @@ footer { border-top:0; background:var(--bg2); }
 .tp.won { font-weight:600; background:var(--bg2); }
 .tp.out, .tp.empty-slot { color:var(--muted); }
 .tlist { display:flex; flex-wrap:wrap; gap:8px; }
+
+/* косметика в профиле и кейс в магазине */
+.czs { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+.cz { --r:#b8b8b8; background:var(--panel2); border:1px solid var(--line); border-radius:14px; overflow:hidden; transition:transform .2s, border-color .2s; }
+.r-rare { --r:#4db8ff; } .r-epic { --r:#c77dff; } .r-legendary { --r:#ffb000; } .r-common { --r:#b8b8b8; }
+.cz:hover { transform:translateY(-3px); border-color:var(--r); }
+.cz-art { position:relative; aspect-ratio:4/3; background:radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--r) 28%, #101013), #0d0d10 72%); border-bottom:2px solid var(--r); }
+.cz-art img { display:block; width:100%; height:100%; object-fit:cover; }
+.cz-r { position:absolute; top:10px; inset-inline-start:10px; background:rgba(8,8,10,.72); color:var(--r); border-radius:7px; padding:3px 9px; font-weight:600; font-size:12px; }
+.cz-nick { position:absolute; inset:0; display:grid; place-items:center; padding:12px; font:700 24px/1.1 var(--display); text-align:center; word-break:break-all; direction:ltr; }
+.cz-paint { background-clip:text; -webkit-background-clip:text; color:transparent; }
+.cz-b { padding:12px 14px 14px; display:flex; flex-direction:column; gap:2px; align-items:flex-start; }
+.cz-b small { color:var(--muted); font-size:13px; } .cz-b b { font-size:16px; font-weight:700; }
+:root[data-theme="light"] .cz-b { background:#141417; } :root[data-theme="light"] .cz-b small { color:#a5a5a8; }
+.item .caseart { padding:0; overflow:hidden; background:#0d0d10; } .item .caseart img { width:100%; height:100%; object-fit:cover; display:block; }
+.odds { display:grid; gap:7px; margin:10px 0 14px; font-size:14px; } .odds small { color:var(--muted); } .odds p { margin:4px 0 0; font-size:13px; }
+.odds > div { display:grid; grid-template-columns:112px 1fr 46px; align-items:center; gap:10px; } .odds b { text-align:end; }
+.odds i { height:6px; border-radius:4px; background:var(--track); overflow:hidden; } .odds u { display:block; height:100%; background:var(--r); border-radius:4px; }
+.chip.kc.on { border-color:var(--orange); color:var(--ink); }
+@media (max-width:560px) { .czs { grid-template-columns:1fr 1fr; gap:10px; } .cz-nick { font-size:17px; } .cz-b { padding:10px 11px 12px; } .cz-b b { font-size:14px; } }
+.shop .item.case { grid-column:1/-1; }
+@media (min-width:761px) { .shop .item.case { flex-direction:row; } .shop .item.case .caseart { flex:0 0 44%; height:auto; min-height:330px; border-bottom:0; } .shop .item.case .ib { padding:26px 28px; } .shop .item.case .odds { width:100%; } }
+@media (max-width:760px) { .shop .item.case .caseart { height:auto; aspect-ratio:4/3; } .shop .item.case .odds { width:100%; } }
