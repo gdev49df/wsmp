@@ -673,3 +673,17 @@ footer { border-top:0; background:var(--bg2); }
 .frp img { border-radius:8px; image-rendering:pixelated; } .frp span { font-weight:600; overflow:hidden; text-overflow:ellipsis; }
 .frb { display:flex; gap:8px; flex-shrink:0; } .frb .btn2 { padding:6px 12px; font-size:13px; }
 #frbtn.on { border-color:var(--orange); }
+
+/* сравнение игроков */
+.cmpf { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+.cmpf input { flex:1 1 160px; min-width:0; background:var(--bg2); color:var(--text); border:1px solid var(--line2); border-radius:10px; padding:10px 14px; font:500 15px var(--body); }
+.cmpf input:focus-visible { outline:2px solid var(--orange); outline-offset:1px; }
+.cmphead { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; text-align:center; margin-bottom:16px; }
+.cmpp { display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--text); text-decoration:none; min-width:0; }
+.cmpp img { border-radius:12px; image-rendering:pixelated; } .cmpp b { overflow-wrap:anywhere; }
+.cmpt { width:100%; table-layout:fixed; } .cmpt th { text-align:center; font-weight:500; color:var(--muted); } .cmpt td { text-align:center; }
+.cmpt td.cmpw { color:var(--orange); font-weight:600; }
+.cmpa { stroke:#ff5500; } .cmpb { stroke:var(--text); opacity:.6; } .cmpad { fill:#ff5500; } .cmpbd { fill:var(--text); opacity:.6; }
+.cmpleg { display:flex; gap:20px; flex-wrap:wrap; margin-top:12px; } .cmpleg i { display:inline-block; width:14px; height:3px; margin-inline-end:8px; vertical-align:middle; }
+.cmpleg i.a { background:#ff5500; } .cmpleg i.b { background:var(--text); opacity:.6; }
+.cmpscore { display:flex; justify-content:center; gap:12px; font-size:32px; padding:16px; }

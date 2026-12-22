@@ -13,6 +13,7 @@ import login, { refreshAccount } from "./pages/login.js";
 import profile from "./pages/profile.js";
 import clubs from "./pages/clubs.js";
 import club from "./pages/club.js";
+import compare from "./pages/compare.js";
 import { auth, regs, shop, career, payOk, payFail } from "./pages/info.js";
 import { howto, status, rules, privacy, notFound } from "./pages/static.js";
 
@@ -25,6 +26,8 @@ route("/match/:id", matchPage);
 route("/status", status);
 route("/rules", regs);
 route("/clubs", clubs);
+route("/compare", compare);
+route("/compare/:a/:b", compare);
 route("/club/:tag", club);
 route("/auth", auth);
 route("/regulations", regs);

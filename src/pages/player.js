@@ -42,7 +42,7 @@ export default async function player({ name }) {
       <div class="panel"><h2>${t("p.form")}</h2>${form ? `<div class="form">${form}</div>` : `<div class="empty">${t("p.nomatches")}</div>`}<h2 class="sub2">${t("p.badges")}</h2><div class="pad">${badges}</div></div></div>
     <div class="panel"><h2>${t("p.history")}</h2>${recent ? `<table><tbody>${recent}</tbody></table>` : `<div class="empty">${t("p.nomatches")}</div>`}</div>
     <div class="panel"><h2>${t("p.card")}</h2><div class="pad cardbox"><img src="${cardUrl}" alt="${esc(p.name)}" width="300" height="110" loading="lazy"><div><p class="muted">${t("p.cardText")}</p>
-      <div class="acts"><button class="btn2" id="cl">${t("p.copyLink")}</button><button class="btn2" id="cm">${t("p.copyMd")}</button></div></div></div></div>`;
+      <div class="acts"><button class="btn2" id="cl">${t("p.copyLink")}</button><button class="btn2" id="cm">${t("p.copyMd")}</button><a class="btn2" href="/compare?a=${enc(p.name)}" data-link style="text-decoration:none">${t("cmp.btn")}</a></div></div></div></div>`;
   try {
     const u = await me();
     if (u && u.linked && u.nick && u.nick.toLowerCase() === p.name.toLowerCase()) {
