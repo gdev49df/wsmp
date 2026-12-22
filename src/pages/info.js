@@ -31,13 +31,26 @@ export async function shop() {
   const buyBlock = u && u.linked
     ? `<form id="bf" class="lform" autocomplete="off"><label class="csearch"><input id="bn" maxlength="16" placeholder="${esc(t("sh.newNick"))}" autocapitalize="off" spellcheck="false"></label><button class="ip" type="submit" style="border:0;cursor:pointer">${t("sh.buy")}</button></form><p class="muted" id="bm"></p>`
     : gate;
+  const [prices, info] = await Promise.all([get("/shop/prices").catch(() => ({})), get("/api/cases").catch(() => ({}))]);
+  // старый воркер наборов не знает: пока он не обновлён, остаётся прежняя карточка
   const PRE = [1, 5, 10, 25];
   const coinBlock = u && u.linked
     ? `<div class="chips">${PRE.map(v => `<button type="button" class="chip" data-v="${v}">${v}</button>`).join("")}</div><form id="cf" class="lform" autocomplete="off"><label class="csearch"><input id="ca" inputmode="numeric" maxlength="6" placeholder="${esc(t("sh.coinsAmt"))}"></label><button class="ip" type="submit" style="border:0;cursor:pointer">${t("sh.coinsBuy")}</button></form><p class="muted" id="cm"></p>`
     : gate;
-  const coinCard = `<article class="item"><div class="art coin" aria-hidden="true"><div class="coinc"><span>S</span></div></div>
-      <div class="ib"><h3>Coins</h3><p class="muted">${t("sh.coinsD")}</p><div class="buy">${coinBlock}</div></div></article>`;
-  const [prices, info] = await Promise.all([get("/shop/prices").catch(() => ({})), get("/api/cases").catch(() => ({}))]);
+  const oldCard = `<article class="item"><div class="art coin" aria-hidden="true"><div class="coinc"><span>S</span></div></div>
+      <div class="ib"><h3>Coins</h3><p class="muted">${t("sh.coinsD")} 1 = 1 $</p><div class="buy">${coinBlock}</div></div></article>`;
+  const packs = prices.packs || [], linked = !!(u && u.linked);
+  const rate = Number(prices.coinUsd) / Number(prices.coinPer);
+  const coinCards = !packs.length ? oldCard : `<article class="item"><div class="art coin" aria-hidden="true"><div class="coinc"><span>S</span></div></div>
+      <div class="ib"><h3>${t("sh.coinsT")}</h3><p class="muted">${t("sh.coinsD")}</p>
+        <div class="slide"><div class="price"><b class="num" id="sn"></b><span>${t("sh.coinsW")}</span></div>
+          <input type="range" id="sr" min="${Number(prices.coinMin)}" max="${Number(prices.coinMax)}" step="${Number(prices.coinStep)}" value="500" aria-label="${esc(t("sh.coinsAmt"))}">
+          <div class="ends num"><span>${fmt(prices.coinMin)}</span><span>${fmt(prices.coinMax)}</span></div></div>
+        <div class="buy">${linked ? `<button class="ip" id="sb" type="button" style="border:0;cursor:pointer"></button>` : `<div class="price"><b class="num" id="sp" dir="ltr"></b></div>${gate}`}</div></div></article>
+    <article class="item"><div class="art coin stack" aria-hidden="true"><div class="coinc"><span>S</span></div><div class="coinc"><span>S</span></div><div class="coinc"><span>S</span></div></div>
+      <div class="ib"><h3>${t("sh.packsT")}</h3><p class="muted">${t("sh.packsD")}</p>
+        <div class="packs">${packs.map(x => { const plus = Math.round((x.coins * rate / x.price - 1) * 100); return `<button type="button" class="pk" data-v="${Number(x.coins)}"${linked ? "" : " disabled"}><b class="num">${fmt(x.coins)}</b><span>${t("sh.coinsW")}</span>${plus > 0 ? `<em class="num" dir="ltr">+${plus}%</em>` : ""}<i class="num" dir="ltr">${Number(x.price).toFixed(2)} $</i></button>`; }).join("")}</div>
+        ${linked ? "" : `<div class="buy">${gate}</div>`}</div></article>`;
   const one = Number(prices.caseCost) || 0.99, most = Number(prices.caseMax) || 10;
   const caseBlock = u && u.linked
     ? `<div class="chips">${[1, 3, 5, 10].filter(v => v <= most).map((v, i) => `<button type="button" class="chip kc${i ? "" : " on"}" data-v="${v}">${v}</button>`).join("")}</div><button class="ip" id="kb" type="button" style="border:0;cursor:pointer"></button>`
@@ -48,14 +61,14 @@ export async function shop() {
         ${odds.length ? `<div class="odds" aria-label="${esc(t("cs.odds"))}"><small>${t("cs.odds")}</small>${odds.map(c => `<div class="r-${esc(c.rarity)}"><span>${t("cs.r." + c.rarity)}</span><i><u style="width:${Math.max(2, Number(c.percent))}%"></u></i><b class="num">${Number(c.percent)}%</b></div>`).join("")}<p class="muted">${t("cs.refund", { n: Number(info.refund) || 0 })}</p></div>` : ""}
         <div class="price"><b class="num" dir="ltr">${one.toFixed(2)} $</b></div><div class="buy">${caseBlock}</div></div></article>`;
   $("#view").innerHTML = `<div class="title"><h1>${t("sh.title")}</h1><p>${t("sh.sub")}</p></div>
-    <div class="shop">${prices.caseCost && odds.length ? caseCard : ""}${coinCard}<article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>${n1}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>
+    <div class="shop">${prices.caseCost && odds.length ? caseCard : ""}${coinCards}<article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>${n1}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>
         <div class="np new"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v6a4 4 0 0 0 4 4h10"/><path d="m15 10 5 5-5 5"/></svg><span>${n2}</span></div></div>
-      <div class="ib"><h3>Change Nickname</h3><p class="muted">${t("sh.itemD")}</p>
-        <div class="price"><b class="num" dir="ltr">2.99</b><span>Coins</span><em class="muted num" dir="ltr">${t("sh.price", { n: "2.99" })}</em></div>
+      <div class="ib"><h3>${t("sh.nickT")}</h3><p class="muted">${t("sh.itemD")}</p>
+        <div class="price"><b class="num" dir="ltr">${(Number(prices.nickCost) || 2.99).toFixed(2)} $</b></div>
         <div class="buy">${buyBlock}</div></div></article></div>
     <p class="muted">${t("sh.after")}</p>`;
   bindBuy(u);
-  bindCoins(u);
+  if (packs.length) bindPacks(rate); else bindCoins();
   bindCase(one);
 }
 
@@ -123,6 +136,25 @@ function bindCase(one) {
     try { const r = await post("/shop/buy", { item: "case", amount: n }, true); location.href = r.pay_url; }
     catch (err) { b.disabled = false; toast(err.code === "payments_off" ? t("sh.e.off") : err.code === "not_linked" ? t("sh.needLink") : err.status === 401 ? t("lg.err.net") : t("sh.e.gw")); }
   };
+}
+
+function bindPacks(rate) {
+  const s = $("#sr"), btn = $("#sb");
+  const show = () => {
+    const usd = (Math.round(s.value * rate * 100) / 100).toFixed(2);
+    $("#sn").textContent = fmt(Number(s.value));
+    s.style.setProperty("--p", ((s.value - s.min) / (s.max - s.min)) * 100 + "%");
+    if (btn) btn.textContent = `${t("sh.buy")} · ${usd} $`; else $("#sp").textContent = `${usd} $`;
+  };
+  s.oninput = show; show();
+  const pay = async (el, item, amount) => {
+    el.disabled = true;
+    try { const r = await post("/shop/buy", { item, amount }, true); location.href = r.pay_url; }
+    catch (err) { el.disabled = false; toast(err.code === "payments_off" ? t("sh.e.off") : err.code === "not_linked" ? t("sh.needLink") : err.status === 401 ? t("lg.err.net") : t("sh.e.gw")); }
+  };
+  if (!btn) return;
+  btn.onclick = () => pay(btn, "coins", Number(s.value));
+  document.querySelectorAll(".pk").forEach(x => { x.onclick = () => pay(x, "pack", Number(x.dataset.v)); });
 }
 
 function bindCoins() {
