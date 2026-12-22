@@ -57,7 +57,7 @@ export async function shop() {
     : gate;
   const odds = (info.chances || []).filter(c => c.percent > 0);
   const caseCard = `<article class="item case"><div class="art caseart"><img src="/img/cosmetics/case.webp" alt="" width="480" height="360"></div>
-      <div class="ib"><h3>${t("cs.case")}</h3><p class="muted">${t("cs.caseD")}</p>
+      <div class="ib"><h3>${t("cs.case")}</h3><p class="muted">${t("cs.caseD")} <a href="/cosmetics" data-link>${t("cs.allLink")}</a></p>
         ${odds.length ? `<div class="odds" aria-label="${esc(t("cs.odds"))}"><small>${t("cs.odds")}</small>${odds.map(c => `<div class="r-${esc(c.rarity)}"><span>${t("cs.r." + c.rarity)}</span><i><u style="width:${Math.max(2, Number(c.percent))}%"></u></i><b class="num">${Number(c.percent)}%</b></div>`).join("")}<p class="muted">${t("cs.refund", { n: Number(info.refund) || 0 })}${Number(info.guarantee) > 0 ? " " + t("cs.guar", { n: Number(info.guarantee) }) : ""}</p></div>` : ""}
         <div class="price"><b class="num" dir="ltr">${one.toFixed(2)} $</b></div><div class="buy">${caseBlock}</div></div></article>`;
   $("#view").innerHTML = `<div class="title"><h1>${t("sh.title")}</h1><p>${t("sh.sub")}</p></div>

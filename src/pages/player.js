@@ -4,27 +4,33 @@ import { go } from "../router.js";
 import { bannerTools } from "../banner.js";
 import { friendsPanel, friendButton } from "../friends.js";
 import { t, locale } from "../i18n.js";
+import { card, live, CATS, byRarity } from "../cosmetics.js";
 import { $, esc, enc, head, mark, lvl, LEVELS, donut, eloChart, loading, fail, setMeta, fmtDate, ago, copy, resultTag } from "../ui.js";
 
-const COLOR = /^#[0-9a-f]{6}$/i;
-const paint = (colors) => {
-  if (colors?.[0] === "rainbow") return "linear-gradient(90deg,#ff3b30,#ff9500,#ffd60a,#34c759,#32ade6,#5e7bff,#af52de)";
-  const c = (colors || []).filter(x => COLOR.test(x));
-  return `linear-gradient(90deg,${c[0] || "#ff7a00"},${c.slice(1).join(",") || c[0] || "#ff7a00"})`;
-};
-const CATS = ["win", "kill", "trail", "aura", "color", "join"], RARE = ["common", "rare", "epic", "legendary"];
-
-/** Надетая косметика: картинка эффекта, у цвета ника - сам ник. */
+/** Надетая косметика. */
 function cosmetics(p) {
   const list = (p.cosmetics || []).filter(c => CATS.includes(c.cat));
-  if (!list.length) return "";
-  const cards = list.map(c => {
-    const r = RARE.includes(c.rarity) ? c.rarity : "common", g = paint(c.colors);
-    const art = c.cat === "color" ? `<div class="cz-nick"><span class="cz-paint" style="background-image:${g}">${esc(p.mcName || p.name)}</span></div>`
-      : `<img src="/img/cosmetics/${enc(c.cat)}-${enc(c.id)}.webp" alt="" width="480" height="360" loading="lazy" onerror="this.remove()">`;
-    return `<article class="cz r-${r}"><div class="cz-art">${art}<span class="cz-r">${t("cs.r." + r)}</span></div><div class="cz-b"><small>${t("cs." + c.cat)}</small><b class="cz-paint" style="background-image:${g}">${esc(c.name)}</b></div></article>`;
-  }).join("");
-  return `<div class="panel"><h2>${t("cs.title")}</h2><div class="pad czs">${cards}</div></div>`;
+  return list.length ? `<div class="panel"><h2>${t("cs.wornT")}</h2><div class="pad czs">${list.map(c => card(c, { nick: p.mcName || p.name })).join("")}</div></div>` : "";
+}
+
+/** Вся коллекция игрока. Вещи берутся из общего списка сервера, у игрока хранятся только их номера. */
+async function collection(p) {
+  const box = $("#coll");
+  if (!box || !p.collection?.length) return;
+  let all;
+  try { all = await get("/api/cosmetics"); } catch { return; }
+  if (!Array.isArray(all) || !box.isConnected) return;
+  const mine = new Set(p.collection), worn = new Set((p.cosmetics || []).map(c => c.cat + "." + c.id));
+  const own = all.filter(c => CATS.includes(c.cat) && mine.has(c.cat + "." + c.id)).sort(byRarity);
+  if (!own.length) return;
+  const draw = (n) => {
+    box.innerHTML = `<div class="panel"><h2>${t("cs.coll")} <span class="muted num">${t("cs.got", { n: own.length, m: all.length })}</span></h2><div class="pad"><div class="bar"><i style="width:${own.length / all.length * 100}%"></i></div>
+      <div class="czs sm">${own.slice(0, n).map(c => card(c, { nick: p.mcName || p.name, worn: worn.has(c.cat + "." + c.id) })).join("")}</div>
+      ${own.length > n ? `<button class="btn2" id="cmore" type="button">${t("cs.more", { n: own.length - n })}</button>` : ""}</div></div>`;
+    live(box);
+    const more = $("#cmore"); if (more) more.onclick = () => draw(own.length);
+  };
+  draw(8);
 }
 
 export default async function player({ name }) {
@@ -59,7 +65,7 @@ export default async function player({ name }) {
       <div class="sc g"><small>${t("p.wins")}</small><b class="win">${p.wins}</b></div><div class="sc r"><small>${t("p.losses")}</small><b class="loss">${p.losses}</b></div>
       <div class="sc"><small>${t("p.streak")}</small><b>${p.streak}</b><em>${t("p.best", { n: p.bestStreak })}</em></div>
       <div class="sc"><small>${t("p.kd")}</small><b>${kd}</b><em>${p.kills} / ${p.deaths}</em></div>${teams}</div>
-    ${cosmetics(p)}
+    ${cosmetics(p)}<div id="coll"></div>
     ${cal ? "" : `<div class="panel"><h2>${t("p.chart")}</h2><div class="pad">${eloChart(p.history)}</div></div>`}
     <div class="two"><div class="panel"><h2>${t("p.wl")}</h2><div class="donutw"><div class="dn">${donut(p.wins, p.losses, p.draws)}<b>${p.winRate}%</b></div>
       <div class="lg"><div><i style="background:#3ddc84"></i>${t("p.wins")}: ${p.wins}</div><div><i style="background:#ff5d5d"></i>${t("p.losses")}: ${p.losses}</div><div><i style="background:#777"></i>${t("p.draws")}: ${p.draws}</div></div></div></div>
@@ -67,6 +73,8 @@ export default async function player({ name }) {
     <div class="panel"><h2>${t("p.history")}</h2>${recent ? `<table><tbody>${recent}</tbody></table>` : `<div class="empty">${t("p.nomatches")}</div>`}</div>
     <div class="panel"><h2>${t("p.card")}</h2><div class="pad cardbox"><img src="${cardUrl}" alt="${esc(p.name)}" width="300" height="110" loading="lazy"><div><p class="muted">${t("p.cardText")}</p>
       <div class="acts"><button class="btn2" id="cl">${t("p.copyLink")}</button><button class="btn2" id="cm">${t("p.copyMd")}</button><a class="btn2" href="/compare?a=${enc(p.name)}" data-link style="text-decoration:none">${t("cmp.btn")}</a></div></div></div></div>`;
+  live($("#view"));
+  collection(p);
   try {
     const u = await me();
     if (u && u.linked && u.nick && u.nick.toLowerCase() === p.name.toLowerCase()) {

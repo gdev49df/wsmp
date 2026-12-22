@@ -1,0 +1,40 @@
+// Карточки косметики: одинаковые в профиле, в коллекции и на странице всей косметики.
+// Список вещей приходит с сервера, поэтому новое из игры появляется само; без картинки рисуется запасная из цветов вещи.
+import { t } from "./i18n.js";
+import { esc, enc, fmt } from "./ui.js";
+
+const COLOR = /^#[0-9a-f]{6}$/i;
+const BOW = ["#ff3b30", "#ff9500", "#ffd60a", "#34c759", "#32ade6", "#5e7bff", "#af52de"];
+export const CATS = ["win", "kill", "trail", "aura", "color", "join"], RARE = ["common", "rare", "epic", "legendary"];
+
+const list = (colors) => {
+  const c = colors?.[0] === "rainbow" ? BOW : (colors || []).filter(x => COLOR.test(x));
+  return c.length > 1 ? c : [c[0] || "#ff7a00", c[0] || "#ff7a00"];
+};
+const paint = (colors) => `linear-gradient(90deg,${list(colors).join(",")})`;
+
+/** o: nick - чей ник показать для цвета ника, small - без подписи о цене, worn - надето сейчас. */
+export function card(c, o = {}) {
+  const r = RARE.includes(c.rarity) ? c.rarity : "common", g = paint(c.colors), two = list(c.colors);
+  const art = c.cat === "color" ? `<div class="cz-nick"><span class="cz-paint" style="background-image:${g}">${esc(o.nick || "Nickname")}</span></div>`
+    : `<img src="/img/cosmetics/${enc(c.cat)}-${enc(c.id)}.webp?v=2" alt="" width="480" height="360" loading="lazy" data-live="/img/cosmetics/live/${enc(c.cat)}-${enc(c.id)}.webp?v=2" onerror="this.parentNode.classList.add('noimg');this.remove()">`;
+  return `<article class="cz r-${r}"><div class="cz-art" style="--c1:${two[0]};--c2:${two[two.length - 1]}">${art}<span class="cz-r">${t("cs.r." + r)}</span>${o.worn ? `<span class="cz-w">${t("cs.worn")}</span>` : ""}</div>
+    <div class="cz-b"><small>${t("cs." + c.cat)}</small><b class="cz-paint" style="background-image:${g}">${esc(c.name)}</b>${o.price ? `<span class="cz-p num">${fmt(c.price)} ${t("sh.coinsW")}</span>` : ""}</div></article>`;
+}
+
+let seen;
+/** Картинки оживают, когда попадают на экран, и замирают за его пределами. Если движение отключено в системе, остаются неподвижными. */
+export function live(root) {
+  if (!root || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  seen ||= new IntersectionObserver((list) => list.forEach(({ target: i, isIntersecting: on }) => {
+    i.dataset.on = on ? "1" : "";
+    if (!on) { if (i.dataset.still) i.src = i.dataset.still; return; }
+    const next = new Image();
+    next.onload = () => { if (i.dataset.on && i.isConnected) { i.dataset.still ||= i.getAttribute("src"); i.src = i.dataset.live; } };
+    next.src = i.dataset.live;                    // нет анимации - остаётся обычная картинка
+  }), { rootMargin: "60px" });
+  root.querySelectorAll("img[data-live]").forEach(i => seen.observe(i));
+}
+
+/** Самое редкое вперёд. */
+export const byRarity = (a, b) => RARE.indexOf(b.rarity) - RARE.indexOf(a.rarity) || (b.price || 0) - (a.price || 0);

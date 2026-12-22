@@ -8,6 +8,7 @@ export default {
   "ui.theme": "切换主题", "ui.lang": "语言", "ui.skip": "跳到内容", "d": "天",
   "foot.rules": "规则", "foot.privacy": "隐私", "foot.status": "服务器状态",
   "foot.server": "服务器", "foot.copyIp": "复制地址", "foot.lang": "语言", "foot.c1": "游戏", "foot.c2": "信息", "foot.copy": "© 2026 W-SMP. 保留所有权利", "foot.tag": "Minecraft 游戏服务器",
+  "cs.wornT": "当前佩戴", "cs.worn": "已佩戴", "cs.coll": "收藏", "cs.got": "{n} / {m}", "cs.more": "再显示 {n} 个", "cs.all": "全部", "cs.pageD": "游戏中的所有物品。在服务器输入 /cosmetics 购买和预览。", "cs.none": "服务器发送后将显示列表。", "cs.allLink": "查看所有物品",
   "gd.m5": "拒绝已匹配的比赛会锁定匹配和单挑 1 分钟，之后为 5 和 15 分钟", "p.upd": "更新于{t}", "cs.guar": "连续开箱最迟第 {n} 个必出史诗或更高品质。",
   "sh.coinsT": "游戏币", "sh.coinsW": "币", "sh.packsT": "游戏币礼包", "sh.packsD": "礼包越大，同样的钱得到的币越多。", "sh.nickT": "修改昵称",
   "cs.title": "装饰", "cs.win": "胜利特效", "cs.kill": "击杀特效", "cs.trail": "足迹", "cs.aura": "光环", "cs.color": "昵称颜色", "cs.join": "进服提示", "cs.r.common": "普通", "cs.r.rare": "稀有", "cs.r.epic": "史诗", "cs.r.legendary": "传说", "cs.case": "W-SMP 箱子", "cs.caseD": "随机获得一件装饰：特效、足迹、光环、翅膀或昵称颜色。不影响战斗，在游戏内开启。", "cs.odds": "概率", "cs.refund": "如果已拥有该物品，将以游戏币返还其价格的 {n}%。",
