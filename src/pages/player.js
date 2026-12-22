@@ -19,7 +19,7 @@ export default async function player({ name }) {
   const lo = LEVELS[p.level - 1], hi = LEVELS[p.level];
   const prog = hi ? Math.max(0, Math.min(100, (p.elo - lo) / (hi - lo) * 100)) : 100;
   const kd = p.deaths ? (p.kills / p.deaths).toFixed(2) : p.kills;
-  const badges = p.badges.filter(b => b.icon).map(b => `<span class="badge" style="color:${esc(b.color)}">${esc(b.icon)} ${esc(b.title)} <span class="muted">${t("s.title", { n: b.season })}</span></span>`).join("") || `<span class="muted">${t("p.nobadges")}</span>`;
+  const badges = p.badges.filter(b => b.icon).map(b => `<span class="badge" style="color:${esc(b.color)}">${esc(b.icon)} ${esc(b.title)} ${b.tournament ? "" : `<span class="muted">${t("s.title", { n: b.season })}</span>`}</span>`).join("") || `<span class="muted">${t("p.nobadges")}</span>`;
   const form = p.recent.slice(0, 5).map(r => `<span class="${r.result === "win" ? "w" : r.result === "loss" ? "l" : "d"}" title="${t("r." + r.result)}">${r.result === "win" ? "W" : r.result === "loss" ? "L" : "D"}</span>`).join("");
   const recent = p.recent.map(r => `<tr class="row" data-href="/match/${r.id}"><td>${resultTag(r.result)}</td>
     <td>${r.opponents.map(esc).join(", ")}</td><td class="num ${r.delta >= 0 ? "win" : "loss"}"><b>${r.delta >= 0 ? "+" : ""}${r.delta}</b></td>

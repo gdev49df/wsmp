@@ -14,6 +14,7 @@ import profile from "./pages/profile.js";
 import clubs from "./pages/clubs.js";
 import club from "./pages/club.js";
 import compare from "./pages/compare.js";
+import tournament from "./pages/tournament.js";
 import { auth, regs, shop, career, payOk, payFail } from "./pages/info.js";
 import { howto, status, rules, privacy, notFound } from "./pages/static.js";
 
@@ -27,6 +28,7 @@ route("/status", status);
 route("/rules", regs);
 route("/clubs", clubs);
 route("/compare", compare);
+route("/tournament", tournament);
 route("/compare/:a/:b", compare);
 route("/club/:tag", club);
 route("/auth", auth);

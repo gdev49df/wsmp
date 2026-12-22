@@ -687,3 +687,17 @@ footer { border-top:0; background:var(--bg2); }
 .cmpleg { display:flex; gap:20px; flex-wrap:wrap; margin-top:12px; } .cmpleg i { display:inline-block; width:14px; height:3px; margin-inline-end:8px; vertical-align:middle; }
 .cmpleg i.a { background:#ff5500; } .cmpleg i.b { background:var(--text); opacity:.6; }
 .cmpscore { display:flex; justify-content:center; gap:12px; font-size:32px; padding:16px; }
+
+/* турнирная сетка */
+.bracket { display:flex; gap:16px; overflow-x:auto; padding-bottom:12px; direction:ltr; }
+.bround { flex:1 0 200px; display:flex; flex-direction:column; }
+.bround h3 { font:600 14px var(--body); color:var(--muted); margin-bottom:12px; }
+.bgames { flex:1; display:flex; flex-direction:column; justify-content:space-around; gap:12px; }
+.bgame { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:4px; }
+.bgame.live { border-color:var(--orange); }
+.bgame em { display:block; font-style:normal; font-size:12px; color:var(--orange); padding:0 8px 4px; }
+.tp { display:flex; align-items:center; gap:8px; min-height:32px; padding:4px 8px; color:var(--text); border-radius:8px; }
+.tp img { border-radius:4px; }
+.tp.won { font-weight:600; background:var(--bg2); }
+.tp.out, .tp.empty-slot { color:var(--muted); }
+.tlist { display:flex; flex-wrap:wrap; gap:8px; }
