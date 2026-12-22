@@ -14,7 +14,7 @@ export const fmtTime = (ts) => new Date(ts).toLocaleString(locale(), { day: "2-d
 export const fmtDur = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 export function lvl(n, color, size = 34) {
-  const r = 15, c = 2 * Math.PI * r, f = (n / 10) * c;
+  const r = 15, c = 2 * Math.PI * r, f = (n / 10 || 0) * c;
   return `<span class="lvi" style="--s:${size}px"><svg viewBox="0 0 36 36" aria-hidden="true">
     <circle cx="18" cy="18" r="${r}" fill="none" style="stroke:var(--track)" stroke-width="3"/>
     <circle cx="18" cy="18" r="${r}" fill="none" stroke="${esc(color)}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${f} ${c}"/>

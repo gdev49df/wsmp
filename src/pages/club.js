@@ -14,7 +14,7 @@ export default async function club({ tag }) {
   const rows = c.members.map((m, i) => `<tr class="row" data-href="/player/${enc(m.name)}"><td class="rk num">${i + 1}</td>
     <td><a class="who" href="/player/${enc(m.name)}" data-link><img src="${head(m.name, 32)}" alt="" width="32" height="32" loading="lazy"><span>${esc(m.name)}</span></a></td>
     <td class="hide-m"><span class="tag mode">${t("cl.r." + m.role)}</span></td>
-    <td>${lvl(m.level, m.levelColor, 30)}</td><td class="num eloc">${m.elo}</td>
+    <td>${m.calibration ? lvl("?", "#8a8a8a", 30) : lvl(m.level, m.levelColor, 30)}</td><td class="num eloc">${m.calibration ? "—" : m.elo}</td>
     <td class="num hide-m"><span class="win">${m.wins}</span> / <span class="loss">${m.losses}</span></td><td class="num">${m.winRate}%</td></tr>`).join("");
   const cmd = `/club join ${c.tag}`;
   const join = c.open

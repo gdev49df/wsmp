@@ -52,10 +52,11 @@ export default async function compare({ a = "", b = "" } = {}) {
   }
   const [p, o] = res.map((r) => r.value);
   setMeta(`${p.name} vs ${o.name}`);
-  const who = (x) => `<a class="cmpp" href="/player/${enc(x.name)}" data-link><img src="${head(x.name, 96)}" alt="" width="72" height="72"><b>${esc(x.name)}</b>${lvl(x.level, x.levelColor, 44)}</a>`;
+  const who = (x) => `<a class="cmpp" href="/player/${enc(x.name)}" data-link><img src="${head(x.name, 96)}" alt="" width="72" height="72"><b>${esc(x.name)}</b>${x.calibration ? lvl("?", "#8a8a8a", 44) : lvl(x.level, x.levelColor, 44)}</a>`;
   const kd = (x) => (x.deaths ? x.kills / x.deaths : x.kills);
   // [подпись, значение 1, значение 2, меньше = лучше, как показать]
-  const rows = [["Elo", p.elo, o.elo], [t("p.place"), p.rank, o.rank, true, (v) => "#" + v], [t("p.games"), p.games, o.games],
+  const hid = p.calibration || o.calibration;
+  const rows = [...(hid ? [] : [["Elo", p.elo, o.elo], [t("p.place"), p.rank, o.rank, true, (v) => "#" + v]]), [t("p.games"), p.games, o.games],
     [t("p.winrate"), p.winRate, o.winRate, false, (v) => v + "%"], [t("p.wins"), p.wins, o.wins], [t("p.losses"), p.losses, o.losses, true],
     [t("p.streak"), p.streak, o.streak], [t("p.kd"), kd(p), kd(o), false, (v) => v.toFixed(2)]];
   const table = rows.map(([label, v1, v2, low, f]) => {
@@ -70,7 +71,7 @@ export default async function compare({ a = "", b = "" } = {}) {
     : `<div class="empty">${t("cmp.h2hNone")}</div>`;
   $("#view").innerHTML = `${top}${form(a, b)}
     <div class="panel"><div class="pad"><div class="cmphead">${who(p)}<span class="muted">vs</span>${who(o)}</div><table class="cmpt"><tbody>${table}</tbody></table></div></div>
-    <div class="panel"><h2>${t("p.chart")}</h2><div class="pad">${chart(p, o)}</div></div>
+    ${hid ? "" : `<div class="panel"><h2>${t("p.chart")}</h2><div class="pad">${chart(p, o)}</div></div>`}
     <div class="panel"><h2>${t("cmp.h2h")}</h2>${meet}<div class="pad muted">${t("cmp.h2hNote")}</div></div>`;
   bind();
 }

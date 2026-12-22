@@ -15,7 +15,9 @@ export default async function player({ name }) {
     $("#view").innerHTML = e.status === 404 ? fail(t("p.nf.t", { n: esc(name) }), t("p.nf.s")) : fail(t("ui.err.title"), t("ui.err.text"));
     return;
   }
-  setMeta(p.name, `${p.name} — Elo ${p.elo}, ${t("p.level", { n: p.level })}, #${p.rank}`);
+  const cal = p.calibration;
+  const calText = cal ? t("p.calib", { n: cal }) : "";
+  setMeta(p.name, cal ? `${p.name} — ${calText}` : `${p.name} — Elo ${p.elo}, ${t("p.level", { n: p.level })}, #${p.rank}`);
   const lo = LEVELS[p.level - 1], hi = LEVELS[p.level];
   const prog = hi ? Math.max(0, Math.min(100, (p.elo - lo) / (hi - lo) * 100)) : 100;
   const kd = p.deaths ? (p.kills / p.deaths).toFixed(2) : p.kills;
@@ -28,15 +30,15 @@ export default async function player({ name }) {
   const cardUrl = `${apiBase}/card/${enc(p.name)}.svg`, pageUrl = location.origin + "/player/" + enc(p.name);
   $("#view").innerHTML = `<div class="cover"><div class="bg" id="bnbg"><img class="bnimg" id="bnimg" alt="" src="${apiBase}/banner/${enc(p.name.toLowerCase())}.jpg" onload="this.parentNode.classList.add('has-bn')" onerror="this.remove()"></div>
     <div class="in"><img class="big" style="--lc:${esc(p.levelColor)}" src="${head(p.name, 128)}" alt="" width="112" height="112">
-      <div class="nm"><h1>${mark(p)} ${esc(p.name)}</h1><div class="sub">${t("p.place")}: <b>#${p.rank}</b></div></div>
-      <div class="right">${lvl(p.level, p.levelColor, 64)}<div class="eloBox"><div class="e">${p.elo}</div><div class="l">Elo</div></div></div></div>
-    <div class="prog"><div class="row2"><span>${t("p.level", { n: p.level })}</span><span>${hi ? t("p.toNext", { n: hi - p.elo, l: p.level + 1 }) : t("p.max")}</span></div><div class="track"><i style="width:${prog}%"></i></div></div></div>
+      <div class="nm"><h1>${mark(p)} ${esc(p.name)}</h1><div class="sub">${cal ? calText : `${t("p.place")}: <b>#${p.rank}</b>`}</div></div>
+      <div class="right">${cal ? lvl("?", "#8a8a8a", 64) : lvl(p.level, p.levelColor, 64)}<div class="eloBox"><div class="e">${cal ? "—" : p.elo}</div><div class="l">Elo</div></div></div></div>
+    ${cal ? "" : `<div class="prog"><div class="row2"><span>${t("p.level", { n: p.level })}</span><span>${hi ? t("p.toNext", { n: hi - p.elo, l: p.level + 1 }) : t("p.max")}</span></div><div class="track"><i style="width:${prog}%"></i></div></div>`}</div>
     <div class="cards">
       <div class="sc"><small>${t("p.games")}</small><b>${p.games}</b></div><div class="sc o"><small>${t("p.winrate")}</small><b>${p.winRate}%</b></div>
       <div class="sc g"><small>${t("p.wins")}</small><b class="win">${p.wins}</b></div><div class="sc r"><small>${t("p.losses")}</small><b class="loss">${p.losses}</b></div>
       <div class="sc"><small>${t("p.streak")}</small><b>${p.streak}</b><em>${t("p.best", { n: p.bestStreak })}</em></div>
       <div class="sc"><small>${t("p.kd")}</small><b>${kd}</b><em>${p.kills} / ${p.deaths}</em></div>${teams}</div>
-    <div class="panel"><h2>${t("p.chart")}</h2><div class="pad">${eloChart(p.history)}</div></div>
+    ${cal ? "" : `<div class="panel"><h2>${t("p.chart")}</h2><div class="pad">${eloChart(p.history)}</div></div>`}
     <div class="two"><div class="panel"><h2>${t("p.wl")}</h2><div class="donutw"><div class="dn">${donut(p.wins, p.losses, p.draws)}<b>${p.winRate}%</b></div>
       <div class="lg"><div><i style="background:#3ddc84"></i>${t("p.wins")}: ${p.wins}</div><div><i style="background:#ff5d5d"></i>${t("p.losses")}: ${p.losses}</div><div><i style="background:#777"></i>${t("p.draws")}: ${p.draws}</div></div></div></div>
       <div class="panel"><h2>${t("p.form")}</h2>${form ? `<div class="form">${form}</div>` : `<div class="empty">${t("p.nomatches")}</div>`}<h2 class="sub2">${t("p.badges")}</h2><div class="pad">${badges}</div></div></div>

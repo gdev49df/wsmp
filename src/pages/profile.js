@@ -23,7 +23,7 @@ export default async function profile() {
     body = `<h2 style="font:700 20px var(--body);margin:0 0 6px">${t("pf.link.t")}</h2><p class="muted">${t("pf.link.s")}</p>
       <div id="lk"><button class="ip" id="lkb" style="border:0;cursor:pointer">${t("pf.link.get")}</button></div><p class="muted" id="lkm"></p>`;
   } else if (p) {
-    body = `<div class="cards"><div class="sc o"><small>Elo</small><b class="num">${p.elo}</b></div><div class="sc"><small>${t("pf.rank")}</small><b class="num">#${p.rank}</b></div><div class="sc"><small>${t("pf.level")}</small><b class="num">${p.level}</b></div><div class="sc"><small>${t("p.winrate")}</small><b class="num">${p.winRate}%</b></div></div>`;
+    body = `<div class="cards"><div class="sc o"><small>Elo</small><b class="num">${p.calibration ? "—" : p.elo}</b></div><div class="sc"><small>${t("pf.rank")}</small><b class="num">${p.calibration ? "—" : "#" + p.rank}</b></div><div class="sc"><small>${t("pf.level")}</small><b class="num">${p.calibration ? p.calibration : p.level}</b></div><div class="sc"><small>${t("p.winrate")}</small><b class="num">${p.winRate}%</b></div></div>`;
   } else body = `<p class="muted">${t("pf.none")}</p>`;
   $("#view").innerHTML = `<div class="title"><h1>${t("pf.title")}</h1></div>
     <div class="panel"><div class="pad"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${avatar}
