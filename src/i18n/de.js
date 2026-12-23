@@ -8,6 +8,7 @@ export default {
   "ui.theme": "Design wechseln", "ui.lang": "Sprache", "ui.skip": "Zum Inhalt", "d": "T",
   "foot.rules": "Regeln", "foot.privacy": "Datenschutz", "foot.status": "Serverstatus",
   "foot.server": "Server", "foot.copyIp": "Adresse kopieren", "foot.lang": "Sprache", "foot.c1": "Spiel", "foot.c2": "Informationen", "foot.copy": "© 2026 W-SMP. Alle Rechte vorbehalten", "foot.tag": "Minecraft-Spielserver",
+  "cs.quests": "Erfolge",
   "cs.wornT": "Jetzt angelegt", "cs.worn": "Angelegt", "cs.coll": "Sammlung", "cs.got": "{n} von {m}", "cs.more": "{n} weitere zeigen", "cs.all": "Alle", "cs.pageD": "Alle Gegenstände aus dem Spiel. Kaufen und ansehen mit /cosmetics auf dem Server.", "cs.none": "Die Liste erscheint, sobald der Server sie sendet.", "cs.allLink": "Alle Gegenstände ansehen",
   "gd.m5": "Wer ein gefundenes Match ablehnt, ist für Suche und Duelle 1, dann 5 und 15 Minuten gesperrt", "p.upd": "Aktualisiert {t}", "cs.guar": "Ein epischer Gegenstand oder besser kommt spätestens im {n}. Case in Folge.",
   "sh.coinsT": "Währung", "sh.coinsW": "Coins", "sh.packsT": "Währungspakete", "sh.packsD": "Je größer das Paket, desto mehr Coins fürs gleiche Geld.", "sh.nickT": "Namensänderung",

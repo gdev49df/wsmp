@@ -747,6 +747,7 @@ footer { border-top:0; background:var(--bg2); }
 .czs.sm { grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; } .czs.sm .cz-b b { font-size:14px; } .czs.sm .cz-nick { font-size:18px; }
 .cz-w { position:absolute; bottom:10px; inset-inline-start:10px; background:var(--orange); color:#0b0b0b; border-radius:7px; padding:3px 9px; font-weight:700; font-size:12px; }
 .cz-p { margin-top:4px; font-size:13px; color:#ffc21f; }
+.cz-q { display:block; margin-top:4px; font-size:13px; line-height:1.35; color:#ffc21f; }
 .cz-art.noimg { background:radial-gradient(circle at 50% 50%, var(--c1) 0 5%, transparent 34%), radial-gradient(circle at 34% 64%, var(--c2), transparent 26%), radial-gradient(circle at 68% 36%, var(--c2), transparent 26%), #0d0d10; }
 #coll .bar { height:6px; border-radius:4px; background:var(--track); overflow:hidden; margin-bottom:16px; } #coll .bar i { display:block; height:100%; background:var(--orange); border-radius:4px; }
 #coll .btn2 { margin-top:14px; } .item .ib p a { color:var(--orange); }

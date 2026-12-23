@@ -8,6 +8,7 @@ export default {
   "ui.theme": "Changer de thème", "ui.lang": "Langue", "ui.skip": "Aller au contenu", "d": "j",
   "foot.rules": "Règles", "foot.privacy": "Confidentialité", "foot.status": "Statut du serveur",
   "foot.server": "Serveur", "foot.copyIp": "Copier l'adresse", "foot.lang": "Langue", "foot.c1": "Jeu", "foot.c2": "Informations", "foot.copy": "© 2026 W-SMP. Tous droits réservés", "foot.tag": "Serveur de jeu Minecraft",
+  "cs.quests": "Succès",
   "cs.wornT": "Porté en ce moment", "cs.worn": "Porté", "cs.coll": "Collection", "cs.got": "{n} sur {m}", "cs.more": "Afficher {n} de plus", "cs.all": "Tout", "cs.pageD": "Tous les objets du jeu. Achat et aperçu avec /cosmetics sur le serveur.", "cs.none": "La liste apparaîtra quand le serveur l'enverra.", "cs.allLink": "Voir tous les objets",
   "gd.m5": "Refuser un match trouvé bloque la recherche et les duels 1, puis 5 et 15 minutes", "p.upd": "Mis à jour {t}", "cs.guar": "Un objet épique ou mieux tombe au plus tard à la {n}e caisse d'affilée.",
   "sh.coinsT": "Monnaie", "sh.coinsW": "coins", "sh.packsT": "Packs de monnaie", "sh.packsD": "Plus le pack est grand, plus tu as de coins pour le même prix.", "sh.nickT": "Changement de pseudo",

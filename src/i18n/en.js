@@ -8,6 +8,7 @@ export default {
   "ui.theme": "Toggle theme", "ui.lang": "Language", "ui.skip": "Skip to content", "d": "d",
   "foot.rules": "Rules", "foot.privacy": "Privacy", "foot.status": "Server status",
   "foot.server": "Server", "foot.copyIp": "Copy address", "foot.lang": "Language", "foot.c1": "Game", "foot.c2": "Information", "foot.copy": "© 2026 W-SMP. All rights reserved", "foot.tag": "Minecraft game server",
+  "cs.quests": "Achievements",
   "cs.wornT": "Wearing now", "cs.worn": "Worn", "cs.coll": "Collection", "cs.got": "{n} of {m}", "cs.more": "Show {n} more", "cs.all": "All", "cs.pageD": "Every item in the game. Buy and preview with /cosmetics on the server.", "cs.none": "The list appears once the server sends it.", "cs.allLink": "See all items",
   "gd.m5": "Declining a found match locks search and duels for 1, then 5 and 15 minutes", "p.upd": "Updated {t}", "cs.guar": "An epic item or better drops within {n} cases in a row.",
   "sh.coinsT": "Currency", "sh.coinsW": "coins", "sh.packsT": "Currency packs", "sh.packsD": "The bigger the pack, the more coins for the same money.", "sh.nickT": "Nickname change",
