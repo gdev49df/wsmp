@@ -17,7 +17,7 @@ const paint = (colors) => `linear-gradient(90deg,${list(colors).join(",")})`;
 export function card(c, o = {}) {
   const r = RARE.includes(c.rarity) ? c.rarity : "common", g = paint(c.colors), two = list(c.colors);
   const art = c.cat === "color" ? `<div class="cz-nick"><span class="cz-paint" style="background-image:${g}">${esc(o.nick || "Nickname")}</span></div>`
-    : `<img src="/img/cosmetics/${enc(c.cat)}-${enc(c.id)}.webp?v=2" alt="" width="480" height="360" loading="lazy" data-live="/img/cosmetics/live/${enc(c.cat)}-${enc(c.id)}.webp?v=2" onerror="this.parentNode.classList.add('noimg');this.remove()">`;
+    : `<img src="/img/cosmetics/${enc(c.cat)}-${enc(c.id)}.webp?v=3" alt="" width="480" height="360" loading="lazy" data-live="/img/cosmetics/live/${enc(c.cat)}-${enc(c.id)}.webp?v=3" onerror="this.parentNode.classList.add('noimg');this.remove()">`;
   return `<article class="cz r-${r}"><div class="cz-art" style="--c1:${two[0]};--c2:${two[two.length - 1]}">${art}<span class="cz-r">${t("cs.r." + r)}</span>${o.worn ? `<span class="cz-w">${t("cs.worn")}</span>` : ""}</div>
     <div class="cz-b"><small>${t("cs." + c.cat)}</small><b class="cz-paint" style="background-image:${g}">${esc(c.name)}</b>${o.price ? `<span class="cz-p num">${fmt(c.price)} ${t("sh.coinsW")}</span>` : ""}</div></article>`;
 }
