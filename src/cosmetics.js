@@ -6,7 +6,7 @@ import { esc, enc, fmt } from "./ui.js";
 const COLOR = /^#[0-9a-f]{6}$/i;
 const BOW = ["#ff3b30", "#ff9500", "#ffd60a", "#34c759", "#32ade6", "#5e7bff", "#af52de"];
 // последние четыре - прежние разделы: их ещё присылает сервер со старой версией W-Cosmetics
-export const CATS = ["title", "shot", "kill", "hat", "wings", "join", "win", "trail", "aura", "color"], RARE = ["common", "rare", "epic", "legendary"];
+export const CATS = ["title", "shot", "kill", "hat", "join", "win", "trail", "aura", "color"], RARE = ["common", "rare", "epic", "legendary"];
 
 /** Название раздела. «cs.title» занято заголовком страницы, поэтому у титула свой ключ. */
 export const catName = (c) => t(c === "title" ? "cs.tag" : "cs." + c);
