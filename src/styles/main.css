@@ -752,3 +752,24 @@ footer { border-top:0; background:var(--bg2); }
 #coll .bar { height:6px; border-radius:4px; background:var(--track); overflow:hidden; margin-bottom:16px; } #coll .bar i { display:block; height:100%; background:var(--orange); border-radius:4px; }
 #coll .btn2 { margin-top:14px; } .item .ib p a { color:var(--orange); }
 @media (max-width:560px) { .czs.sm { grid-template-columns:1fr 1fr; } }
+
+/* подписки: одна кнопка-срок на три карточки, цвет берётся из значка подписки в игре */
+.subs { margin-bottom:40px; } .sbh { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 24px; margin-bottom:20px; }
+.sbh h2 { font:700 26px/1.2 var(--display); letter-spacing:-.02em; margin:0; } .sbh p { margin:6px 0 0; }
+.sbt { display:flex; gap:4px; padding:4px; border-radius:14px; background:var(--panel); }
+.sbt button { min-height:44px; padding:0 16px; border:0; border-radius:10px; background:none; color:var(--muted); font:600 15px/1.2 var(--body); cursor:pointer; white-space:nowrap; transition:background-color .15s,color .15s; }
+.sbt button:hover { color:var(--text); } .sbt button.on { background:var(--orange); color:var(--on-orange); }
+.sbt em { font-style:normal; font-size:13px; color:var(--win); } .sbt span { margin-inline-end:6px; } .sbt span:has(+ em:empty) { margin:0; } .sbt em:empty { display:none; } .sbt .on em { color:inherit; }
+.sbt button:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
+.sbg { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.sbc { display:flex; flex-direction:column; overflow:hidden; border-radius:var(--rc); background:var(--panel); }
+.s-plus { --s:#4aa3f6; } .s-premium { --s:#f0ac2e; } .s-elite { --s:#f4476f; }
+.sbc img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:50% 0; }
+.sbb { flex:1; display:flex; flex-direction:column; padding:22px 24px 24px; } .sbb h3 { margin:0; font:700 22px/1.2 var(--display); letter-spacing:-.01em; }
+.sbp { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin:10px 0 0; } .sbp b { font:700 32px/1.1 var(--display); letter-spacing:-.02em; } .sbp span { color:var(--muted); font-size:14px; }
+.sbc ul { list-style:none; margin:20px 0 24px; padding:0; display:grid; gap:10px; } .sbc li { position:relative; padding-inline-start:22px; line-height:1.4; }
+.sbc li::before { content:""; position:absolute; inset-inline-start:0; top:.45em; width:9px; height:9px; background:var(--s); }
+.sbs { margin:auto 0 12px; font-size:14px; } .sbc .ip { margin-top:auto; width:100%; border:0; cursor:pointer; text-align:center; justify-content:center; } .sbs:not([hidden]) + .ip { margin-top:0; }
+.sbc .ip[hidden] { display:none; } .sbn { margin:16px 0 0; font-size:14px; }
+@media (max-width:900px) { .sbg { grid-template-columns:1fr; max-width:520px; margin-inline:auto; } .sbh > * { width:100%; } }
+@media (max-width:620px) { .sbt { display:grid; grid-template-columns:repeat(6,1fr); } .sbt button { grid-column:span 2; padding:6px 4px; } .sbt button:nth-child(n+4) { grid-column:span 3; } .sbt span { display:block; margin:0; } .sbc img { aspect-ratio:16/10; } .sbb { padding:20px; } }

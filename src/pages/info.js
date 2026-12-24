@@ -1,6 +1,7 @@
 import { get, post, me } from "../api.js";
 import { t } from "../i18n.js";
 import { $, esc, fmt, setMeta, copy, dropdown, toast } from "../ui.js";
+import { subsBlock, bindSubs } from "./subs.js";
 
 export async function auth() {
   setMeta(t("au.title"));
@@ -61,13 +62,14 @@ export async function shop() {
         ${odds.length ? `<div class="odds" aria-label="${esc(t("cs.odds"))}"><small>${t("cs.odds")}</small>${odds.map(c => `<div class="r-${esc(c.rarity)}"><span>${t("cs.r." + c.rarity)}</span><i><u style="width:${Math.max(2, Number(c.percent))}%"></u></i><b class="num">${Number(c.percent)}%</b></div>`).join("")}<p class="muted">${t("cs.refund", { n: Number(info.refund) || 0 })}${Number(info.guarantee) > 0 ? " " + t("cs.guar", { n: Number(info.guarantee) }) : ""}</p></div>` : ""}
         <div class="price"><b class="num" dir="ltr">${one.toFixed(2)} $</b></div><div class="buy">${caseBlock}</div></div></article>`;
   $("#view").innerHTML = `<div class="title"><h1>${t("sh.title")}</h1><p>${t("sh.sub")}</p></div>
-    <div class="shop">${prices.caseCost && odds.length ? caseCard : ""}${coinCards}<article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>${n1}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>
+    ${subsBlock(prices, linked ? "" : gate)}<div class="shop">${prices.caseCost && odds.length ? caseCard : ""}${coinCards}<article class="item"><div class="art nick" aria-hidden="true"><div class="np old"><span>${n1}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8a5 5 0 0 1 5 5v8"/><path d="m13 14 5 5 5-5" transform="translate(-4 0)"/></svg></div>
         <div class="np new"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v6a4 4 0 0 0 4 4h10"/><path d="m15 10 5 5-5 5"/></svg><span>${n2}</span></div></div>
       <div class="ib"><h3>${t("sh.nickT")}</h3><p class="muted">${t("sh.itemD")}</p>
         <div class="price"><b class="num" dir="ltr">${(Number(prices.nickCost) || 2.99).toFixed(2)} $</b></div>
         <div class="buy">${buyBlock}</div></div></article></div>
     <p class="muted">${t("sh.after")}</p>`;
   bindBuy(u);
+  bindSubs(prices, linked);
   if (packs.length) bindPacks(rate); else bindCoins();
   bindCase(one);
 }

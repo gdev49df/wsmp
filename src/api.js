@@ -61,4 +61,11 @@ export async function me(force = false) {
     return (meCache = await r.json());
   } catch { return null; }
 }
+/** Личные данные по токену; при сбое пусто: страница обойдётся без них. */
+export async function mine(path) {
+  try {
+    const r = await fetch(API + path, { headers: { Authorization: "Bearer " + token() }, cache: "no-store" });
+    return r.ok ? await r.json() : {};
+  } catch { return {}; }
+}
 export function forgetMe() { meCache = undefined; }

@@ -1,4 +1,5 @@
 export default {
+  "sb.title": "订阅", "sb.sub": "选择期限：时间越长，每月越便宜。", "sb.term": "订阅期限", "sb.m1": "1 个月", "sb.m3": "3 个月", "sb.m6": "6 个月", "sb.m12": "1 年", "sb.m0": "永久", "sb.alt": "拥有 {n} 订阅的玩家", "sb.once": "一次付款，永不过期", "sb.per1": "每月", "sb.perM": "相当于每月 {p}", "sb.note": "付款后几分钟内订阅会在游戏中生效。不会自动续费。再次付款时天数会累加。", "sb.till": "有效期至 {d}", "sb.ever": "你已拥有永久订阅", "sb.more": "续期", "sb.p1": "聊天、TAB 和头顶显示 Plus 徽章", "sb.p2": "彩色昵称", "sb.p3": "游戏内全部个人资料背景", "sb.r1": "包含 Plus 的全部内容", "sb.r2": "Premium 徽章和渐变昵称", "sb.r3": "服务器满员时也能进入", "sb.r4": "每日登录硬币 1.5 倍", "sb.e1": "包含 Premium 的全部内容", "sb.e2": "Elite 徽章和三色渐变", "sb.e3": "每日登录硬币 2 倍", "sb.e4": "每月一个装饰箱", "sb.e5": "进入服务器时显示自定义文字",
   "meta.desc": "W-SMP：Minecraft 排位匹配。排行榜、玩家资料、赛季与对局。",
   "nav.home": "首页", "nav.rating": "排行榜", "nav.season": "赛季", "nav.how": "玩法", "nav.status": "状态",
   "search.ph": "搜索玩家", "search.label": "搜索玩家",
@@ -54,7 +55,7 @@ export default {
   "lg.tab.up": "注册",
   "lg.tab.in": "登录",
   "pf.title": "个人资料", "pf.mc": "游戏昵称", "pf.site": "网站昵称", "pf.none": "你还未进入排行榜。在服务器打第一场比赛后，这里会显示统计数据。", "pf.public": "公开资料", "pf.rank": "排名", "pf.level": "等级",
-  "sh.coinsD": "用滑块选择数量，付款后自动到账。", "sh.coinsAmt": "币数量", "sh.coinsBuy": "充值", "sh.e.amount": "数量范围 {min} 至 {max} 币。", "pay.ok.coins": "硬币和箱子将在几分钟内到账。",
+  "sh.coinsD": "用滑块选择数量，付款后自动到账。", "sh.coinsAmt": "币数量", "sh.coinsBuy": "充值", "sh.e.amount": "数量范围 {min} 至 {max} 币。", "pay.ok.coins": "硬币、箱子和订阅会在几分钟内到达游戏。",
   "lg.login": "登录", "lg.title": "登录与注册", "lg.sub": "无需密码：在游戏中确认验证码。", "lg.nick": "游戏昵称", "lg.get": "获取验证码", "lg.step": "用该昵称进入服务器并在聊天中输入", "lg.wait": "等待游戏内确认", "lg.expired": "验证码已过期，请重新获取。", "lg.err.nick": "昵称：3–16 个字符，字母、数字和 _", "lg.err.many": "尝试次数过多，请稍等几分钟。", "lg.err.net": "服务暂不可用，请稍后重试。", "lg.hi": "当前账号", "lg.profile": "我的资料", "lg.out": "退出", "sh.newNick": "新昵称", "sh.buy": "支付", "sh.needLogin": "登录后购买", "sh.e.off": "支付尚未开通。", "sh.e.taken": "该昵称已被占用。", "sh.e.gw": "无法创建支付，请稍后重试。", "sh.after": "付款后网站昵称立即更改。",
   "pay.ok.t": "支付成功", "pay.ok.s": "购买将在一分钟内在游戏中生效。", "pay.fail.t": "支付失败", "pay.fail.s": "未扣款，请重试。", "pay.toShop": "前往商店",
   "foot.career": "加入我们", "cr.title": "加入我们的团队", "cr.p1": "W-SMP 由玩家为玩家打造。排名、俱乐部和赛季都离不开用心的人。", "cr.p2": "我们寻找愿意帮助社区、建造竞技场并发展平台的人。", "cr.banner": "一起建造竞技场。", "cr.open": "开放职位", "cr.count": "职位：{n}", "cr.search": "搜索", "cr.find": "查找", "cr.dept": "部门", "cr.all": "全部部门", "cr.none": "没有找到", "cr.apply": "如何申请：在游戏或社区中联系服务器管理员并介绍自己。", "cr.d1": "社区", "cr.d2": "开发", "cr.d3": "设计与内容", "cr.j1.t": "管理员", "cr.j1.d": "维护聊天和竞技场秩序，处理玩家举报。", "cr.j2.t": "管理员", "cr.j2.d": "管理服务器和管理团队，处理争议，维护插件与设置。", "cr.j3.t": "测试员", "cr.j3.d": "在发布前测试新版本：比赛、俱乐部、竞技场。发现漏洞并说明复现方法。", "cr.j4.t": "插件开发（Java）", "cr.j4.d": "为 Paper 1.21 开发核心、俱乐部和赛季功能。", "cr.j5.t": "网页开发", "cr.j5.d": "完善网站：页面、图表和玩家卡片。", "cr.j6.t": "竞技场建造者", "cr.j6.d": "为决斗和团队比赛建造并装饰竞技场。", "cr.open2": "招募中",
