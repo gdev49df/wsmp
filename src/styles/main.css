@@ -723,7 +723,7 @@ footer { border-top:0; background:var(--bg2); }
 @media (max-width:560px) { .czs { grid-template-columns:1fr 1fr; gap:10px; } .cz-nick { font-size:17px; } .cz-b { padding:10px 11px 12px; } .cz-b b { font-size:14px; } }
 .shop .item.case { grid-column:1/-1; }
 @media (min-width:761px) { .shop .item.case { flex-direction:row; } .shop .item.case .caseart { flex:0 0 44%; height:auto; min-height:330px; border-bottom:0; } .shop .item.case .ib { padding:26px 28px; } .shop .item.case .odds { width:100%; } }
-@media (max-width:760px) { .shop .item.case .caseart { height:auto; aspect-ratio:4/3; } .shop .item.case .odds { width:100%; } }
+@media (max-width:760px) { .shop .item.case .caseart { height:auto; aspect-ratio:10/9; } .shop .item.case .odds { width:100%; } }
 
 /* магазин: ползунок и наборы валюты */
 .slide { width:100%; margin-top:4px; } .slide .price { margin-bottom:14px; }
