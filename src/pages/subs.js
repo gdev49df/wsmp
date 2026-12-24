@@ -10,8 +10,12 @@ const usd = (n) => n.toFixed(2) + " $";
 const iso = (n) => `<bdi dir="ltr">${usd(n)}</bdi>`;
 let months = 1;
 
+// пока воркер не знает подписок, каталог виден с этими ценами, но купить нельзя
+const SOON = { terms: [1, 3, 6, 12, 0], subs: { plus: [1.99, 4.99, 8.99, 14.99, 24.99], premium: [3.99, 9.99, 17.99, 29.99, 49.99], elite: [6.99, 17.99, 31.99, 54.99, 89.99] } };
+const ready = (p) => !!p.subs && Array.isArray(p.terms) && PLANS.every(([k]) => Array.isArray(p.subs[k]));
+
 export function subsBlock(prices, gate) {
-  if (!prices.subs || !Array.isArray(prices.terms) || !PLANS.every(([k]) => Array.isArray(prices.subs[k]))) return "";
+  if (!ready(prices)) { prices = SOON; gate = `<button type="button" class="ip" disabled>${t("sb.soon")}</button>`; }
   if (!prices.terms.includes(months)) months = prices.terms[0];
   return `<section class="subs" id="subs"><div class="sbh"><div><h2>${t("sb.title")}</h2><p class="muted">${t("sb.sub")}</p></div>
       <div class="sbt" role="group" aria-label="${esc(t("sb.term"))}">${prices.terms.map(m => `<button type="button" data-m="${Number(m)}"><span>${t("sb.m" + m)}</span><em class="num" dir="ltr"></em></button>`).join("")}</div></div>
@@ -25,6 +29,7 @@ export function subsBlock(prices, gate) {
 
 export async function bindSubs(prices, linked) {
   const box = $("#subs"); if (!box) return;
+  if (!ready(prices)) { prices = SOON; linked = false; }
   let have = {};
   const save = (k, m) => m > 1 ? Math.round((1 - prices.subs[k][prices.terms.indexOf(m)] / (prices.subs[k][prices.terms.indexOf(1)] * m)) * 100) : 0;
   const draw = () => {

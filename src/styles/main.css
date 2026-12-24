@@ -773,3 +773,4 @@ footer { border-top:0; background:var(--bg2); }
 .sbc .ip[hidden] { display:none; } .sbn { margin:16px 0 0; font-size:14px; }
 @media (max-width:900px) { .sbg { grid-template-columns:1fr; max-width:520px; margin-inline:auto; } .sbh > * { width:100%; } }
 @media (max-width:620px) { .sbt { display:grid; grid-template-columns:repeat(6,1fr); } .sbt button { grid-column:span 2; padding:6px 4px; } .sbt button:nth-child(n+4) { grid-column:span 3; } .sbt span { display:block; margin:0; } .sbc img { aspect-ratio:16/10; } .sbb { padding:20px; } }
+.sbc .ip:disabled { background:var(--panel2); color:var(--muted); cursor:default; }
