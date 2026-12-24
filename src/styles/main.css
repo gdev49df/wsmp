@@ -766,7 +766,7 @@ footer { border-top:0; background:var(--bg2); }
 .s-plus { --s:#4aa3f6; } .s-premium { --s:#f0ac2e; } .s-elite { --s:#f4476f; }
 .sbc img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:50% 0; }
 .sbb { flex:1; display:flex; flex-direction:column; padding:22px 24px 24px; } .sbb h3 { margin:0; font:700 22px/1.2 var(--display); letter-spacing:-.01em; }
-.sbp { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin:10px 0 0; } .sbp b { font:700 32px/1.1 var(--display); letter-spacing:-.02em; } .sbp span { color:var(--muted); font-size:14px; }
+.sbp { display:grid; gap:6px; margin:10px 0 0; } .sbp b { font:700 32px/1.1 var(--display); letter-spacing:-.02em; } .sbp span { color:var(--muted); font-size:14px; }
 .sbc ul { list-style:none; margin:20px 0 24px; padding:0; display:grid; gap:10px; } .sbc li { position:relative; padding-inline-start:22px; line-height:1.4; }
 .sbc li::before { content:""; position:absolute; inset-inline-start:0; top:.45em; width:9px; height:9px; background:var(--s); }
 .sbs { margin:auto 0 12px; font-size:14px; } .sbc .ip { margin-top:auto; width:100%; border:0; cursor:pointer; text-align:center; justify-content:center; } .sbs:not([hidden]) + .ip { margin-top:0; }

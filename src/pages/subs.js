@@ -7,6 +7,7 @@ const PLANS = [["plus", "Plus", ["sb.p1", "sb.p2", "sb.p3"]],
   ["premium", "Premium", ["sb.r1", "sb.r2", "sb.r3", "sb.r4"]],
   ["elite", "Elite", ["sb.e1", "sb.e2", "sb.e3", "sb.e4", "sb.e5"]]];
 const usd = (n) => n.toFixed(2) + " $";
+const iso = (n) => `<bdi dir="ltr">${usd(n)}</bdi>`;
 let months = 1;
 
 export function subsBlock(prices, gate) {
@@ -16,7 +17,7 @@ export function subsBlock(prices, gate) {
       <div class="sbt" role="group" aria-label="${esc(t("sb.term"))}">${prices.terms.map(m => `<button type="button" data-m="${Number(m)}"><span>${t("sb.m" + m)}</span><em class="num" dir="ltr"></em></button>`).join("")}</div></div>
     <div class="sbg">${PLANS.map(([k, name, perks]) => `<article class="sbc s-${k}" data-k="${k}">
         <img src="/img/subs/${k}.webp?v=1" alt="${esc(t("sb.alt", { n: name }))}" width="960" height="720">
-        <div class="sbb"><h3>${name}</h3><p class="sbp"><b class="num" dir="ltr"></b><span></span></p>
+        <div class="sbb"><h3>${name}</h3><p class="sbp"><b class="num"></b><span class="num"></span></p>
           <ul>${perks.map(p => `<li>${t(p)}</li>`).join("")}</ul>
           <p class="sbs muted" hidden></p>${gate || `<button type="button" class="ip sbbuy"></button>`}</div></article>`).join("")}</div>
     <p class="muted sbn">${t("sb.note")}</p></section>`;
@@ -34,8 +35,9 @@ export async function bindSubs(prices, linked) {
     });
     box.querySelectorAll(".sbc").forEach(c => {
       const k = c.dataset.k, price = Number(prices.subs[k][prices.terms.indexOf(months)]), buy = c.querySelector(".sbbuy"), st = c.querySelector(".sbs");
-      c.querySelector(".sbp b").textContent = usd(price);
-      c.querySelector(".sbp span").textContent = months === 0 ? t("sb.once") : months === 1 ? t("sb.per1") : t("sb.perM", { p: usd(price / months) });
+      // крупно самая низкая цена, строкой ниже точная за выбранный срок
+      c.querySelector(".sbp b").innerHTML = t("sb.from", { p: iso(Math.min(...prices.subs[k].map(Number))) });
+      c.querySelector(".sbp span").innerHTML = `${t("sb.m" + months)}: ${iso(price)}` + (months === 1 ? "" : `, ${months === 0 ? t("sb.once") : t("sb.perM", { p: iso(price / months) })}`);
       const own = k in have, ever = have[k] === 0;
       st.hidden = !own;
       if (own) st.textContent = ever ? t("sb.ever") : t("sb.till", { d: new Date(have[k]).toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric" }) });
