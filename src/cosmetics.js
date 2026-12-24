@@ -5,7 +5,11 @@ import { esc, enc, fmt } from "./ui.js";
 
 const COLOR = /^#[0-9a-f]{6}$/i;
 const BOW = ["#ff3b30", "#ff9500", "#ffd60a", "#34c759", "#32ade6", "#5e7bff", "#af52de"];
-export const CATS = ["win", "kill", "trail", "aura", "color", "join"], RARE = ["common", "rare", "epic", "legendary"];
+// последние четыре - прежние разделы: их ещё присылает сервер со старой версией W-Cosmetics
+export const CATS = ["title", "shot", "kill", "hat", "join", "win", "trail", "aura", "color"], RARE = ["common", "rare", "epic", "legendary"];
+
+/** Название раздела. «cs.title» занято заголовком страницы, поэтому у титула свой ключ. */
+export const catName = (c) => t(c === "title" ? "cs.tag" : "cs." + c);
 
 const list = (colors) => {
   const c = colors?.[0] === "rainbow" ? BOW : (colors || []).filter(x => COLOR.test(x));
@@ -16,10 +20,10 @@ const paint = (colors) => `linear-gradient(90deg,${list(colors).join(",")})`;
 /** o: nick - чей ник показать для цвета ника, small - без подписи о цене, worn - надето сейчас. */
 export function card(c, o = {}) {
   const r = RARE.includes(c.rarity) ? c.rarity : "common", g = paint(c.colors), two = list(c.colors);
-  const art = c.cat === "color" ? `<div class="cz-nick"><span class="cz-paint" style="background-image:${g}">${esc(o.nick || "Nickname")}</span></div>`
-    : `<img src="/img/cosmetics/${enc(c.cat)}-${enc(c.id)}.webp?v=3" alt="" width="480" height="360" loading="lazy" data-live="/img/cosmetics/live/${enc(c.cat)}-${enc(c.id)}.webp?v=3" onerror="this.parentNode.classList.add('noimg');this.remove()">`;
+  const art = c.cat === "color" || c.cat === "title" || c.cat === "join" ? `<div class="cz-nick"><span class="cz-paint" style="background-image:${g}">${esc(c.cat === "color" ? o.nick || "Nickname" : c.name)}</span></div>`
+    : `<img src="/img/cosmetics/${enc(c.cat)}-${enc(c.id)}.webp?v=3" alt="" width="480" height="360" loading="lazy" ${c.cat === "kill" ? `data-live="/img/cosmetics/live/${enc(c.cat)}-${enc(c.id)}.webp?v=3"` : ""} onerror="this.parentNode.classList.add('noimg');this.remove()">`;
   return `<article class="cz r-${r}"><div class="cz-art" style="--c1:${two[0]};--c2:${two[two.length - 1]}">${art}<span class="cz-r">${t("cs.r." + r)}</span>${o.worn ? `<span class="cz-w">${t("cs.worn")}</span>` : ""}</div>
-    <div class="cz-b"><small>${t("cs." + c.cat)}</small><b class="cz-paint" style="background-image:${g}">${esc(c.name)}</b>${o.price && c.quest ? `<span class="cz-q">${esc(c.quest)}</span>` : o.price ? `<span class="cz-p num">${fmt(c.price)} ${t("sh.coinsW")}</span>` : ""}</div></article>`;
+    <div class="cz-b"><small>${catName(c.cat)}</small><b class="cz-paint" style="background-image:${g}">${esc(c.name)}</b>${o.price && c.quest ? `<span class="cz-q">${esc(c.quest)}</span>` : o.price ? `<span class="cz-p num">${fmt(c.price)} ${t("sh.coinsW")}</span>` : ""}</div></article>`;
 }
 
 let seen;
