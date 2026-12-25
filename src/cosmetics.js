@@ -21,21 +21,24 @@ const paint = (colors) => `linear-gradient(90deg,${list(colors).join(",")})`;
 export function card(c, o = {}) {
   const r = RARE.includes(c.rarity) ? c.rarity : "common", g = paint(c.colors), two = list(c.colors);
   const art = c.cat === "color" || c.cat === "join" ? `<div class="cz-nick"><span class="cz-paint" style="background-image:${g}">${esc(c.cat === "color" ? o.nick || "Nickname" : c.name)}</span></div>`
-    : `<img src="/img/cosmetics/${enc(c.cat)}-${enc(c.id)}.webp?v=3" alt="" width="480" height="360" loading="lazy" ${c.cat === "kill" ? `data-live="/img/cosmetics/live/${enc(c.cat)}-${enc(c.id)}.webp?v=3"` : ""} onerror="this.parentNode.classList.add('noimg');this.remove()">`;
+    : `<img src="/img/cosmetics/${enc(c.cat)}-${enc(c.id)}.webp?v=3" alt="" width="480" height="360" loading="lazy" ${c.cat === "kill" ? `data-live="/img/cosmetics/live/${enc(c.cat)}-${enc(c.id)}.mp4?v=4"` : ""} onerror="this.parentNode.classList.add('noimg');this.remove()">`;
   return `<article class="cz r-${r}"><div class="cz-art" style="--c1:${two[0]};--c2:${two[two.length - 1]}">${art}<span class="cz-r">${t("cs.r." + r)}</span>${o.worn ? `<span class="cz-w">${t("cs.worn")}</span>` : ""}</div>
     <div class="cz-b"><small>${catName(c.cat)}</small><b class="cz-paint" style="background-image:${g}">${esc(c.name)}</b>${o.price && c.quest ? `<span class="cz-q">${esc(c.quest)}</span>` : o.price ? `<span class="cz-p num">${fmt(c.price)} ${t("sh.coinsW")}</span>` : ""}</div></article>`;
 }
 
 let seen;
-/** Картинки оживают, когда попадают на экран, и замирают за его пределами. Если движение отключено в системе, остаются неподвижными. */
+/** Поверх картинки включается короткое видео, когда карточка на экране, и убирается за его пределами. Если движение отключено в системе, остаются картинки. */
 export function live(root) {
   if (!root || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   seen ||= new IntersectionObserver((list) => list.forEach(({ target: i, isIntersecting: on }) => {
-    i.dataset.on = on ? "1" : "";
-    if (!on) { if (i.dataset.still) i.src = i.dataset.still; return; }
-    const next = new Image();
-    next.onload = () => { if (i.dataset.on && i.isConnected) { i.dataset.still ||= i.getAttribute("src"); i.src = i.dataset.live; } };
-    next.src = i.dataset.live;                    // нет анимации - остаётся обычная картинка
+    const old = i.parentNode?.querySelector("video");
+    if (!on) { if (old) { old.pause(); old.removeAttribute("src"); old.load(); old.remove(); } return; }
+    if (old || !i.parentNode) return;
+    const v = document.createElement("video");
+    v.muted = v.loop = v.playsInline = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.disablePictureInPicture = true;
+    v.onplaying = () => v.classList.add("on");
+    v.onerror = () => v.remove();                 // нет видео - остаётся обычная картинка
+    v.src = i.dataset.live; i.after(v); v.play().catch(() => v.remove());
   }), { rootMargin: "60px" });
   root.querySelectorAll("img[data-live]").forEach(i => seen.observe(i));
 }
