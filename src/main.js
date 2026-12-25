@@ -52,8 +52,14 @@ function highlight() {
   });
 }
 
+// у каких страниц в шапке своя сцена: /img/scene/<имя>.webp
+const SCENES = { rating: "rating", season: "season", tournament: "season", clubs: "clubs", shop: "shop", cosmetics: "cosmetics", "how-to-play": "how", auth: "how", login: "how",
+  compare: "duel", match: "duel", status: "island", rules: "island", regulations: "island", privacy: "island", profile: "island" };
+
 async function render() {
   const { handler, params } = match(location.pathname);
+  const page = location.pathname.split("/")[1];
+  document.body.dataset.scene = page ? SCENES[page] || "" : "home";
   highlight();
   window.scrollTo(0, 0);
   try { await handler(params); } catch (e) { console.error(e); }
@@ -68,7 +74,7 @@ function swapTheme(next, origin) {
   if (calm() || !Element.prototype.animate) { theme(next); return; }
   const prev = root.dataset.theme;
   root.dataset.theme = next;
-  const bg = getComputedStyle(root).getPropertyValue("--bg").trim() || (next === "dark" ? "#0b0b0b" : "#f2f2ee");
+  const bg = getComputedStyle(root).getPropertyValue("--bg").trim() || (next === "dark" ? "#0d0a11" : "#f3efed");
   root.dataset.theme = prev;
   const { x, y } = origin, w = innerWidth, h = innerHeight;
   const r = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) + 4;
@@ -116,7 +122,7 @@ document.addEventListener("click", (e) => {
 function theme(set) {
   const cur = set || document.documentElement.dataset.theme || "dark";
   document.documentElement.dataset.theme = cur;
-  document.querySelector('meta[name="theme-color"]').content = cur === "dark" ? "#1f1f1f" : "#ffffff";
+  document.querySelector('meta[name="theme-color"]').content = cur === "dark" ? "#0d0a11" : "#f3efed";
   try { localStorage.setItem("theme", cur); } catch {}
   $("#theme").innerHTML = cur === "dark" ? SUN : MOON;
 }

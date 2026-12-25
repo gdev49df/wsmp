@@ -1,16 +1,16 @@
-/* Токены: чёрный + оранжевый #ff4b00, тёмная тема по умолчанию */
+/* Токены: ночь арены (чёрный со сливовым) + оранжевый #ff4b00, тёмная тема по умолчанию */
 :root { color-scheme:dark;
-  --bg:#060606; --bg2:#0d0d0d; --panel:#101010; --panel2:#181818;
-  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.18);
+  --bg:#0d0a11; --bg2:#110e17; --panel:#17131e; --panel2:#211b2a;
+  --line:rgba(255,236,224,.08); --line2:rgba(255,236,224,.18);
   --orange:#ff4b00; --ink:#ff5a14; --on-orange:#0a0a0a;
-  --text:#f4f4f2; --muted:#8f8f8f;
+  --text:#fbf5f0; --muted:#a69cae;
   --win:#3ddc84; --loss:#ff5d5d;
-  --track:#262626; --av:#141414; --dots:rgba(255,255,255,.10);
+  --track:#2e2638; --av:#1c1724; --dots:rgba(255,255,255,.10);
   --display:"Golos Text",system-ui,sans-serif;
   --body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; }
 :root[data-theme="light"] { color-scheme:light;
-  --bg:#f2f2ef; --bg2:#e9e9e5; --panel:#ffffff; --panel2:#f6f6f3;
+  --bg:#f3efed; --bg2:#eae4e2; --panel:#ffffff; --panel2:#f8f4f2;
   --line:rgba(0,0,0,.10); --line2:rgba(0,0,0,.22);
-  --ink:#c23500; --text:#0b0b0b; --muted:#5d5d5a;
+  --ink:#c23500; --text:#1a1220; --muted:#665c6a;
   --win:#0d8a3e; --loss:#c62828;
-  --track:#dcdcd7; --av:#e4e4df; --dots:rgba(0,0,0,.10); }
+  --track:#e2dad8; --av:#e8e1df; --dots:rgba(0,0,0,.10); }

@@ -587,8 +587,6 @@ html.tt, html.tt * { transition:background-color .4s ease, color .4s ease, borde
 
 /* ================= Мягкий стиль ================= */
 :root { --dots:transparent; --rc:20px; --rs:12px; }
-:root { --line:rgba(255,255,255,.06); }
-:root[data-theme="light"] { --line:rgba(0,0,0,.06); }
 body { font-feature-settings:"tnum" 1; }
 
 /* фоны без точек */

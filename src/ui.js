@@ -4,6 +4,7 @@ export const $ = (s, r = document) => r.querySelector(s);
 export const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const enc = encodeURIComponent;
 export const head = (n, px = 64) => `https://minotar.net/helm/${enc(n)}/${px}.png`;
+export const body = (n, px = 160) => `https://minotar.net/armor/body/${enc(n)}/${px}.png`;
 export const mark = (p) => p.icon ? `<span style="color:${esc(p.titleColor || p.color || "#fff")}">${esc(p.icon)}</span>` : "";
 export const LEVELS = [0, 300, 500, 700, 900, 1100, 1300, 1500, 1700, 2000];
 export const PODIUM = ["#ff4b00", "#bdbdbd", "#9a6a3c"];
@@ -44,7 +45,8 @@ export async function copy(text) {
   try { await navigator.clipboard.writeText(text); toast(t("ui.copied")); } catch { toast(text); }
 }
 
-export const loading = () => `<div class="panel"><div class="skel" role="status">${t("ui.loading")}</div></div>`;
+// пустая шапка со сценой держит место, пока грузятся данные: страница не прыгает
+export const loading = () => `<div class="title ph" aria-hidden="true"></div><div class="panel"><div class="skel" role="status">${t("ui.loading")}</div></div>`;
 export const fail = (title, text) => `<div class="panel"><div class="err"><b>${title}</b><span class="muted">${text}</span></div></div>`;
 export const failDefault = () => fail(t("ui.err.title"), t("ui.err.text"));
 
