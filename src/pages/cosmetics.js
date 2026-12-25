@@ -17,8 +17,8 @@ export default async function cosmetics() {
   const draw = () => {
     document.querySelectorAll("#cc .chip").forEach(b => { const on = b.dataset.c === cat; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     const list = all.filter(c => cat === "all" || (cat === "quest" ? c.quest : c.cat === cat));
-    $("#cl").innerHTML = [...RARE].reverse().map(r => {
-      const some = list.filter(c => c.rarity === r).sort(byRarity);
+    $("#cl").innerHTML = RARE.map(r => {
+      const some = list.filter(c => c.rarity === r).sort((a, b) => byRarity(b, a));
       return some.length ? `<div class="panel"><h2>${t("cs.r." + r)} <span class="muted num">${some.length}</span></h2><div class="pad czs">${some.map(c => card(c, { price: true })).join("")}</div></div>` : "";
     }).join("");
     live($("#cl"));
